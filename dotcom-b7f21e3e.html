@@ -246,7 +246,7 @@ function promoBar(){const B='padding:6px 12px;border-radius:8px;border:1px solid
  let h=`<div class="pm mgr">${P?`이번 주 판촉: <b>${esc(P.rules&&P.rules['행사']||'불러옴')}</b>`:'<b style="color:#A50034">판촉 자료가 없어요</b> → ⚙ 설정에서 판촉 파일을 넣어 주세요'}<br><button id="setgo" style="${B}${S.set?';background:#333;color:#fff':''}">⚙ 설정</button><button id="cust" style="${B}">고객에게 보여주기</button>`;
  if(S.set)h+=`<div style="margin-top:8px;padding:8px;border:1px solid #ddd;border-radius:10px;background:#fafafa;font-size:13px;line-height:1.9">
   <label style="${B};display:inline-block;cursor:pointer">📂 판촉 파일 바꾸기<input type="file" id="pf" accept=".json,.txt,application/json,text/plain" style="display:none"></label> <span style="color:#888">매주 새 판촉 파일 넣기</span><br>
-  ${P?`<button id="ocgo" style="${B}">📷 판촉안 넣기</button> <span style="color:#888">이미지·PDF·PPT·엑셀로 바뀐 가격 자동 반영</span><br><button id="pmgo" style="${B}">✏️ 판촉 가격 고치기</button> <span style="color:#888">가격·경로판촉 표로 수정</span><br>
+  ${P?`${window.__OCR?`<button id="ocgo" style="${B}">📷 판촉안 넣기</button> <span style="color:#888">이미지·PDF·PPT·엑셀로 바뀐 가격 자동 반영</span><br>`:''}<button id="pmgo" style="${B}">✏️ 판촉 가격 고치기</button> <span style="color:#888">가격·경로판촉 표로 수정</span><br>
   <button id="recset" style="${B}">⭐ 이번 주 추천 고르기</button> <span style="color:#888">제품군마다 밀 모델 5개</span><br>
   <button id="pexp" style="${B}">📤 보낼 HTML 파일 만들기</button> <span style="color:#888">고친 판촉·추천이 들어간 HTML 하나로 내려받기</span><br>
   <button id="pdel" style="${B};color:#A50034;border-color:#e3a5b8">판촉 지우기</button>`:''}
