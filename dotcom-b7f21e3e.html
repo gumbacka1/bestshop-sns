@@ -248,15 +248,15 @@ function promoBar(){const B='padding:6px 12px;border-radius:8px;border:1px solid
   <label style="${B};display:inline-block;cursor:pointer">📂 판촉 파일 바꾸기<input type="file" id="pf" accept=".json,.txt,application/json,text/plain" style="display:none"></label> <span style="color:#888">매주 새 판촉 파일 넣기</span><br>
   ${P?`<button id="ocgo" style="${B}">📷 판촉안 넣기</button> <span style="color:#888">이미지·PDF·PPT·엑셀로 바뀐 가격 자동 반영</span><br><button id="pmgo" style="${B}">✏️ 판촉 가격 고치기</button> <span style="color:#888">가격·경로판촉 표로 수정</span><br>
   <button id="recset" style="${B}">⭐ 이번 주 추천 고르기</button> <span style="color:#888">제품군마다 밀 모델 5개</span><br>
-  <button id="pexp" style="${B}">📤 다른 사람에게 보낼 파일 만들기</button> <span style="color:#888">판촉+추천을 파일 하나로</span><br>
+  <button id="pexp" style="${B}">📤 보낼 HTML 파일 만들기</button> <span style="color:#888">고친 판촉·추천이 들어간 HTML 하나로 내려받기</span><br>
   <button id="pdel" style="${B};color:#A50034;border-color:#e3a5b8">판촉 지우기</button>`:''}
   <div style="color:#888;font-size:12px">고친 내용은 이 PC에 자동 저장돼요. 다음에 열어도 그대로예요.</div></div>`;
  return h+`</div>`+(S.cust?'<div class="pm"><button id="cust2">매니저 화면으로</button></div>':'')}
 /* ── 판촉 이미지 → 판촉 표 (글자 인식은 이 파일 안에서만 동작, 인터넷 필요 없음) ── */
 const OF=[['최종구독월','구독료(월)'],['결제가','결제가'],['활성화','활성화'],['캐시백','캐시백'],['포인트','포인트'],['체감가','체감가']];
 let OCRW=null;
-async function ocrLoad(st){if(OCRW)return OCRW;if(!window.__OCR){st('글자 인식 기능 불러오는 중…');await new Promise((ok,no)=>{const s=document.createElement('script');s.src='ocr/ocr_bundle.js';s.onload=ok;s.onerror=()=>no(new Error('글자 인식 파일이 없어요'));document.head.appendChild(s)})}
- const O=window.__OCR;if(!window.Tesseract){const s=document.createElement('script');s.textContent=O.t;document.head.appendChild(s)}
+async function ocrLoad(st){if(OCRW)return OCRW;if(!window.__OCR){st('글자 인식 기능 불러오는 중…');await new Promise((ok,no)=>{const s=document.createElement('script');s.dataset.dyn=1;s.src='ocr/ocr_bundle.js';s.onload=ok;s.onerror=()=>no(new Error('글자 인식 파일이 없어요'));document.head.appendChild(s)})}
+ const O=window.__OCR;if(!window.Tesseract){const s=document.createElement('script');s.dataset.dyn=1;s.textContent=O.t;document.head.appendChild(s)}
  st('글자 인식 준비 중… (처음 한 번 10~20초)');
  OCRW=await Tesseract.createWorker('eng',1,{workerPath:URL.createObjectURL(new Blob([O.w],{type:'application/javascript'})),corePath:'data:application/javascript;base64,'+O.c+'#tesseract-core-lstm.wasm.js',langPath:'data:application/octet-stream;base64,'+O.e+'#',cacheMethod:'none',gzip:true,workerBlobURL:false,logger:m=>{if(m.status==='recognizing text')st('글자 읽는 중… '+Math.round(m.progress*100)+'%')}});
  await OCRW.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});return OCRW}
@@ -278,7 +278,7 @@ function ocrParse(LL,K,n,name){
  return {n,name,cx,map,lines,src:LL.img?{img:LL.img}:{LL}}}
 async function ocrImgLines(w,src){const cv=src.getContext?src:await imgCanvas(src),r=await w.recognize(cv,{},{blocks:true,text:true}),W=cv.width,LL=r.data.lines&&r.data.lines.length?r.data.lines:(r.data.blocks||[]).flatMap(b=>(b.paragraphs||[]).flatMap(p=>p.lines||[]));
  const out=LL.map(L=>({text:L.text||'',ws:(L.words||[]).map(x=>({t:x.text,x:(x.bbox.x0+x.bbox.x1)/2/W,b:x.bbox}))}));const k=Math.min(1,1400/cv.width),c2=document.createElement('canvas');c2.width=cv.width*k;c2.height=cv.height*k;c2.getContext('2d').drawImage(cv,0,0,c2.width,c2.height);out.img={u:c2.toDataURL('image/jpeg',0.75),k,w:c2.width,h:c2.height};return out}
-function pdfLib(){const O=window.__OCR;if(!window.pdfjsLib){const s=document.createElement('script');s.textContent=O.p;document.head.appendChild(s);pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([O.pw],{type:'application/javascript'}))}return window.pdfjsLib}
+function pdfLib(){const O=window.__OCR;if(!window.pdfjsLib){const s=document.createElement('script');s.dataset.dyn=1;s.textContent=O.p;document.head.appendChild(s);pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([O.pw],{type:'application/javascript'}))}return window.pdfjsLib}
 async function unzip(buf){const dv=new DataView(buf),u8=new Uint8Array(buf);let e=u8.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('파일을 열 수 없어요');const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={};
  for(let i=0;i<n;i++){const meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true),name=new TextDecoder().decode(u8.subarray(p+46,p+46+nl)),ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),data=u8.subarray(ds,ds+cs);
   out[name]=async()=>meth===0?data:new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());p+=46+nl+xl+cl}return out}
@@ -331,6 +331,14 @@ function ocrDraw(){(window.__ocr||[]).forEach(im=>{const cv=document.querySelect
   im.cx.forEach((c,i)=>{const f=im.map[i];x.fillStyle=f?OCOL[f]:'#999';const lab=f?(OF.find(o=>o[0]===f)||[])[1]:'안 씀';const px=c*I.w;x.globalAlpha=.12;x.fillRect(px-18,0,36,I.h);x.globalAlpha=1;x.fillRect(px-30,2,60,16);x.fillStyle='#fff';x.textAlign='center';x.fillText(lab,px,14)});x.textAlign='left';
   im.lines.forEach(l=>{const b=l.code.b;if(b){x.strokeStyle=l.code.m?(l.code.d?'#f08c00':'#1d9a3e'):'#e03131';x.strokeRect(b.x0*k-2,b.y0*k-2,(b.x1-b.x0)*k+4,(b.y1-b.y0)*k+4);if(l.code.m&&l.code.d){x.fillStyle='#f08c00';x.fillText('→ '+l.code.m,b.x1*k+4,b.y0*k+11)}}
    const o=l.code.m&&P.rows.find(r=>r['모델']===l.code.m);Object.entries(l.cols).forEach(([i,q])=>{if(!q.b)return;const f=im.map[i];x.strokeStyle=f?OCOL[f]:'#bbb';x.strokeRect(q.b.x0*k-1,q.b.y0*k-1,(q.b.x1-q.b.x0)*k+2,(q.b.y1-q.b.y0)*k+2);if(f&&o&&o[f]!=null&&!(Math.abs(q.v-o[f]/1000)<0.051||(!q.dot&&Math.abs(q.v/10-o[f]/1000)<0.051))){const tx='읽음 '+q.t,tw=x.measureText(tx).width+6;x.fillStyle='#e03131';x.fillRect(q.b.x0*k,q.b.y0*k-15,tw,14);x.fillStyle='#fff';x.fillText(tx,q.b.x0*k+3,q.b.y0*k-4)}})})};img.src=I.u})}
+/* 고친 판촉을 넣은 HTML 파일 통째로 내려받기 (받는 사람은 열기만 하면 됨) */
+function exportHTML(){try{const sc=[...document.scripts].find(x=>x.textContent.startsWith('window.__D='));if(!sc||!window.__P)return false;
+ const t=new Date(),n=String(t.getFullYear()).slice(2)+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0'),d=Object.assign({},P,{rec:REC,_ver:'edit_'+t.getTime()});
+ const cl=document.documentElement.cloneNode(true);cl.querySelectorAll('[data-dyn]').forEach(x=>x.remove());const ap=cl.querySelector('#app');if(ap)ap.innerHTML='';
+ const s2=[...cl.querySelectorAll('script')].find(x=>x.textContent.startsWith('window.__D=')),tx=s2.textContent,i=tx.indexOf('window.__P='),j=tx.indexOf(';window.__CV=',i);if(i<0||j<0)return false;
+ s2.textContent=tx.slice(0,i)+'window.__P='+JSON.stringify(d).replace(/<\/script/gi,'<\\/script')+tx.slice(j);
+ const html='<!DOCTYPE html>\n'+cl.outerHTML,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='닷컴비교판매_'+n+'_판촉수정.html';document.body.appendChild(a);a.click();a.remove();
+ alert('고친 판촉이 들어간 HTML 파일을 내려받았어요.\n이 파일 하나만 보내면 받는 사람은 열기만 하면 돼요.\n(메신저가 HTML을 막으면 압축해서 보내세요)');return true}catch(e){alert('파일 만들기 실패: '+e.message);return true}}
 function ocrRows(){const R=[];(window.__ocr||[]).forEach(im=>im.lines.forEach((l,li)=>{const m=l.code.m,o=m?P.rows.find(r=>r['모델']===m):null,v={};
   Object.entries(im.map).forEach(([i,f])=>{const q=l.cols[i];if(!q)return;let x=q.v;if(o&&o[f]!=null&&!q.dot&&Math.abs(x/10-o[f]/1000)<0.051)x=x/10;else if(f==='최종구독월'&&!q.dot&&x>=100&&(!o||!o[f]||Math.abs(x-o[f]/1000)>Math.abs(x/10-o[f]/1000)))x=x/10;v[f]=Math.round(x*1000)});
   R.push({k:im.n+'-'+li,m,raw:l.code.raw||'',line:l.raw,o,v})}));return R}
@@ -375,7 +383,7 @@ function bindPromo(){ocrBind();const cb=document.getElementById('carebtn');if(cb
  const rs=document.getElementById('recset');if(rs)rs.onclick=()=>go({type:'rec'});
  document.querySelectorAll('[data-rcat]').forEach(b=>b.onclick=()=>{S.cat=+b.dataset.rcat;render(true)});
  document.querySelectorAll('select[data-rk]').forEach(x=>x.onchange=()=>{const k=x.dataset.rk,a=(REC[k]||[]).slice();a[+x.dataset.ri]=x.value;while(a.length&&!a[a.length-1])a.pop();if(a.length)REC[k]=a;else delete REC[k];saveRec();render(true)});
- const pe=document.getElementById('pexp');if(pe)pe.onclick=()=>{const d=Object.assign({},P,{rec:REC}),t=new Date(),n=String(t.getFullYear()).slice(2)+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='베샵판촉_추천_'+n+'.json';a.click()};
+ const pe=document.getElementById('pexp');if(pe)pe.onclick=()=>{if(exportHTML())return;const d=Object.assign({},P,{rec:REC}),t=new Date(),n=String(t.getFullYear()).slice(2)+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='베샵판촉_추천_'+n+'.json';a.click()};
  document.querySelectorAll('[data-route]').forEach(b=>b.onchange=()=>{S.noRoute=S.noRoute||{};if(b.checked)delete S.noRoute[b.dataset.route];else S.noRoute[b.dataset.route]=1;render(true)});
  document.querySelectorAll('[data-add2]').forEach(b=>b.onclick=()=>{const c=window.__cands.find(z=>z.g===b.dataset.add2);S.adds.push(Object.assign({},c.sel,{_t:b.dataset.t}));render(true)});
  document.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{S.adds[+b.dataset.tt]._t=b.dataset.t;render(true)});
