@@ -119,6 +119,10 @@ def read_lg(page, lg_id, since_day):
     # 261130: networkidle 은 북대구·안동 등에서 40초 넘게 안 끝나 홈페이지 리뷰를 통째로 놓침 → 화면만 뜨면 진행
     page.goto(f"https://bestshop.lge.co.kr/storehub/dtl-{lg_id}/review",
               wait_until="domcontentloaded", timeout=60000)
+    try:   # 리뷰 날짜가 화면에 뜰 때까지 (최대 20초)
+        page.wait_for_function("() => /\\d{4}-\\d{2}-\\d{2}/.test(document.body.innerText)", timeout=20000)
+    except Exception:
+        pass
     page.wait_for_timeout(3000)
     _expand(page, lambda: re.findall(DATE_RE, page.inner_text("body")), since_day, MAX_MORE_CLICKS)
 

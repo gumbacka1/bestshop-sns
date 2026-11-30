@@ -105,7 +105,10 @@ def merge():
                 cover = r.get("nv_cover", r[key + "_since"]) if key == "nv" else r[key + "_since"]
                 for d in set(r[key]) | {x for x in days if x >= r[key + "_since"]}:
                     new = r[key].get(d, [0, 0])
-                    if d < cover:   # 261130: 네이버 목록이 이 날까지 못 닿음(캡차) → 0으로 덮지 않고 이전 값과 큰 쪽
+                    if key == "lg":   # 261130: 홈페이지 리뷰는 승인 후 쌓이기만 함 → 화면이 덜 떠서 적게 읽힌 날은 이전 값 유지
+                        old = days.get(d, [0, 0])
+                        new = [max(old[0], new[0]), max(old[1], new[1])]
+                    elif d < cover:   # 261130: 네이버 목록이 이 날까지 못 닿음(캡차) → 0으로 덮지 않고 이전 값과 큰 쪽
                         old = days.get(d, [0, 0])
                         new = [max(old[0], new[0]), max(old[1], new[1])]
                     days[d] = new
