@@ -52,8 +52,10 @@ def collect(part, parts):
                 since = nv_t if (s["name"] in h.get("nv", {}) and not redo) else rc.LG_START
                 for _ in range(2):
                     try:
+                        rc.NV_COVER.clear()
                         d, vt, bt = rc.read_nv_dates(nvp, s["nv"], since, debug=(debug and k <= 3))
-                        r.update(nv=d, nv_since=since, visit=vt, blog=bt, blog_v2=True)
+                        r.update(nv=d, nv_since=since, visit=vt, blog=bt, blog_v2=True,
+                                 nv_cover=max(since, rc.NV_COVER.get("cover", since)))   # 261130 목록이 정확한 시작일
                         break
                     except Exception as e:
                         print("   네이버 다시 시도:", s["name"], str(e)[:120]); time.sleep(5)
@@ -100,8 +102,13 @@ def merge():
         for key in ("lg", "nv"):
             if key in r:
                 days = h[key].setdefault(n, {})
+                cover = r.get("nv_cover", r[key + "_since"]) if key == "nv" else r[key + "_since"]
                 for d in set(r[key]) | {x for x in days if x >= r[key + "_since"]}:
-                    days[d] = r[key].get(d, [0, 0])
+                    new = r[key].get(d, [0, 0])
+                    if d < cover:   # 261130: 네이버 목록이 이 날까지 못 닿음(캡차) → 0으로 덮지 않고 이전 값과 큰 쪽
+                        old = days.get(d, [0, 0])
+                        new = [max(old[0], new[0]), max(old[1], new[1])]
+                    days[d] = new
         if "mgr" in r:                       # 매니저별 기록 {매니저: {"hp": {날짜: n}, "nv": {날짜: n}}}, 최근 14일 보관
             keep = (now - timedelta(days=14)).strftime("%Y-%m-%d")
             md = h.setdefault("mgr", {})
@@ -123,6 +130,14 @@ def merge():
         cum = h["cum"].setdefault(n, {})
         if r.get("visit") is not None or r.get("blog") is not None:
             cum[today] = [r.get("visit"), r.get("blog")]
+        # 261130: 네이버 목록을 끝까지 못 읽은 날은 방문자 누적 리뷰수 변화(전날 마지막 수집 → 그날 마지막 수집)로 채움
+        nvd0 = h["nv"].get(n)
+        if nvd0 is not None and "nv" in r and r.get("nv_cover", "") > r["nv_since"]:
+            for d in [x for x in cum if r["nv_since"] <= x < min(r["nv_cover"], today)]:
+                pd = (datetime.strptime(d, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")
+                if pd in cum and cum[d][0] is not None and cum[pd][0] is not None:
+                    cell = nvd0.setdefault(d, [0, 0])
+                    cell[0] = max(cell[0], cum[d][0] - cum[pd][0])
         last = max(cum) if cum else None
         prev = max((d for d in cum if d < (last or today)), default=None)
         cur, pv = cum.get(last, [None, None]) if last else [None, None], cum.get(prev, [None, None]) if prev else [None, None]

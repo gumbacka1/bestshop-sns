@@ -116,9 +116,10 @@ def name_ok(store_name, place_name):
 
 def read_lg(page, lg_id, since_day):
     """since_day(YYYY-MM-DD) 이후 LG 리뷰를 날짜별로 셈 (네이버 방문자 제외) → {날짜: [매장, 매니저]}"""
+    # 261130: networkidle 은 북대구·안동 등에서 40초 넘게 안 끝나 홈페이지 리뷰를 통째로 놓침 → 화면만 뜨면 진행
     page.goto(f"https://bestshop.lge.co.kr/storehub/dtl-{lg_id}/review",
-              wait_until="networkidle", timeout=40000)
-    page.wait_for_timeout(1500)
+              wait_until="domcontentloaded", timeout=60000)
+    page.wait_for_timeout(3000)
     _expand(page, lambda: re.findall(DATE_RE, page.inner_text("body")), since_day, MAX_MORE_CLICKS)
 
     body = page.inner_text("body")
@@ -241,10 +242,16 @@ def _visitor_by_created(page, nv_id, since_day):
     for d in bag.values():
         if d and d >= since_day:
             out[d] = out.get(d, 0) + 1
+    # 261130: 네이버가 '더보기'에 보안 확인(캡차)을 띄워 첫 10개만 읽히는 경우가 생김
+    # → 목록이 since_day 보다 오래된 리뷰까지 닿았는지 기록. 못 닿았으면 가장 오래 읽은 날의 다음 날부터만 정확
+    ds = sorted(d for d in bag.values() if d)
+    NV_COVER["cover"] = since_day if (ds and ds[0] < since_day) else (
+        (datetime.strptime(ds[0], "%Y-%m-%d") + timedelta(days=1)).strftime("%Y-%m-%d") if ds else "9999-12-31")
     m = re.search(r"\n리뷰([\d,]+)\n", body)
     return out, (int(m.group(1).replace(",", "")) if m else None)
 
 
+NV_COVER = {}
 BLOG_DATE_KEYS = ("date", "created", "createdString", "createdDate", "writtenDate", "postDate", "regDate", "displayDate")
 DOT_DATE_RE = r"(?<![\d.])(?:\d{2,4}\.\d{1,2}\.\d{1,2}\.?(?!\d)|\d{1,2}\.\d{1,2}\.(?=[월화수목금토일]))"
 
