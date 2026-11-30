@@ -1,47 +1,53 @@
-# 북울산·안동 홈페이지 '매니저' 탭 구조와 매니저별 리뷰 수 점검 (로그만)
-import sys, re, json
+# 리뷰 수집 점검용 (261130): 네이버 방문자 목록을 넘길 때 무슨 일이 생기는지 기록
+#   python scripts/review_debug.py 11765069 11765126 ...
+import sys, json, re, os
 sys.path.insert(0, "scripts")
 import review_collect as rc
 from playwright.sync_api import sync_playwright
-STORES = {"북울산본점": ("ST00002548", 94), "안동본점": ("ST00002640", 72)}
-SINCE, UNTIL = "2026-11-01", "2026-11-19"
-LINKS = """() => [...document.querySelectorAll('a')].map(a => [a.innerText.trim().slice(0, 20), a.getAttribute('href') || '']).filter(x => x[1] && !x[1].startsWith('javascript') && x[1] !== '#')"""
+
+CANDS = """() => [...document.querySelectorAll('a,button,span,div')].filter(e => e.children.length <= 2 && /더보기/.test(e.innerText || '') && (e.innerText||'').length < 30 && e.offsetParent !== null)
+  .map(e => ({tag: e.tagName, txt: (e.innerText||'').trim(), cls: (e.className||'').toString().slice(0,60), top: Math.round(e.getBoundingClientRect().top + window.scrollY), role: e.getAttribute('role')}))"""
+
+os.makedirs("debug", exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch(headless=True)
-    pg = b.new_page(locale="ko-KR")
-    for name, (lg, hq) in STORES.items():
-        print(f"\n■ {name} (본사 합계 {hq})")
-        pg.goto(f"https://bestshop.lge.co.kr/storehub/dtl-{lg}/review", wait_until="networkidle", timeout=40000); pg.wait_for_timeout(1500)
-        tabs = [l for l in pg.evaluate(LINKS) if "매니저" in l[0] or "manager" in l[1].lower() or "mng" in l[1].lower()]
-        print("   매니저 관련 링크:", tabs[:10])
-        try:
-            pg.get_by_role("link", name=re.compile("^매니저$")).first.click(timeout=5000)
-        except Exception:
-            try: pg.locator("text=매니저").first.click(timeout=5000)
-            except Exception as e: print("   매니저 탭 클릭 실패", e)
+    pg = b.new_page(user_agent=rc.MOBILE_UA, locale="ko-KR")
+    for nv in sys.argv[1:]:
+        bag, gq = {}, []
+        def walk(o):
+            if isinstance(o, dict):
+                if "visited" in o and "created" in o and o.get("id"):
+                    bag[o["id"]] = (rc._md_to_date(o["created"]), o.get("visited"), o.get("created"))
+                for x in o.values(): walk(x)
+            elif isinstance(o, list):
+                for x in o: walk(x)
+        def on_resp(r):
+            if "graphql" in r.url:
+                try:
+                    j = r.json(); walk(j); gq.append(len(json.dumps(j)))
+                except Exception as e:
+                    gq.append("err " + str(e)[:60])
+        pg.on("response", on_resp)
+        pg.goto(f"https://m.place.naver.com/place/{nv}/review/visitor?reviewSort=recent", wait_until="domcontentloaded", timeout=30000)
         pg.wait_for_timeout(3000)
-        print("   매니저 탭 URL:", pg.url)
-        print("   매니저 탭 화면:", pg.inner_text("body")[:700].replace("\n", " / "))
-        names = pg.evaluate("""() => [...document.querySelectorAll('*')].filter(e => e.children.length === 0 && /^[가-힣]{2,4} (매니저|부지점장|지점장|명장)$/.test((e.innerText || '').trim())).map(e => e.innerText.trim())""")
-        names = list(dict.fromkeys(names))
-        print("   매니저 이름:", names)
-        total, seen = 0, set()
-        for k, nm in enumerate(names):
-            try:
-                pg.goto(f"https://bestshop.lge.co.kr/storehub/dtl-{lg}/manager", wait_until="networkidle", timeout=30000); pg.wait_for_timeout(1200)
-                pg.get_by_text(nm, exact=True).first.click(timeout=5000); pg.wait_for_timeout(2500)
-                url = pg.url
-                try: pg.get_by_text(re.compile("리뷰")).last.scroll_into_view_if_needed(timeout=2000)
-                except Exception: pass
-                rc._expand(pg, lambda: re.findall(rc.DATE_RE, pg.inner_text("body")), SINCE, 30)
-                body = pg.inner_text("body")
-                ds = [d for d in re.findall(rc.DATE_RE, body) if SINCE <= d <= UNTIL]
-                total += len(ds)
-                print(f"   {nm}: {url[-70:]} → 11/1~11/19 {len(ds)}건")
-                if k == 0:
-                    m = re.search(rc.DATE_RE, body)
-                    print("   [구조]", body[:250].replace("\n", " / "), " ... ", body[max(0, m.start()-150):m.end()+150].replace("\n", " / ") if m else "날짜 없음")
-            except Exception as e:
-                print("   실패:", nm, str(e)[:120])
-        print(f"   매니저 페이지 합계 11/1~11/19 = {total}")
+        try:
+            walk(json.loads(pg.evaluate("() => JSON.stringify(window.__APOLLO_STATE__ || {})")))
+        except Exception:
+            pass
+        log = []
+        for i in range(12):
+            ds = sorted(v[0] for v in bag.values() if v[0])
+            c = pg.evaluate(CANDS)
+            log.append({"step": i, "n": len(bag), "min": ds[0] if ds else None, "max": ds[-1] if ds else None,
+                        "cands": c[-6:], "graphql": gq[-3:]})
+            ok = pg.evaluate(rc.CLICK_MORE)
+            log[-1]["clicked"] = ok
+            pg.wait_for_timeout(2500)
+        pg.screenshot(path=f"debug/{nv}.png", full_page=False)
+        body = pg.inner_text("body")
+        out = {"nv": nv, "url": pg.url, "log": log, "sample": list(bag.values())[:15],
+               "body_head": body[:1500], "body_tail": body[-1500:]}
+        json.dump(out, open(f"debug/{nv}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(json.dumps({"nv": nv, "steps": [(l["n"], l["min"], l["clicked"]) for l in log]}, ensure_ascii=False))
+        pg.remove_listener("response", on_resp)
     b.close()

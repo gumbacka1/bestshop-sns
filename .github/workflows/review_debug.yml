@@ -1,5 +1,8 @@
-name: 리뷰 점검(6개 지점)
-on: workflow_dispatch
+name: 리뷰 수집 점검(네이버 화면 기록)
+on:
+  workflow_dispatch:
+    inputs:
+      ids: { description: "네이버 플레이스 번호(띄어쓰기로)", required: true, default: "11765069 11765126 13564583 32876324" }
 jobs:
   debug:
     runs-on: ubuntu-latest
@@ -9,4 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install playwright openpyxl && python -m playwright install --with-deps chromium
-      - run: python scripts/review_debug.py
+      - run: python scripts/review_debug.py ${{ github.event.inputs.ids }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: debug, path: debug/ }
