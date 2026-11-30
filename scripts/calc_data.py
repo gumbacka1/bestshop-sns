@@ -67,12 +67,15 @@ json.dump(rk, open(os.path.join(B, 'calc/ranking.json'), 'w', encoding='utf-8'),
 print('ranking', {c: len(v.get('일시불', [])) for c, v in rk.items()})
 
 # 대결카드용 사양 (냉장고·김치냉장고·TV·세탁·건조·에어컨 등, 닷컴 공개 사양)
-SPC = {'냉장고', '김치냉장고', 'TV', '세탁기', '세탁 건조기', '의류건조기', '에어컨', '컨버터블 패키지', '스탠바이미', '의류관리기', '식기세척기', '전기레인지', '정수기'}
+SPC = {'냉장고', '김치냉장고', 'TV', '세탁기', '세탁 건조기', '의류건조기', '에어컨', '컨버터블 패키지', '스탠바이미', '의류관리기', '식기세척기', '전기레인지', '정수기',
+       '청소기', '무선청소기', '공기청정기', '360° 공기청정기', '가습 공기청정기', '가습기', '제습기', '광파오븐/전자레인지', '와인셀러', '안마의자', '바스에어시스템'}
+SP_FIRST = re.compile(r'제조국|소비전력|에너지 소비효율|출시년월|제품 크기|^크기|무게|소음|전체 용량|용량|화면 크기|해상도|패널|색상|타입|설치')
+SP_DROP = re.compile(r'인증|품질보증|A/S 책임자|전화번호|제조자')
 sp = {}
 for i in P:
     m = i.get('modelName'); c = i.get('categoryName')
     if not m or c not in SPC: continue
-    s = {k: v for k, v in (i.get('specs') or {}).items() if v and len(str(v)) <= 60}
-    sp[m] = dict(list(s.items())[:40])
+    s = [(k, v) for k, v in (i.get('specs') or {}).items() if v and len(str(v)) <= 60 and not SP_DROP.search(k)]
+    sp[m] = dict(sorted(s, key=lambda kv: 0 if SP_FIRST.search(kv[0]) else 1))
 json.dump(sp, open(os.path.join(B, 'calc/specs.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('specs', len(sp), os.path.getsize(os.path.join(B, 'calc/specs.json')))
