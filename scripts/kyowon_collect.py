@@ -207,16 +207,29 @@ def debug_dump(page):
         log('  [점검]', k, ':', v)
 
 
+NODATA = {'on': False}   # 261201: '추출 건수가 없습니다' 알림이 뜨면 엑셀을 3분씩 기다리지 않음
+
+
 def try_excel(page):
     el = page.locator('a:has(img[src*="excel" i]), a:has(img[src*="xls" i]), a:has-text("엑셀"), img[src*="excel" i]').first
     if not el.count():
         log('  엑셀 버튼 없음')
         return None
+    if NODATA['on']:
+        return None
     try:
-        with page.expect_download(timeout=180000) as dl:
-            el.click()
+        got = []
+        page.once('download', lambda d: got.append(d))
+        el.click()
+        for _ in range(360):
+            if got or NODATA['on']:
+                break
+            page.wait_for_timeout(500)
+        if not got:
+            log('  엑셀 없음(' + ('추출 건수 없음 알림' if NODATA['on'] else '3분 초과') + ')')
+            return None
         fp = Path(tempfile.mkdtemp()) / 'kw.xls'
-        dl.value.save_as(fp)
+        got[0].save_as(fp)
         rows = read_file(fp)
         fp.unlink(missing_ok=True)
         return rows
@@ -304,22 +317,31 @@ def collect_site(pw_ctx, key, cfg, d1, d2, match, today, yday, months=(), gb=())
     br = pw_ctx.chromium.launch()
     ctx = br.new_context(accept_downloads=True, locale='ko-KR', timezone_id='Asia/Seoul')
     page = ctx.new_page()
-    page.on('dialog', lambda d: (log('  [알림창]', d.message[:100]), d.accept()))
+    def on_dialog(d):
+        log('  [알림창]', d.message[:100])
+        if '추출 건수가 없' in d.message:
+            NODATA['on'] = True
+        d.accept()
+    page.on('dialog', on_dialog)
     try:
         login(page, cfg['base'], uid, pw)
         log(' ', cfg['label'], '로그인 됨')
         def grab(cond, name, a=d1, b=d2):
+            NODATA['on'] = False
             search(page, cfg['base'], a, b, cond)
             if DEBUG:
                 debug_dump(page)
             got, how = try_excel(page), 'excel'
             if not got:
+                NODATA['on'] = False
                 search(page, cfg['base'], a, b, cond)
                 got, how = try_pages(page), 'pages'
             if not got:   # 261124: 사이트가 가끔 '추출 건수가 없습니다'를 잘못 띄움 → 한 번 더
                 page.wait_for_timeout(5000)
+                NODATA['on'] = False
                 search(page, cfg['base'], a, b, cond)
                 got, how = try_excel(page), 'excel(재시도)'
+            got = got or []   # 261201: 1일 아침처럼 진짜 0건이면 빈 목록
             log(' ', cfg['label'], name, how, len(got), '줄')
             return got
         # 261123 사용자 결정: 완료 = 신청완료일자 기준(조회 조건 '신청완료'), 예약 = 접수일자 기준
@@ -478,7 +500,7 @@ def main():
     if prev_sites:
         data['prev'] = {'ym': pm[0], 'from': pm[1], 'to': pm[2],
                         'at': max((v.get('at') or '') for v in prev_sites.values()), 'sites': prev_sites}
-    if not any(s.get('ok') for s in sites.values()) and prev:
+    if not any(s.get('ok') for s in sites.values()) and not prev_sites and prev:
         sys.exit('두 사이트 모두 실패 — 이전 자료 유지')
     OUT.write_text(json.dumps(enc(data, apw), ensure_ascii=False), encoding='utf-8')
     import difflib
