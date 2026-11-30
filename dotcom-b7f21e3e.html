@@ -130,12 +130,17 @@ const pre=(a,b)=>{let i=0;while(i<a.length&&a[i]===b[i])i++;return i};
 /* 닷컴에서 본 모델에 맞춰 추천 순서 정리: 같은 크기 → 한 단계 위 크기 → 작은 크기, 같은 크기 안에서는 닷컴 가격과 가까운 순. 크기 없는 제품은 가격 가까운 순 */
 function inch(m){const x=String(m||'').match(/^(?:OLED|[A-Z]{0,3})?(\d{2,3})(?=[A-Z])/);const v=x?+x[1]:0;return v>=24&&v<=120?v:0}
 function dotItem(c,m){for(const g of c.groups)for(const L of [c.buy[g]||[],c.sub[g]||[]]){const i=L.find(x=>x.m===m);if(i)return i}return null}
+/* 같은 종류끼리만 추천: 이름에 종류 단어가 있으면 매장 모델도 같은 종류여야 함 (없으면 빈칸) */
+const FAM=[/일반냉장고/,/Fit ?& ?Max/i,/양문형/,/로봇|HOM-BOT|로보킹|로니/i,/코드제로 (?:AI )?(?:오브제컬렉션 )?A\d|무선/,/CYKING|유선/];
+function famOf(t){const i=FAM.findIndex(re=>re.test(t||''));return i}
+function famOk(c,m,rl){const me=(dotItem(c,m)||{}).n||(mdOf(m)||{}).n||'',f=famOf(me);return rl.filter(r=>{const t=((mdOf(r['모델'])||{}).n||'')+' '+(r['구분']||''),g=famOf(t);return f<0?g<0||c.name!=='냉장고':g===f})}
 function fitSort(c,m,rl){if(!rl.length)return rl;const it0=dotItem(c,m)||{},dp=it0.price||it0.orig||(mdOf(m)||{}).p||0,sz=inch(m),pr=r=>r['결제가']||(mdOf(r['모델'])||{}).p||0,ord=new Map(rl.map((r,i)=>[r,i]));
  if(sz&&rl.some(r=>inch(r['모델']))){const ks=new Set(rl.map(r=>r['구분']));const pool=rl.concat(prow().filter(z=>ks.has(z['구분'])&&!isOff(z)&&!rl.includes(z)&&inch(z['모델'])));
   const ups=[...new Set(pool.map(r=>inch(r['모델'])).filter(v=>v>sz))].sort((a,b)=>a-b),key=r=>{const v=inch(r['모델']);return v===sz?0:v>sz?1+ups.indexOf(v):50+(sz-v)};
   const seen=new Set();return pool.filter(r=>!seen.has(r['모델'])&&seen.add(r['모델'])).sort((a,b)=>key(a)-key(b)||(dp?Math.abs(pr(a)-dp)-Math.abs(pr(b)-dp):0)||(ord.has(a)?ord.get(a):99)-(ord.has(b)?ord.get(b):99)).slice(0,5)}
  return dp?rl.slice().sort((a,b)=>Math.abs(pr(a)-dp)-Math.abs(pr(b)-dp)):rl}
-function storeFor(c,m){const rk=recKey(c,m),rl=fitSort(c,m,(REC[rk]||[]).map(promoOf).filter(Boolean).filter((r,i,a)=>a.indexOf(r)===i)),same0=promoOf(m);
+function storeFor(c,m){const rk=recKey(c,m),rl=fitSort(c,m,famOk(c,m,(REC[rk]||[]).map(promoOf).filter(Boolean).filter((r,i,a)=>a.indexOf(r)===i))),same0=promoOf(m);
+ if(!rl.length&&Object.keys(REC).length)return same0?{same:true,list:[same0],bplus:null,why:''}:{same:false,list:[],why:''};
  if(rl.length){if(same0)return {same:true,list:[same0],bplus:rl.find(r=>r['모델']!==same0['모델']&&(r['결제가']||0)>(same0['결제가']||0))||rl.find(r=>r['모델']!==same0['모델'])||null,why:'',rec:rl};return {same:false,list:rl,why:'',picked:true,rec:rl}}
  const mp=P&&P.rules&&P.rules['추천매칭']&&P.rules['추천매칭'][m],same=promoOf(m);
  if(same)return {same:true,list:[same],bplus:mp&&mp[1]!==same['모델']?promoOf(mp[1]):null,why:mp?mp[2]:''};
@@ -184,23 +189,18 @@ function compareTable(c,x,st,lab){const sp=specRows(x.m,st.m,x,st),df=r=>(r[1]||
 let CU={};function careOf(m){const x=MD[m]||mdOf(m)||{};if(!x.c)return null;const v=CV[x.c+'|'+(x.s||'')]||Object.entries(CV).find(([k])=>k.startsWith(x.c+'|'))?.[1];if(!v)return null;
  let u=CU[x.m]||CU[m];if(!u){try{const re=reOf(m);const k=Object.keys(CU).find(k=>re.test(k));if(k)u=CU[k]}catch(e){}}
  return Object.assign({},v,{url:u?'https://www.lge.co.kr'+u:'',own:!!u})}
-function totalBlock(x,st){const r=st.row||{},sub=r['최종구독월'],pr=r['체감가']||r['결제가'],card=+S.card||0,pv=+S.pv||0;
- if(!sub)return `<div class="st2">6년 총액 비교</div><div class="shop">이 매장 모델은 구독이 없어요. 일시불 ${pr?won(pr)+'원':'-'}으로 비교하세요.</div>`;
- const tot=sub*72,cd=Math.min(card,sub)*72,feel=tot-cd-pv,gap=feel-(x.max||0),lumpFar=pr&&x.max&&pr>x.max*1.15,cv=careOf(st.m);
- return `<div class="st2">6년 총액 비교</div>
- <div class="vd${gap<=0?' ok':''}"><div class="t">매장 구독 6년 vs 닷컴 일시불</div><div class="b">${gap<=0?'매장이 '+won(-gap)+'원 덜 내요':'매장이 '+won(gap)+'원 더 내요'}</div>${gap>0&&!pv?`<div class="s">케어·A/S 가치가 ${won(gap)}원 이상이면 매장이 같거나 유리해요</div>`:''}</div>
- <div class="grp d">닷컴 · ${esc(x.m)}</div><div class="kv"><span class="l">일시불 최대혜택가</span><span class="r"><b>${won(x.max)}원</b></span></div>
- <div class="grp">매장 · ${esc(st.m)} 구독 6년</div>
- <div class="kv"><span class="l">월 ${won(sub)}원 × 72개월</span><span class="r">${won(tot)}원</span></div>
- <div class="kv sub"><span class="l">제휴카드 할인 (월) <input id="pg_card" class="inp" inputmode="numeric" value="${card||''}" placeholder="0"></span><span class="r">${cd?'−'+won(cd)+'원':''}</span></div>
- <div class="kv sub"><span class="l">케어·A/S 가치 <button class="ab" id="carebtn" style="padding:0 7px;border-radius:50%">?</button> <input id="pg_pv" class="inp" inputmode="numeric" value="${pv||''}" placeholder="BEST AI 값"></span><span class="r">${pv?'−'+won(pv)+'원':''}</span></div>
- <div class="kv kvt"><span class="l">실제 부담 (6년)</span><span class="r">${won(feel)}원</span></div>
- ${lumpFar?'':`<div class="kv"><span class="l">참고: 매장 일시불</span><span class="r">${pr?won(pr)+'원':'-'}</span></div>`}
+function totalBlock(x,st){const r=st.row||{},cv=careOf(st.m),pv=+S.pv||0;
+ const hasL=!!r['결제가'],hasS=!!r['최종구독월'],L=hasL?lumpCalc([r]):null,M=hasS?mixCalc([Object.assign({},r,{_t:'sub'})]):null,sF=M?M.final-pv:0,best=[hasL?L.final:null,hasS?sF:null].filter(v=>v!=null),bm=best.length?Math.min(...best):0,gap=bm-(x.max||0);
+ return `<div class="st2">한눈에 비교 <span style="font-size:11px;font-weight:400;color:#888">이 제품 하나 기준</span></div>
+ <div class="kv"><span class="l">닷컴 일시불<small>엘지닷컴 최대혜택가 · ${esc(x.m)}</small></span><span class="r"><b>${won(x.max)}원</b></span></div>
+ ${hasL?`<div class="kv"><span class="l">매장 일시불<small>할인·포인트·카드 판촉 모두 적용</small></span><span class="r"><b style="color:#A50034">${won(L.final)}원</b></span></div>`:''}
+ ${hasS?`<div class="kv"><span class="l">매장 구독 6년<small>월 ${won(M.month)}원 · 혜택 모두 적용${S.card||S.preK?' (제휴카드·선납 포함)':''}</small></span><span class="r"><b style="color:#A50034">${won(sF)}원</b></span></div>`:''}
+ <div class="kv sub"><span class="l">케어·A/S 가치 <button class="ab" id="carebtn" style="padding:0 7px;border-radius:50%">?</button> <input id="pg_pv" class="inp" inputmode="numeric" value="${pv||''}" placeholder="BEST AI 값"></span><span class="r">${pv?'구독에서 −'+won(pv)+'원':''}</span></div>
+ ${best.length?`<div class="vd"><div class="b">${gap<=0?'매장이 '+won(-gap)+'원 덜 내요':'매장이 '+won(gap)+'원 더 내요'}</div><div class="s">제휴카드·선납·포인트 입력은 오른쪽 계산기에서 하면 여기도 같이 바뀌어요</div></div>`:''}
  <div id="carebox" style="display:none;margin-top:8px" class="shop"><b>${esc(cv&&cv.title||'케어서비스')}</b>
   ${cv&&cv.care?`<video controls playsinline preload="metadata" style="width:100%;margin-top:6px;border-radius:8px;background:#000" src="${esc(cv.care)}"></video>`:'<div style="color:#888;margin-top:4px">이 품목은 엘지닷컴에 케어 영상이 없어요</div>'}
   ${cv&&cv.items&&cv.items.length?`<div style="margin-top:6px">${[...new Set(cv.items.filter(t=>t!=='케어서비스'&&!/방문 주기/.test(t)))].map(esc).join(', ')}</div>`:''}
-  ${cv&&cv.url?`<div style="font-size:12px;margin-top:4px"><a href="${esc(cv.url)}" target="_blank">엘지닷컴에서 ${esc(st.m.replace(/\*/g,''))} 케어 내용 보기</a></div>`:''}</div>
- ${lumpFar?'<div class="foot" style="padding:6px 0 0">매장 일시불이 닷컴보다 많이 높아서 일시불 비교는 뺐어요.</div>':''}`}
+  ${cv&&cv.url?`<div style="font-size:12px;margin-top:4px"><a href="${esc(cv.url)}" target="_blank">엘지닷컴에서 ${esc(st.m.replace(/\*/g,''))} 케어 내용 보기</a></div>`:''}</div>`}
 function vsView(){
   const c=D.cats[S.cat],x=info(c,S.view.m),f0=storeFor(c,S.view.m),f=f0.same?{list:[f0.bplus,f0.list[0]].filter(Boolean),why:f0.why,picked:true,up:true}:f0,stm=S.view.st||(f.list[0]&&f.list[0]['모델']),st=info(c,stm),r=st.row||{};
   let h=`<div class="back" onclick="back()">‹ ${esc(c.name)} 목록으로</div><div class="dv"><div class="dl">`;
@@ -319,7 +319,8 @@ const brk2=(l,v)=>{for(const[a,b]of l)if(v>=a)return b;return 0};
 function mdOf(m){if(MD[m])return MD[m];try{const re=reOf(m);for(const k in MD)if(re.test(k))return MD[k]}catch(e){}return null}
 function lineOf(m,mode){const x=mdOf(m)||{},r=promoOf(m);
  if(mode==='shop'){const list=(r&&r['결제가'])||x.p||0,noLump=!(r&&r['결제가']),dc=r?((r['활성화']||0)+(r['캐시백']||0)):0;return {m,n:x.n||m,g:x.g||(r&&r.g)||'',mb:x.mb,sm:x.sm,p:list,d:0,cp:dc,pc:0,pt:(r&&r['포인트'])||0,shop:!!r,noLump}}
- return {m,n:x.n||m,g:x.g||'',mb:x.mb,sm:x.sm,p:x.p||0,d:x.d||0,cp:x.cp||0,pc:x.pc||0,pt:0}}
+ const dd=dotFind(m);return {m,n:x.n||(dd&&dd.n)||m,g:x.g||'',mb:x.mb,sm:x.sm,p:x.p||(dd&&(dd.orig||dd.price))||0,d:x.p?(x.d||0):(dd&&dd.orig&&dd.price?dd.orig-dd.price:0),cp:x.cp||0,pc:x.pc||0,pt:0,mx:dd&&dd.max||0}}
+function dotFind(m){if(!window.__DF){window.__DF={};D.cats.forEach(c=>c.groups.forEach(g=>(c.buy[g]||[]).forEach(i=>{if(!window.__DF[i.m])window.__DF[i.m]=i})))}return window.__DF[m]||null}
 function calc2(lines,mode,cardName){const card=CR.cards[cardName]||CR.cards['기타 결제'],o={count:lines.length,notes:[]};
  o.list=lines.reduce((a,l)=>a+l.p,0);o.member=lines.reduce((a,l)=>a+l.d,0);o.coupon=lines.reduce((a,l)=>a+l.cp,0);o.pay=Math.max(0,o.list-o.member-o.coupon);
  const seen=new Set();let lg=0,sm=0;lines.forEach(l=>{if(!l.mb||seen.has(l.g))return;seen.add(l.g);l.sm?sm++:lg++});o.large=lg;o.small=sm;
@@ -331,20 +332,20 @@ function calc2(lines,mode,cardName){const card=CR.cards[cardName]||CR.cards['기
  o.payDc=mode==='shop'?0:(card.pay&&o.pay>=500000?Math.min(Math.floor(o.pay*0.07/100)*100,1000000):0);
  if(mode==='shop'){o.point=brk((P&&P.rules&&P.rules['금액대포인트_총구매_11월17~30'])||[],o.list)+lines.reduce((a,l)=>a+(l.pt||0),0);o.gift=0;o.notes.push('매장 카드 청구할인은 판촉 조건 확인 후 따로 더해 주세요')}
  else{o.point=brk2(CR.points,o.pay);o.gift=brk2(CR.gifts,o.pay)}
- lines.filter(l=>l.noLump).forEach(l=>o.notes.push(l.m+'는 매장 판촉에 일시불가가 없어서(구독 위주) 닷컴 판매가로 넣었어요'));if(mode!=='shop'){o.ptAdd=+S.dptAdd||0;o.point+=o.ptAdd}o.benefit=o.cash+o.payDc+o.point;o.final=o.pay-o.benefit;return o}
+ lines.filter(l=>l.noLump).forEach(l=>o.notes.push(l.m+'는 매장 판촉에 일시불가가 없어서(구독 위주) 닷컴 판매가로 넣었어요'));if(mode!=='shop'){o.ptAdd=+S.dptAdd||0;o.point+=o.ptAdd;const mxs=lines.reduce((a,l)=>a+(l.mx||0),0),allMx=lines.every(l=>l.mx);o.etc=0;if(allMx){let e=o.pay-o.cash-o.payDc-mxs;if(e<0&&card.pay){const p2=Math.ceil((mxs+o.cash)/0.93/100)*100,dl=lines.map(l=>dotFind(l.m)||{}),L2=dl.reduce((a,d)=>a+(d.orig||d.price||0),0),P2=dl.reduce((a,d)=>a+(d.price||0),0);if(L2&&P2>o.pay){o.list=L2;o.member=L2-P2}o.coupon=Math.max(0,o.list-o.member-p2);o.pay=o.list-o.member-o.coupon;o.payDc=o.pay>=500000?Math.min(Math.floor(o.pay*0.07/100)*100,1000000):0;e=o.pay-o.cash-o.payDc-mxs;o.notes.push('엘지닷컴 가격이 바뀌어서 할인 결제가를 지금 표시 금액에 맞췄어요')}o.etc=Math.max(0,e);if(e<-100){o.fix=-e;o.notes.push('엘지닷컴 가격 정보가 바뀐 모델이라, 최대혜택가는 엘지닷컴 표시 금액으로 보여 줘요')}}o.maxP=allMx?mxs:o.pay-o.cash-o.payDc-o.etc;o.benefit=o.cash+o.payDc+o.etc;o.final=o.maxP;return o}o.benefit=o.cash+o.payDc+o.point;o.final=o.pay-o.benefit;return o}
 function cartLines(dm,sm){const mode=S.cmode==='dot'?'dot':'shop',main=mode==='shop'?sm:dm;return [lineOf(main,mode)].concat(S.adds.map(a=>lineOf(a['모델']||a.m,mode)))}
 function calcBlock(dm,sm){if(!P&&S.cmode!=='dot')S.cmode='dot';const L=cartLines(dm,sm),r=calc2(L,S.cmode==='dot'?'dot':'shop',S.pcard),R0=(x,y,c)=>`<div class="crow${c?' '+c:''}"><span>${x}</span><span>${y}</span></div>`;
  window.__cl=[dm,sm];
- return `<div class="sec"><div class="st2">닷컴 계산기 그대로 <span style="font-size:11px;font-weight:400;color:#888">닷컴 일시불 · 매장 일시불 · 매장 구독 (매장은 판촉안 기준)</span></div>
+ return `<div class="sec"><div class="st2">계산기</div>
  <div class="mode" style="margin:0 0 8px"><button class="${S.cmode==='dot'?'on':''}" data-cm="dot">닷컴 · 일시불 (${esc(dm)})</button>${P?`<button class="${S.cmode==='lump'?'on':''}" data-cm="lump">매장 · 일시불</button><button class="${S.cmode==='shop'?'on':''}" data-cm="shop">매장 · 구독</button>`:''}</div>
  ${S.cmode==='shop'||S.cmode==='lump'?storeMixHTML(sm)+'</div>':S.cmode==='pre'?preCalcHTML(sm)+'</div>':`<div class="cbox">${L.map(l=>`<div class="crow"><span><b>${esc(l.m)}</b>${l.mb?' <span class="pl">다품목</span>':''}<br><small style="color:#888">${esc(l.n)}</small></span><span>${won(l.p-l.d-l.cp)}원</span></div>`).join('')}</div>
  <div class="cbox"><div class="crow big"><b>할인 결제가</b><b style="color:#A50034">${won(r.pay)}원</b></div>${R0('판매가',won(r.list)+'원')}${R0('ㄴ 회원 할인','-'+won(r.member)+'원','sub')}${R0(S.cmode==='shop'?'ㄴ 매장 할인 (활성화·캐시백)':'ㄴ 쿠폰 할인','-'+won(r.coupon)+'원','sub')}</div>
  <div class="cbox"><div class="crow big"><b>구매 후 예상 혜택</b><b>${won(r.benefit)}원</b></div>
   <select id="pcard" style="width:100%;padding:7px;border:1px solid #ccc;border-radius:7px;margin:4px 0">${Object.keys(CR.cards).map(k=>`<option ${k===S.pcard?'selected':''}>${k}</option>`).join('')}</select>
   ${R0('제품별 캐시백 (최대)',won(r.prodCash)+'원')}${R0('다품목 캐시백',won(r.multi+r.smallCash)+'원')}${R0('ㄴ 기본+추가 : '+r.large+'품목',won(r.multi)+'원','sub')}${R0('ㄴ 소형가전 : '+r.small+'품목',won(r.smallCash)+'원','sub')}
-  ${S.cmode==='shop'?'':R0('결제일 할인 7% (최대)',won(r.payDc)+'원')}${R0(S.cmode==='shop'?'금액대·모델 포인트':'멤버십 포인트 적립',won(r.point)+'P')}<div class="crow sub"><span>포인트 직접 입력 (추가)</span><span><input id="dptadd" inputmode="numeric" value="${S.dptAdd||''}" placeholder="0" style="width:90px;padding:2px;border:1px solid #ccc;border-radius:5px;text-align:right">P</span></div>
+  ${R0('결제일 할인 7% (최대)',won(r.payDc)+'원')}${r.etc?R0('그 밖의 닷컴 할인 (캐시백·카드 등)',won(r.etc)+'원'):''}
   ${r.notes.length?`<div class="note" style="margin-top:6px">${r.notes.map(esc).join('<br>')}</div>`:''}</div>
- <div class="cbox"><div class="crow big"><b>최종 혜택 적용 금액</b><b style="color:#A50034">${won(r.final)}원</b></div>${r.gift?`<div style="font-size:12px;color:#888">+ 금액대 사은품 ${won(r.gift)}원 상당</div>`:''}</div></div>`}`}
+ <div class="cbox"><div class="crow big"><b>최대혜택가</b><b style="color:#A50034">${won(r.final)}원</b></div><div style="font-size:12px;color:#888">엘지닷컴에 표시되는 최대혜택가와 같은 금액이에요</div>${R0('+ 멤버십 포인트 적립 (최대혜택가에 미포함)',won(r.point)+'P','sub')}<div class="crow sub"><span>포인트 직접 입력 (추가)</span><span><input id="dptadd" inputmode="numeric" value="${S.dptAdd||''}" placeholder="0" style="width:90px;padding:2px;border:1px solid #ccc;border-radius:5px;text-align:right">P</span></div>${r.gift?`<div style="font-size:12px;color:#888">+ 금액대 사은품 ${won(r.gift)}원 상당</div>`:''}</div></div>`}`}
 
 
 /* ── 매장 기준 = 구독 계산기 (규칙·금액은 모두 불러온 판촉 파일에서 읽음, 코드에는 없음) ── */
