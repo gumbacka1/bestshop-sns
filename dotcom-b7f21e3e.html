@@ -271,6 +271,7 @@ function bindPromo(){const cb=document.getElementById('carebtn');if(cb)cb.onclic
  document.querySelectorAll('[data-rcat]').forEach(b=>b.onclick=()=>{S.cat=+b.dataset.rcat;render(true)});
  document.querySelectorAll('select[data-rk]').forEach(x=>x.onchange=()=>{const k=x.dataset.rk,a=(REC[k]||[]).slice();a[+x.dataset.ri]=x.value;while(a.length&&!a[a.length-1])a.pop();if(a.length)REC[k]=a;else delete REC[k];saveRec();render(true)});
  const pe=document.getElementById('pexp');if(pe)pe.onclick=()=>{const d=Object.assign({},P,{rec:REC}),t=new Date(),n=String(t.getFullYear()).slice(2)+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='베샵판촉_추천_'+n+'.json';a.click()};
+ document.querySelectorAll('[data-route]').forEach(b=>b.onchange=()=>{S.noRoute=S.noRoute||{};if(b.checked)delete S.noRoute[b.dataset.route];else S.noRoute[b.dataset.route]=1;render(true)});
  document.querySelectorAll('[data-add2]').forEach(b=>b.onclick=()=>{const c=window.__cands.find(z=>z.g===b.dataset.add2);S.adds.push(Object.assign({},c.sel,{_t:b.dataset.t}));render(true)});
  document.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{S.adds[+b.dataset.tt]._t=b.dataset.t;render(true)});
  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.adds.splice(+b.dataset.rm,1);render(true)});
@@ -363,7 +364,7 @@ function shopCalc(rows){const R=(P&&P.rules)||{},items=rows.filter(r=>r&&r['최�
  o.total=o.pre+o.month*72-o.half;o.cardP=o.pre?cardPromo(o.pre):0;
  const seen=new Set();items.forEach(x=>{const k=eligMB(x.row||{});if(k)seen.add(k)});o.mbN=seen.size;
  const MBT=(R['다품목캐시백_매장']&&R['다품목캐시백_매장']['표'])||{},mx=Math.max(0,...Object.keys(MBT).map(Number));o.mbCash=o.mbN&&mx?(MBT[Math.min(o.mbN,mx)]||0)+(o.mbN>mx?(o.mbN-mx)*Math.round((MBT[mx]||0)/mx):0):0;o.mbPer=o.mbN?Math.round(o.mbCash/o.mbN):0;
- o.ptMB=Math.floor(items.filter(x=>(x.row||{})['경로판촉']==='Y').reduce((a,x)=>a+(x.row['결제가']||(mdOf(x.m)||{}).p||0),0)*((R['경로판촉_구독포인트']&&R['경로판촉_구독포인트']['율'])||0)/100)*100;
+ o.ptMB=Math.floor(items.filter(x=>!(S.noRoute||{})[x.m]).reduce((a,x)=>a+(x.row['결제가']||(mdOf(x.m)||{}).p||0),0)*((R['경로판촉_구독포인트']&&R['경로판촉_구독포인트']['율'])||0)/100)*100;
  o.ptBase=items.reduce((a,x)=>a+(x.row['결제가']||(mdOf(x.m)||{}).p||0),0);
  const T1=R['금액대포인트_총구매_적용']||R['금액대포인트_총구매_11월17~30']||[],T2=R['금액대포인트_구독추가_적용']||R['금액대포인트_구독추가_11월17~30']||[];
  o.pt1=brk(T1,o.ptBase);o.pt2=brk(T2,o.ptBase);const WP=CK()['구독포인트'];o.ptW=WP?items.filter(x=>(x.row['비고']||'').includes(WP['비고키'])).length*WP['금액']:0;
@@ -488,7 +489,7 @@ function benParts(a,b){const L=[['카드 판촉',a.cardP-b.cardP],['다품목 �
 function storeMixHTML(sm){const o=mixCalc(mixRows(sm)),R0=(x,y,c)=>`<div class="crow${c?' '+c:''}"><span>${x}</span><span>${y}</span></div>`,S0=o.S,L0=o.L;
  if(!o.rows.length)return `<div class="cbox">${esc(sm)}는 판촉안에 가격이 없어요.</div>`;
  const tag=t=>`<span class="pl0" style="${t==='sub'?'background:#fde7ee;color:#A50034':''}">${t==='sub'?'구독':'일시불'}</span>`;
- let h=`<div class="cbox">${o.rows.map((r,i)=>`<div class="crow"><span>${tag(r._t)} <b>${esc(r['모델'])}</b>${eligMB(r)?' <span class="pl">다품목</span>':''}${r['경로판촉']==='Y'&&r._t==='sub'?' <span class="pl g">경로판촉</span>':''}<br><small style="color:#888">${esc(r['구분']||'')}</small></span><span>${r._t==='sub'?'월 '+won(r['최종구독월']):won(lumpOf(r))}원</span></div>`).join('')}</div>`;
+ let h=`<div class="cbox">${o.rows.map((r,i)=>`<div class="crow"><span>${tag(r._t)} <b>${esc(r['모델'])}</b>${eligMB(r)?' <span class="pl">다품목</span>':''}${r._t==='sub'?` <label style="font-size:12px;color:#555;white-space:nowrap"><input type="checkbox" data-route="${esc(r['모델'])}" ${(S.noRoute||{})[r['모델']]?'':'checked'}> 경로판촉 5%</label>`:''}<br><small style="color:#888">${esc(r['구분']||'')}</small></span><span>${r._t==='sub'?'월 '+won(r['최종구독월']):won(lumpOf(r))}원</span></div>`).join('')}</div>`;
  if(L0.rows&&L0.rows.length)h+=`<div class="cbox"><div class="crow big"><b>일시불 금액</b><b style="color:#A50034">${won(L0.feel)}원</b></div>${R0('결제가 합계',won(L0.pay)+'원')}${L0.act?R0('ㄴ 활성화','-'+won(L0.act)+'원','sub'):''}${L0.cb?R0('ㄴ 캐시백','-'+won(L0.cb)+'원','sub'):''}
   <div style="margin:6px 0 2px;font-size:13px">매장 자체 할인 ${[0].concat((P&&P.rules&&P.rules['자체할인율'])||[]).map(v=>`<button class="ab" data-sdc="${v}" style="margin:2px 3px 0 0;padding:2px 8px;${(+S.selfDc||0)===v?'background:#A50034;color:#fff':''}">${v?v+'%':'없음'}</button>`).join('')}</div>${L0.self?R0('ㄴ 매장 자체 할인 '+L0.selfR+'%','-'+won(L0.self)+'원','sub'):''}${R0('일시불 결제 금액',won(L0.payAmt)+'원','sub')}</div>`;
  if(S0.items&&S0.items.length){const b=S0.b;h+=`<div class="cbox"><div class="crow big"><b>구독 월 구독료</b><b style="color:#A50034">${won(S0.month)}원</b></div>${R0('판촉 월 합계',won(S0.base)+'원')}
@@ -505,12 +506,13 @@ function storeMixHTML(sm){const o=mixCalc(mixRows(sm)),R0=(x,y,c)=>`<div class="
   ${o.next?`<div class="note">${won(o.next.need)}원 더 담으면 금액대 포인트 +${won(o.next.p)}P</div>`:''}</div>
  <div class="cbox"><div class="crow big"><b>총 실제 부담</b><b style="color:#A50034">${won(o.final)}원</b></div><div style="font-size:12px;color:#888">${L0.rows&&L0.rows.length?'일시불 '+won(o.lumpFeel):''}${L0.rows&&L0.rows.length&&S0.items&&S0.items.length?' + ':''}${S0.items&&S0.items.length?'구독 6년 '+won(o.subTotal):''} − 혜택 ${won(o.benefit)}${S0.items&&S0.items.length?' · 구독 월 '+won(o.month)+'원':''}</div></div>`;
  return h}
-function addBlockStore(){if(!P)return '';const sm=window.__cl[1],base=mixRows(sm),M0=mixCalc(base),have=new Set(base.map(r=>grpOf(r)));const by={};
- prow().forEach(z=>{if(isOff(z)||!(z['최종구독월']||z['결제가'])||have.has(z.g)||['소형','밥솥','틔운','아이어닝','OS Living·계절','제습기'].includes(z.g))return;(by[z.g]=by[z.g]||[]).push(z)});
+const ORD=['얼음정수기','스탠바이미','로봇청소기','식기세척기','스타일러','바스에어'];
+function addBlockStore(){if(!P)return '';const sm=window.__cl[1],base=mixRows(sm),M0=mixCalc(base),have=new Set(base.map(r=>grpOf(r)).flatMap(g=>g==='정수기'?['정수기','얼음정수기']:[g]));const by={};
+ prow().forEach(z=>{if(isOff(z)||!(z['최종구독월']||z['결제가'])||have.has(z.g)||['소형','밥솥','틔운','아이어닝','OS Living·계절','제습기'].includes(z.g))return;const g=z.g==='정수기'&&/^WD72/.test(z['모델'])?'얼음정수기':z.g;if(g==='정수기')return;(by[g]=by[g]||[]).push(z)});
  const dflt=S.cmode==='lump'?'lump':'sub',C=Object.entries(by).map(([g,list])=>{list.sort((a,b)=>((mdOf(b['모델'])||{}).mb||0)-((mdOf(a['모델'])||{}).mb||0)||((mdOf(b['모델'])||{}).rv||0)-((mdOf(a['모델'])||{}).rv||0));
    const sel=(S.addSel[g]&&list.find(z=>z['모델']===S.addSel[g]))||list[0],one=t=>{const add=base.concat([Object.assign({},sel,{_t:t})]),c0=S.card;S.card=0;const A0=mixCalc(base),A1=mixCalc(add);S.card=c0||20000;const C0=mixCalc(base),C1=mixCalc(add);S.card=c0;const M1=mixCalc(add);return {cost:A1.final-A0.final,mon:A1.month-A0.month,monC:C1.month-C0.month,ben:A1.benefit-A0.benefit,parts:benParts(A1,A0)}};
    const cS=sel['최종구독월']?one('sub'):null,cL=sel['결제가']?one('lump'):null,key=(dflt==='sub'?cS:cL)||cS||cL;
-   return {g,list,sel,cS,cL,cost:key?key.cost:0,focus:g in FOC(),mb:!!eligMB(sel)}}).sort((a,b)=>a.cost-b.cost);
+   return {g,list,sel,cS,cL,cost:key?key.cost:0,focus:ORD.includes(g),mb:!!eligMB(sel)}}).sort((a,b)=>(a.focus&&b.focus)?ORD.indexOf(a.g)-ORD.indexOf(b.g):a.focus?-1:b.focus?1:a.cost-b.cost);
  window.__cands=C;const F=C.filter(x=>x.focus),O=C.filter(x=>!x.focus);
  const card=x=>{const z=x.sel,pay=z['결제가'],act=z['활성화']||0,cb=z['캐시백']||0;return `<div class="add"><b>+ ${esc(x.g)}</b>${FOC()[x.g]?`<span class="pl${FOC()[x.g]==='중점'?'':' g'}">${esc(FOC()[x.g])}</span>`:''}${x.mb?'<span class="pl">다품목</span>':''}${z['경로판촉']==='Y'?'<span class="pl g">경로판촉</span>':''}
   <select data-g="${esc(x.g)}">${x.list.map(q=>`<option value="${esc(q['모델'])}" ${q===z?'selected':''}>${esc(q['모델'])}${q['결제가']?' · 일시불 '+won(lumpOf(q)):''}${q['최종구독월']?' · 월 '+won(q['최종구독월']):''}</option>`).join('')}</select>
