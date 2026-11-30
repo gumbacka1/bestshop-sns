@@ -122,8 +122,16 @@ function info(c,m){const it=(c.all||[]).find(i=>i.m===m)||c.groups.map(g=>(c.buy
  return {m,n:it.n||x.n||m,img:it.img||x.img||'',sz:it.sz||(v?(c.name==='냉장고'?v+'L':v+''):''),gr:it.gr||((SP[m]||{})['에너지 소비효율등급']||''),rel:it.rel||'',
   max:it.max||x.mx||(x.p?x.p-x.d:0),price:it.price||(x.p?x.p-x.d:0),only:it.only,row:r}}
 const pre=(a,b)=>{let i=0;while(i<a.length&&a[i]===b[i])i++;return i};
-function storeFor(c,m){const rk=recKey(c,m),rl=(REC[rk]||[]).map(promoOf).filter(Boolean).filter((r,i,a)=>a.indexOf(r)===i),same0=promoOf(m);
- if(rl.length){if(same0)return {same:true,list:[same0],bplus:rl.find(r=>r!==same0)||null,why:'',rec:rl};return {same:false,list:rl,why:'',picked:true,rec:rl}}
+/* 닷컴에서 본 모델에 맞춰 추천 순서 정리: 같은 크기 → 한 단계 위 크기 → 작은 크기, 같은 크기 안에서는 닷컴 가격과 가까운 순. 크기 없는 제품은 가격 가까운 순 */
+function inch(m){const x=String(m||'').match(/^(?:OLED|[A-Z]{0,3})?(\d{2,3})(?=[A-Z])/);const v=x?+x[1]:0;return v>=24&&v<=120?v:0}
+function dotItem(c,m){for(const g of c.groups)for(const L of [c.buy[g]||[],c.sub[g]||[]]){const i=L.find(x=>x.m===m);if(i)return i}return null}
+function fitSort(c,m,rl){if(!rl.length)return rl;const it0=dotItem(c,m)||{},dp=it0.price||it0.orig||(mdOf(m)||{}).p||0,sz=inch(m),pr=r=>r['결제가']||(mdOf(r['모델'])||{}).p||0,ord=new Map(rl.map((r,i)=>[r,i]));
+ if(sz&&rl.some(r=>inch(r['모델']))){const ks=new Set(rl.map(r=>r['구분']));const pool=rl.concat(prow().filter(z=>ks.has(z['구분'])&&!isOff(z)&&!rl.includes(z)&&inch(z['모델'])));
+  const ups=[...new Set(pool.map(r=>inch(r['모델'])).filter(v=>v>sz))].sort((a,b)=>a-b),key=r=>{const v=inch(r['모델']);return v===sz?0:v>sz?1+ups.indexOf(v):50+(sz-v)};
+  const seen=new Set();return pool.filter(r=>!seen.has(r['모델'])&&seen.add(r['모델'])).sort((a,b)=>key(a)-key(b)||(dp?Math.abs(pr(a)-dp)-Math.abs(pr(b)-dp):0)||(ord.has(a)?ord.get(a):99)-(ord.has(b)?ord.get(b):99)).slice(0,5)}
+ return dp?rl.slice().sort((a,b)=>Math.abs(pr(a)-dp)-Math.abs(pr(b)-dp)):rl}
+function storeFor(c,m){const rk=recKey(c,m),rl=fitSort(c,m,(REC[rk]||[]).map(promoOf).filter(Boolean).filter((r,i,a)=>a.indexOf(r)===i)),same0=promoOf(m);
+ if(rl.length){if(same0)return {same:true,list:[same0],bplus:rl.find(r=>r['모델']!==same0['모델']&&(r['결제가']||0)>(same0['결제가']||0))||rl.find(r=>r['모델']!==same0['모델'])||null,why:'',rec:rl};return {same:false,list:rl,why:'',picked:true,rec:rl}}
  const mp=P&&P.rules&&P.rules['추천매칭']&&P.rules['추천매칭'][m],same=promoOf(m);
  if(same)return {same:true,list:[same],bplus:mp&&mp[1]!==same['모델']?promoOf(mp[1]):null,why:mp?mp[2]:''};
  if(mp){const L=[promoOf(mp[0]),promoOf(mp[1])].filter(Boolean).filter((r,i,a)=>a.indexOf(r)===i);if(L.length)return {same:false,list:L,why:mp[2],picked:true}}
