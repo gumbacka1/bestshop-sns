@@ -246,7 +246,7 @@ function promoBar(){const B='padding:6px 12px;border-radius:8px;border:1px solid
  let h=`<div class="pm mgr">${P?`이번 주 판촉: <b>${esc(P.rules&&P.rules['행사']||'불러옴')}</b>`:'<b style="color:#A50034">판촉 자료가 없어요</b> → ⚙ 설정에서 판촉 파일을 넣어 주세요'}<br><button id="setgo" style="${B}${S.set?';background:#333;color:#fff':''}">⚙ 설정</button><button id="cust" style="${B}">고객에게 보여주기</button>`;
  if(S.set)h+=`<div style="margin-top:8px;padding:8px;border:1px solid #ddd;border-radius:10px;background:#fafafa;font-size:13px;line-height:1.9">
   <label style="${B};display:inline-block;cursor:pointer">📂 판촉 파일 바꾸기<input type="file" id="pf" accept=".json,.txt,application/json,text/plain" style="display:none"></label> <span style="color:#888">매주 새 판촉 파일 넣기</span><br>
-  ${P?`<button id="ocgo" style="${B}">📷 판촉안 넣기</button> <span style="color:#888">이미지·PDF·PPT로 바뀐 가격 자동 반영</span><br><button id="pmgo" style="${B}">✏️ 판촉 가격 고치기</button> <span style="color:#888">가격·경로판촉 표로 수정</span><br>
+  ${P?`<button id="ocgo" style="${B}">📷 판촉안 넣기</button> <span style="color:#888">이미지·PDF·PPT·엑셀로 바뀐 가격 자동 반영</span><br><button id="pmgo" style="${B}">✏️ 판촉 가격 고치기</button> <span style="color:#888">가격·경로판촉 표로 수정</span><br>
   <button id="recset" style="${B}">⭐ 이번 주 추천 고르기</button> <span style="color:#888">제품군마다 밀 모델 5개</span><br>
   <button id="pexp" style="${B}">📤 다른 사람에게 보낼 파일 만들기</button> <span style="color:#888">판촉+추천을 파일 하나로</span><br>
   <button id="pdel" style="${B};color:#A50034;border-color:#e3a5b8">판촉 지우기</button>`:''}
@@ -288,6 +288,14 @@ async function pptxPages(file,st,getW){const z=await unzip(await file.arrayBuffe
   else{const rk=sk.replace('slides/','slides/_rels/')+'.rels';if(!z[rk])continue;const rels=dec.decode(await z[rk]()),ims=[...rels.matchAll(/Target="\.\.\/media\/([^"]+\.(?:png|jpe?g))"/gi)].map(m=>'ppt/media/'+m[1]);
    for(const im of ims){if(!z[im])continue;st(file.name+' 슬라이드 그림 읽는 중…');const b=new Blob([await z[im]()]),w=await getW();pages.push({LL:await ocrImgLines(w,b),name:file.name+' '+sk.match(/\d+/)[0]+'번 슬라이드 그림'})}}}
  return pages}
+async function xlsxPages(file){const z=await unzip(await file.arrayBuffer()),dec=new TextDecoder(),X=k=>z[k]?z[k]().then(b=>new DOMParser().parseFromString(dec.decode(b),'application/xml')):null,ss=[];
+ const sd=await X('xl/sharedStrings.xml');if(sd)[...sd.getElementsByTagNameNS('*','si')].forEach(si=>ss.push([...si.getElementsByTagNameNS('*','t')].map(t=>t.textContent).join('')));
+ const wb=await X('xl/workbook.xml'),names=wb?[...wb.getElementsByTagNameNS('*','sheet')].map(x=>x.getAttribute('name')):[],sheets=Object.keys(z).filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort((a,b)=>+a.match(/\d+/)[0]-+b.match(/\d+/)[0]),pages=[];
+ const ci=r=>{let n=0;for(const ch of r.replace(/\d+/g,''))n=n*26+ch.charCodeAt(0)-64;return n-1};
+ for(const [si,sk] of sheets.entries()){const d=await X(sk),rows=[];let nc=1;[...d.getElementsByTagNameNS('*','row')].forEach(r=>{const cells=[];[...r.getElementsByTagNameNS('*','c')].forEach(c=>{const t=c.getAttribute('t'),v=c.getElementsByTagNameNS('*','v')[0],is=c.getElementsByTagNameNS('*','t')[0];let val=t==='s'&&v?ss[+v.textContent]:t==='inlineStr'&&is?is.textContent:v?v.textContent:'';if(val==null||val==='')return;
+   if(t!=='s'&&t!=='inlineStr'&&t!=='str'&&/^-?\d+(\.\d+)?(E-?\d+)?$/i.test(val)){const x=+val;val=Math.abs(x)>=1000?Math.round(x).toLocaleString('en-US'):String(Math.round(x*10)/10)}const k=ci(c.getAttribute('r')||'A');cells.push({k,val:String(val).trim()});nc=Math.max(nc,k+1)});rows.push(cells)});
+  const LL=rows.map(cells=>{const ws=[];cells.forEach(c=>c.val.split(/\s+/).filter(Boolean).forEach(tt=>ws.push({t:tt,x:(c.k+0.5)/nc})));return {text:ws.map(w=>w.t).join(' '),ws}});pages.push({LL,name:file.name+' '+(names[si]||('시트'+(si+1)))})}
+ return pages}
 async function pdfPages(file,st,getW){const lib=pdfLib(),doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),disableFontFace:true,isEvalSupported:false}).promise,pages=[];
  for(let pn=1;pn<=doc.numPages;pn++){st(file.name+' '+pn+'/'+doc.numPages+'쪽 읽는 중…');const pg=await doc.getPage(pn),vp=pg.getViewport({scale:1}),tc=await pg.getTextContent(),it=[];
   tc.items.forEach(o=>{if(!o.str)return;it.push({s:o.str,x0:o.transform[4],x1:o.transform[4]+(o.width||0),y:o.transform[5],h:Math.abs(o.transform[3])||8})});
@@ -300,6 +308,8 @@ async function ocrFiles(files){const st=t=>{const e=document.getElementById('ocs
   const out=[];let n=0;for(const f of files){const nm=(f.name||'').toLowerCase();let pages=[];
    if(/\.pdf$/.test(nm)||f.type==='application/pdf')pages=await pdfPages(f,st,getW);
    else if(/\.pptx$/.test(nm))pages=await pptxPages(f,st,getW);
+   else if(/\.xlsx$/.test(nm)){st(f.name+' 읽는 중…');pages=await xlsxPages(f)}
+   else if(/\.xls$/.test(nm)){st(f.name+': 옛날 엑셀(.xls)은 못 읽어요. 엑셀에서 .xlsx로 저장하거나, 표를 복사해서 붙여 넣어 주세요');continue}
    else if(/\.ppt$/.test(nm)){st(f.name+': 옛날 PPT(.ppt)는 못 읽어요. 파워포인트에서 .pptx로 저장하거나 PDF로 저장해서 넣어 주세요');continue}
    else{st('이미지 읽는 중… '+f.name);pages=[{LL:await ocrImgLines(await getW(),f),name:f.name}]}
    pages.forEach(pg=>{n++;const r=ocrParse(pg.LL,K,n,pg.name);if(r.lines.length)out.push(r)})}
@@ -326,8 +336,8 @@ function ocrRows(){const R=[];(window.__ocr||[]).forEach(im=>im.lines.forEach((l
   R.push({k:im.n+'-'+li,m,raw:l.code.raw||'',line:l.raw,o,v})}));return R}
 function ocrView(){const R=window.__ocr?ocrRows():[],ed=S.ocEd||{},off=S.ocOff||{};
  let h=`<div class="back" onclick="back()">‹ 돌아가기</div><div class="sec"><div class="st2">판촉 이미지로 판촉 표 고치기</div>
- <div class="shop" style="line-height:1.7">판촉안 <b>원본 이미지·PDF·PPT(.pptx)</b>를 넣으면 모델과 금액을 읽어서 지난 판촉과 비교해 줘요.<br>노란 칸(바뀐 값)·빨간 칸(많이 바뀌었거나 결제가·체감가 중 하나만 바뀐 값)·초록 줄(새 모델)만 확인하고 <b>적용</b>을 누르세요.</div>
- <div style="margin:10px 0"><label class="ab" style="display:inline-block;padding:8px 14px;cursor:pointer;background:#A50034;color:#fff;border-radius:8px">📂 판촉 파일 고르기 (이미지·PDF·PPT, 여러 개 가능)<input type="file" id="ocf" accept="image/*,.pdf,.pptx,.ppt,application/pdf" multiple style="display:none"></label> </div><div tabindex="0" style="border:2px dashed #A50034;border-radius:10px;padding:14px;text-align:center;color:#A50034;background:#fff8fa;line-height:1.7"><b>여기를 한 번 누르고 Ctrl+V</b><br><span style="color:#666;font-size:12px">파일 올리기가 막혀 있으면 이렇게 하세요<br>① 판촉 이미지: 캡처(Win+Shift+S)하거나 이미지를 복사<br>② PPT·엑셀·PDF: 표를 드래그해서 복사(Ctrl+C)<br>여러 번 붙여 넣으면 이어서 쌓여요</span></div><div id="ocst" style="color:#A50034;font-size:13px;min-height:18px"></div>`;
+ <div class="shop" style="line-height:1.7">판촉안 <b>원본 이미지·PDF·PPT(.pptx)·엑셀(.xlsx)</b>을 넣으면 모델과 금액을 읽어서 지난 판촉과 비교해 줘요.<br>노란 칸(바뀐 값)·빨간 칸(많이 바뀌었거나 결제가·체감가 중 하나만 바뀐 값)·초록 줄(새 모델)만 확인하고 <b>적용</b>을 누르세요.</div>
+ <div style="margin:10px 0"><label class="ab" style="display:inline-block;padding:8px 14px;cursor:pointer;background:#A50034;color:#fff;border-radius:8px">📂 판촉 파일 고르기 (이미지·PDF·PPT·엑셀, 여러 개 가능)<input type="file" id="ocf" accept="image/*,.pdf,.pptx,.ppt,.xlsx,.xls,application/pdf" multiple style="display:none"></label> </div><div tabindex="0" style="border:2px dashed #A50034;border-radius:10px;padding:14px;text-align:center;color:#A50034;background:#fff8fa;line-height:1.7"><b>여기를 한 번 누르고 Ctrl+V</b><br><span style="color:#666;font-size:12px">파일 올리기가 막혀 있으면 이렇게 하세요<br>① 판촉 이미지: 캡처(Win+Shift+S)하거나 이미지를 복사<br>② PPT·엑셀·PDF: 표를 드래그해서 복사(Ctrl+C)<br>여러 번 붙여 넣으면 이어서 쌓여요</span></div><div id="ocst" style="color:#A50034;font-size:13px;min-height:18px"></div>`;
  if(window.__ocr){const ch=R.filter(r=>r.m&&OF.some(([f])=>r.v[f]!=null&&r.o&&r.v[f]!==r.o[f])).length,nw=R.filter(r=>!r.m).length,miss=window.__ocr.filter(im=>!Object.keys(im.map).length).length;
   h+=`<div class="note">읽은 파일 ${window.__ocr.length}개 · 읽은 줄 ${R.length}개 · 바뀐 모델 ${ch}개 · 못 맞춘 모델 ${nw}개${miss?` · <b>칸을 못 찾은 파일 ${miss}개</b> (아래 칸 이름을 직접 골라 주세요)`:''}</div>`;
   window.__ocr.forEach(im=>{h+=ocrExplain(im);h+=`<div style="font-size:12px;color:#555;margin-top:10px">${esc(im.name)} 칸 맞추기: ${im.cx.map((c,i)=>`<select data-ocmap="${im.n}:${i}" style="font-size:12px;margin:2px"><option value="">${i+1}번째 숫자 칸: 안 씀</option>${OF.map(([f,l])=>`<option value="${f}" ${im.map[i]===f?'selected':''}>${i+1}번째 숫자 칸: ${l}</option>`).join('')}</select>`).join('')}</div>`});
