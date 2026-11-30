@@ -367,6 +367,9 @@ window.addEventListener('load',()=>dash._load());
   <div class="kw-tg" role="tablist" aria-label="교원 화면 고르기">
     <button type="button" data-v="detail" class="on">상세</button><button type="button" data-v="store">지점 요약</button>
   </div>
+  <div class="kw-tg kw-mtg" id="kw-mtg" hidden role="tablist" aria-label="기간 고르기">
+    <button type="button" data-m="cur" class="on">이번 달(진행)</button><button type="button" data-m="prev">지난달 마감</button>
+  </div>
 
   <div id="kw-v-store" hidden>
     <div class="ig-tools"><select class="ig-search" id="kw-st-pick" aria-label="지점 고르기" style="max-width:260px"></select></div>
@@ -528,15 +531,41 @@ window.addEventListener('load',()=>dash._load());
     const key = await crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']);
     try {
       const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(box.iv) }, key, b64(box.ct));
-      KD = JSON.parse(new TextDecoder().decode(pt));
+      FULL = JSON.parse(new TextDecoder().decode(pt));
     } catch (e) { say('교원 자료를 열지 못했어요 (수집 때 쓴 관리자 비밀번호와 달라요)'); return; }
+    // 261201: 월초 1~3일은 지난달 마감을 먼저 보여 줌
+    const saved = ss.get('kwMonth');
+    setMonth(saved === 'cur' || saved === 'prev' ? saved : (Number((FULL.today || '').slice(8, 10)) <= 3 ? 'prev' : 'cur'), true);
+  }
+  let FULL = null, MONTH = 'cur';
+  function setMonth(m, quiet) {
+    if (!FULL) return;
+    const P = FULL.prev;
+    $('kw-mtg').hidden = !P;
+    if (!P) m = 'cur';
+    MONTH = m; if (!quiet) ss.set('kwMonth', m);
+    if (P) {
+      const pm = Number(P.ym.slice(5)), cm = Number(FULL.from.slice(5, 7));
+      const bs = document.querySelectorAll('#kw-mtg button');
+      bs[0].textContent = cm + '월(진행)'; bs[1].textContent = pm + '월 마감';
+      bs.forEach((b) => b.classList.toggle('on', b.getAttribute('data-m') === m));
+    }
+    if (m === 'prev') {
+      const sites = {};
+      Object.keys(FULL.sites).forEach((k) => {   // 월별 표(mon/monm)는 이번 자료 것을 그대로 씀
+        const ps = (P.sites || {})[k] || { ok: false, stores: {}, unmatched: {}, status: {} };
+        sites[k] = Object.assign({}, ps, { mon: FULL.sites[k].mon, monm: FULL.sites[k].monm });
+      });
+      KD = Object.assign({}, FULL, { from: P.from, to: P.to, updated: P.at || FULL.updated, hist: {}, sites, isPrev: true });
+    } else KD = FULL;
     build(); render();
   }
+  document.querySelectorAll('#kw-mtg button').forEach((b) => b.addEventListener('click', () => setMonth(b.getAttribute('data-m'))));
   window.kwUnlock = async (pw) => { try { ss.set('kwKey', await derive(pw)); await load(); } catch (e) { say('교원 자료를 열지 못했어요'); } };
   window.kwMark = (on) => {
     $('kw-tab').hidden = !on;
     if (!on) {
-      ss.del('kwKey'); KD = null;
+      ss.del('kwKey'); KD = null; FULL = null;
       if (!$('sec-kw').hidden) document.querySelector('.ig-sec[data-sec="sec-ig"]').click();
     } else if (!KD) load().catch(() => say('교원 자료를 열지 못했어요'));
   };
@@ -570,7 +599,7 @@ window.addEventListener('load',()=>dash._load());
     const S = KD.sites, st = (k, n) => { const s = S[k] || {}; return n + ' ' + (s.ok ? (s.at || '').slice(11) + ' 수집' : (s.stale ? '수집 실패(이전 값)' : '수집 실패')); };
     const un = (k) => Object.values((S[k] || {}).unmatched || {}).reduce((a, b) => a + b, 0);
     say('교원 수집 ' + KD.updated + ' · ' + st('care', '구독교원') + ' · ' + st('life', '일반교원') + ' · 우리 지점 외 매장 제외(구독교원 ' + f(un('care')) + '·일반교원 ' + f(un('life')) + '구좌)');
-    $('kw-note').textContent = KD.from.slice(5).replace('-', '/') + ' ~ ' + KD.to.slice(5).replace('-', '/') + ' · 완료 = 신청완료일자 기준, 예약 = 접수일자 기준(예약 + 콜대기중) · 숫자는 모두 구좌';
+    $('kw-note').textContent = (KD.isPrev ? Number(KD.from.slice(5, 7)) + '월 마감 · ' : '') + KD.from.slice(5).replace('-', '/') + ' ~ ' + KD.to.slice(5).replace('-', '/') + ' · 완료 = 신청완료일자 기준, 예약 = 접수일자 기준(예약 + 콜대기중) · 숫자는 모두 구좌';
     const t = team(), T = TEAMS.find((x) => x.team === (t || '전체')) || TEAMS[0];
     $('kw-c-d').textContent = f(T.td); $('kw-c-r').textContent = f(T.tr);
     $('kw-c-dt').textContent = f(T.dt); $('kw-c-rt').textContent = f(T.rt);

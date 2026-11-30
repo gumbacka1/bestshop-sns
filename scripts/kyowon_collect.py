@@ -325,6 +325,12 @@ def collect_site(pw_ctx, key, cfg, d1, d2, match, today, yday, months=(), gb=())
         # 261123 사용자 결정: 완료 = 신청완료일자 기준(조회 조건 '신청완료'), 예약 = 접수일자 기준
         done = [r for r in grab('3', '신청완료일자 기준') if r.get('status') in DONE]
         rsv = [r for r in grab('1', '접수일자 기준') if r.get('status') in RSV]
+        # 사이트가 끝 날짜를 무시할 때가 있어서 날짜로 한 번 더 거름 (261201 지난달 마감 조회용)
+        def inr(v):
+            n = re.sub(r'\D', '', str(v or ''))[:8]
+            return len(n) < 8 or d1.replace('-', '') <= n <= d2.replace('-', '')
+        done = [r for r in done if inr(r.get('done_at'))]
+        rsv = [r for r in rsv if inr(r.get('at'))]
         rows, how = done + rsv, 'excel'
         if not done and dt.datetime.now(KST).day > 1:
             raise RuntimeError('신청완료가 0줄 — 사이트 오류로 보고 다시 시도(안 되면 이전 값 유지)')
@@ -397,6 +403,15 @@ def main():
     for m in range(1, now.month):
         last = calendar.monthrange(now.year, m)[1]
         past.append(('%d-%02d' % (now.year, m), '%d-%02d-01' % (now.year, m), '%d-%02d-%02d' % (now.year, m, last)))
+    # 지난달(마감) 범위 — 1월이면 작년 12월 (261201: 월초에 지난달 마감을 보여 주려고)
+    pm_end = now.replace(day=1) - dt.timedelta(days=1)
+    pm = ('%d-%02d' % (pm_end.year, pm_end.month), pm_end.strftime('%Y-%m-01'), pm_end.strftime('%Y-%m-%d'))
+    if now.month == 1:
+        past.append(pm)
+    old_prev = prev.get('prev') or {}
+    # 월초 1~3일에는 매번 지난달 전체를 다시 받음(늦게 처리된 신청완료 반영), 그 뒤엔 없을 때만 / KW_PREV=1이면 강제
+    want_prev = now.day <= 3 or old_prev.get('from') != pm[1] or os.environ.get('KW_PREV') == '1'
+    prev_sites = {}
     sites = {}
     with sync_playwright() as p:
         for key, cfg in SITES.items():
@@ -429,6 +444,25 @@ def main():
                 monm[d1[:7]] = {s: [[m[0], m[1], ''] for m in (a.get('mgr') or []) if m[1]] for s, a in cur.items()}
             sites[key]['mon'] = mon
             sites[key]['monm'] = monm
+            if want_prev:
+                log('  지난달 마감 받기:', pm[0])
+                for t in range(2):
+                    try:
+                        r = collect_site(p, key, cfg, pm[1], pm[2], match, today, yday, (), gb)
+                        r.pop('mon_new', None); r.pop('monm_new', None)
+                        prev_sites[key] = r
+                        break
+                    except Exception as e:
+                        log('  지난달 실패', t + 1, ':', type(e).__name__, str(e)[:200])
+                        time.sleep(5)
+            if key not in prev_sites and old_prev.get('from') == pm[1] and key in (old_prev.get('sites') or {}):
+                prev_sites[key] = old_prev['sites'][key]   # 못 받으면 직전에 받은 지난달 값 유지
+            if key in prev_sites and sites[key].get('ok') is not None:
+                # 지난달 마감 숫자로 월별 표(경북)도 맞춤
+                cur = {s: a for s, a in (prev_sites[key].get('stores') or {}).items() if s in gb}
+                if prev_sites[key].get('ok') and want_prev:
+                    sites[key]['mon'][pm[0]] = {s: a.get('d', 0) for s, a in cur.items() if a.get('d')}
+                    sites[key]['monm'][pm[0]] = {s: [[m[0], m[1], ''] for m in (a.get('mgr') or []) if m[1]] for s, a in cur.items()}
     # 시각별 기록(어제 이 시각 비교용): 보는 시각 9·15·18·20시 칸에 그때까지의 오늘 완료(지점별 합) 저장, 최근 3일
     h = now.hour + now.minute / 60
     slot = next((x for x in (20, 18, 15, 9) if h >= x - 2), 9)   # 261124: 7:30·13:30·16:30·18:30 시작에 맞춤
@@ -441,6 +475,9 @@ def main():
     hist.setdefault(today, {})[str(slot)] = snap
     data = {'updated': now.strftime('%Y-%m-%d %H:%M'), 'from': d1, 'to': today, 'today': today, 'yday': yday,
             'slot': slot, 'hist': hist, 'teams': order, 'stores': [[t, s] for t, s in stores], 'sites': sites}
+    if prev_sites:
+        data['prev'] = {'ym': pm[0], 'from': pm[1], 'to': pm[2],
+                        'at': max((v.get('at') or '') for v in prev_sites.values()), 'sites': prev_sites}
     if not any(s.get('ok') for s in sites.values()) and prev:
         sys.exit('두 사이트 모두 실패 — 이전 자료 유지')
     OUT.write_text(json.dumps(enc(data, apw), ensure_ascii=False), encoding='utf-8')
