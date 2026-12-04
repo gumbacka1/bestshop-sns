@@ -443,13 +443,20 @@ def main():
             need = [x for x in past if os.environ.get('KW_BACKFILL') == '1' or x[0] not in old_mon or x[0] not in old_monm]
             if need:
                 log('  지난달 받기:', [x[0] for x in need])
-            for t in range(2):
+            # 261204: 사이트가 가끔 신청완료를 일부만 줌(12/3 저녁 케어 202→77줄) → 직전보다 15% 넘게 줄면 다시, 그래도면 직전 값 유지
+            oldc = (prev.get('sites') or {}).get(key) or {}
+            old_nd = (oldc.get('status') or {}).get('신청완료', 0) if oldc.get('ok') and oldc.get('month') == d1[:7] else 0
+            for t in range(3):
                 try:
-                    sites[key] = collect_site(p, key, cfg, d1, today, match, today, yday, need, gb)
+                    r = collect_site(p, key, cfg, d1, today, match, today, yday, need, gb)
+                    nd = (r.get('status') or {}).get('신청완료', 0)
+                    if old_nd >= 30 and nd < old_nd * 0.85:
+                        raise RuntimeError('신청완료가 직전보다 크게 줄어듦(일부만 받은 것으로 봄)')
+                    sites[key] = r
                     break
                 except Exception as e:
                     log('  실패', t + 1, ':', type(e).__name__, str(e)[:200])
-                    time.sleep(5)
+                    time.sleep(10)
             if key not in sites:
                 old = (prev.get('sites') or {}).get(key)
                 if old and old.get('month') == d1[:7]:
@@ -472,6 +479,10 @@ def main():
                     try:
                         r = collect_site(p, key, cfg, pm[1], pm[2], match, today, yday, (), gb)
                         r.pop('mon_new', None); r.pop('monm_new', None)
+                        op = (old_prev.get('sites') or {}).get(key) or {} if old_prev.get('from') == pm[1] else {}
+                        ond = (op.get('status') or {}).get('신청완료', 0)
+                        if ond >= 30 and (r.get('status') or {}).get('신청완료', 0) < ond * 0.85:
+                            raise RuntimeError('지난달 신청완료가 직전보다 크게 줄어듦')
                         prev_sites[key] = r
                         break
                     except Exception as e:
