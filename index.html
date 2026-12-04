@@ -690,11 +690,12 @@ window.addEventListener('load',()=>dash._load());
   let view = 'detail', stPick = null;
   const ss2 = { get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} } };
   function setView(v) {
+    if (v !== 'store' && v !== 'detail') return;   // 261204: 기간 버튼(12월/11월)을 누르면 화면이 비던 문제
     view = v; ss2.set('kwView', v);
-    document.querySelectorAll('.kw-tg button').forEach((b) => b.classList.toggle('on', b.getAttribute('data-v') === v));
+    document.querySelectorAll('.kw-tg button[data-v]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-v') === v));
     ['store', 'detail'].forEach((x) => { $('kw-v-' + x).hidden = x !== v; });
   }
-  document.querySelectorAll('.kw-tg button').forEach((b) => b.addEventListener('click', () => setView(b.getAttribute('data-v'))));
+  document.querySelectorAll('.kw-tg button[data-v]').forEach((b) => b.addEventListener('click', () => setView(b.getAttribute('data-v'))));
   setView(ss2.get('kwView') === 'store' ? 'store' : 'detail');
   const yHist = () => { if (!KD || !KD.hist) return null; const y = KD.hist[KD.yday] || {}; return y[String(KD.slot)] || null; };
   const cmpTxt = (now, prev) => prev === null || prev === undefined ? '어제 —' : '어제 ' + f(prev) + (now > prev ? ' ▲' + (now - prev) : now < prev ? ' ▼' + (prev - now) : '');
