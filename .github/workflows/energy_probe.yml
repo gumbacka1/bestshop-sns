@@ -2,19 +2,19 @@ name: 에너지공단 자료 확인(임시)
 on:
   push:
     branches: [energy-probe]
-    paths: [scripts/energy_probe.py, .github/workflows/energy_probe.yml]
+    paths: [scripts/energy_collect.py, .github/workflows/energy_probe.yml]
 concurrency: { group: energy-probe, cancel-in-progress: true }
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q requests
-      - run: python scripts/energy_probe.py
+      - run: python scripts/energy_collect.py
       - if: always()
         run: |
           git config user.name "energy-bot"; git config user.email "energy-bot@users.noreply.github.com"
