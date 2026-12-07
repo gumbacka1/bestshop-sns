@@ -1990,7 +1990,8 @@ window.IGXL = (() => {
   }
   function detailView() {
     const x0 = S.x, st = S.alt || x0.st, dk = (G.df || {})[x0.m + '|' + st];
-    const x = st === x0.st ? x0 : Object.assign({}, x0, { st, same: st === x0.m, pos: dk ? dk[0] : autoDiff(x0.m, st), neg: dk ? dk[1] : [] });
+    let x = st === x0.st ? x0 : Object.assign({}, x0, { st, same: st === x0.m, pos: dk ? dk[0] : autoDiff(x0.m, st), neg: dk ? dk[1] : [] });
+    if (x === x0 && st && !x0.same && !(x0.pos || []).length) x = Object.assign({}, x0, { pos: autoDiff(x0.m, st) });   // 매일 갱신으로 새로 들어온 모델
     let h = '<button type="button" class="dc-back" data-back="1">‹ 순위로 돌아가기</button><div class="dc-dv"><div>';
     h += '<div class="dc-vs"><div class="dc-cd"><span class="dc-lab">닷컴 모델</span>' + IMG(x.img, x.n) + '<div class="m">' + E(x.m) + '</div><div class="u">' + E(x.n) + '<br>' + E(sub(x)) + '</div></div><div class="dc-vsm">VS</div>';
     if (st) h += '<div class="dc-cd st"><span class="dc-lab">' + (x.same ? '매장 같은 모델' : '추천 모델') + '</span>' + IMG(imgOf(st), st) + '<div class="m">' + E(st) + '</div><div class="u">' + E(nameOf(st)) + '</div></div>';

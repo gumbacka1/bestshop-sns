@@ -1,7 +1,7 @@
-name: 엘지닷컴 랭킹 수집(닷컴 비교 판매)
+name: 엘지닷컴 랭킹 수집(닷컴 비교가이드 순위·금액, 매일)
 on:
   schedule:
-    - cron: "50 22 * * 4"   # 매주 금요일 한국 시각 07:50 시작 → 9시 전에 끝남 (주 1회)
+    - cron: "10 21 * * *"   # 261207: 매일 한국 시각 06:10 시작(깃허브 지연 대비) → 9시 전 비교가이드 반영
   workflow_dispatch:
   push:
     branches: [main]
@@ -17,13 +17,15 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: python scripts/lge_collect.py
+        env: { LGE_LIGHT: "1" }
+      - run: python scripts/guide_refresh.py
       - run: |
           git config user.name "lge-bot"; git config user.email "lge-bot@users.noreply.github.com"
-          cp data/lge_dotcom.json /tmp/lge_dotcom.json
+          cp data/lge_dotcom.json /tmp/lge_dotcom.json; cp data/guide.json /tmp/guide.json
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
-            cp /tmp/lge_dotcom.json data/lge_dotcom.json
-            git add data/lge_dotcom.json
+            cp /tmp/lge_dotcom.json data/lge_dotcom.json; cp /tmp/guide.json data/guide.json
+            git add data/lge_dotcom.json data/guide.json
             git diff --cached --quiet && exit 0
             git commit -q -m "엘지닷컴 랭킹 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
             git push -q origin HEAD:main && exit 0

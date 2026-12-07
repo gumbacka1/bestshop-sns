@@ -178,6 +178,9 @@ def care_prices(html):
     return {'terms': res, 'care': care.group(1) if care else '', 'cycle': cyc.group(1) if cyc else ''}
 
 
+LIGHT = os.environ.get('LGE_LIGHT') == '1'   # 261207: 매일 수집은 랭킹 목록(순위·금액)만
+
+
 def main():
     now = datetime.datetime.utcnow() + datetime.timedelta(hours=9)
     out = {'updated': now.strftime('%Y-%m-%d %H:%M'), 'cats': [], 'cards': {}, 'care': {}}
@@ -213,7 +216,7 @@ def main():
         for g in groups:
             cat['buy'][g] = [x for x in buy if g == '전체' or x['g'] == g][:10]
             cat['sub'][g] = [x for x in sub if g == '전체' or x['g'] == g][:10]
-        for g in groups:
+        for g in ([] if LIGHT else groups):   # LIGHT(매일): 랭킹 목록만 읽고 상품 페이지는 안 열기
             for x in cat['buy'][g]:
                 if x['only']:
                     mm, far = match(x, buy)
@@ -242,6 +245,12 @@ def main():
         out['cats'].append(cat)
         print(name, '일시불', len(buy), '구독', len(sub), '카드', sum(1 for g in groups for x in cat['buy'][g] if x.get('match')))
 
+    if LIGHT:   # 예전 대결카드·케어 요금은 이전 값 유지(시험판용)
+        try:
+            prev = json.load(open(OUT, encoding='utf-8'))
+            out['cards'] = prev.get('cards', {}); out['care'] = prev.get('care', {})
+        except Exception:
+            pass
     if not any(c['n_buy'] for c in out['cats']):
         print('엘지닷컴 응답 없음 — 저장 안 함'); sys.exit(1)
     with open(OUT, 'w', encoding='utf-8') as f:
