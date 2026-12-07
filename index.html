@@ -260,13 +260,9 @@ window.addEventListener('load',()=>dash._load());
   .dc-ad .n { font-size: 12.5px; font-weight: 600; line-height: 1.35; margin-top: 2px; }
   .dc-ad .m { font-size: 11.5px; color: var(--color-fg-muted); }
   .dc-adx { margin-top: 8px; font-size: 13px; line-height: 1.6; background: var(--color-panel); border-radius: 8px; padding: 8px 10px; }
-  .dc-alt { margin-top: 8px; text-align: right; }
-  .dc-alts { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; margin-top: 6px; text-align: left; }
-  .dc-am { display: flex; gap: 8px; align-items: center; border: 1px solid var(--color-border-line); border-radius: 10px; background: #fff; padding: 6px 8px; font: inherit; font-size: 12.5px; cursor: pointer; text-align: left; color: var(--color-fg); }
-  .dc-am.on { border: 2px solid var(--dc-red); }
-  .dc-am img { width: 44px; height: 44px; object-fit: contain; flex: none; }
-  .dc-am i { font-style: normal; font-size: 11px; color: var(--dc-red); font-weight: 600; }
-  .dc-am i.g { color: var(--color-fg-muted); }
+  .dc-alt { margin-top: 10px; }
+  .dc-altl { font-size: 12px; color: var(--color-fg-muted); margin-bottom: 4px; }
+  .dc-sel { width: 100%; padding: 9px 8px; border: 1px solid var(--color-border-line); border-radius: 8px; font: inherit; font-size: 13.5px; background: #fff; color: var(--color-fg); }
   .dc-svc { list-style: none; margin: 0 0 8px; padding: 0; }
   .dc-svc li { border-top: 1px solid #f0f0f0; padding: 6px 0; font-size: 13.5px; line-height: 1.5; }
   .dc-svc li:first-child { border-top: 0; }
@@ -1941,14 +1937,23 @@ window.IGXL = (() => {
     return h + '</div>';
   }
   function altPick(x, st) {
-    const A = (x.alts || []).filter((a) => a[0]); if (A.length < 2) return '';
-    let h = '<div class="dc-alt"><button type="button" class="dc-chip' + (S.pick ? ' on' : '') + '" data-pick="1">추천 모델 바꾸기 ' + (S.pick ? '▴' : '▾') + '</button>';
-    if (S.pick) h += '<div class="dc-alts">' + A.map(([m, rec]) => '<button type="button" class="dc-am' + (m === st ? ' on' : '') + '" data-alt="' + E(m) + '">' + IMG(imgOf(m), m) + '<span><b>' + E(m) + '</b>' + (rec ? ' <i>★ 이번 주 추천</i>' : '') + (m === x.st ? ' <i class="g">기본 추천</i>' : '') + '<br>' + E(nameOf(m)) + '</span></button>').join('') + '</div>';
-    return h + '</div>';
+    const A = (x.alts || []).filter((a) => a[0]), inA = new Set(A.map((a) => a[0]));
+    const R = (cat().all || []).filter(([m]) => m && !inA.has(m));
+    if (A.length + R.length < 2) return '';
+    const o = (m, txt) => '<option value="' + E(m) + '"' + (m === st ? ' selected' : '') + '>' + E(txt) + '</option>';
+    let h = '<div class="dc-alt"><div class="dc-altl">추천 모델 바꾸기 (매장 ' + E(cat().name) + ' 전체)</div><select class="dc-sel" data-sel="1" aria-label="추천 모델 바꾸기">';
+    if (A.length) h += '<optgroup label="추천 (같은 용량·추천 모델 순)">' + A.map(([m, rec], i) => o(m, (m === x.m ? '같은 모델' : '추천 ' + (i + 1)) + ': ' + m + (nameOf(m) ? ' · ' + nameOf(m) : '') + (rec ? ' ★이번 주 추천' : ''))).join('') + '</optgroup>';
+    if (R.length) h += '<optgroup label="매장 다른 모델">' + R.map(([m, g]) => o(m, (g ? g + ' · ' : '') + m)).join('') + '</optgroup>';
+    return h + '</select></div>';
+  }
+  function autoDiff(a, b) {
+    const A = G.sp[a] || {}, B = G.sp[b] || {}, pos = [];
+    Object.keys(B).forEach((k) => { if (/출시|제조국|색상|무게|크기|모델명|소비전력|정격/.test(k)) return; const va = A[k], vb = B[k]; if (vb && norm(va) !== norm(vb) && !/^[-X×○O]$/.test(String(vb).trim())) pos.push(k + ': ' + vb + ' (닷컴 모델 ' + (va || '스펙표에는 없는 항목') + ')'); });
+    return pos.slice(0, 6);
   }
   function detailView() {
     const x0 = S.x, st = S.alt || x0.st, dk = (G.df || {})[x0.m + '|' + st];
-    const x = st === x0.st ? x0 : Object.assign({}, x0, { st, same: st === x0.m, pos: dk ? dk[0] : [], neg: dk ? dk[1] : [] });
+    const x = st === x0.st ? x0 : Object.assign({}, x0, { st, same: st === x0.m, pos: dk ? dk[0] : autoDiff(x0.m, st), neg: dk ? dk[1] : [] });
     let h = '<button type="button" class="dc-back" data-back="1">‹ 순위로 돌아가기</button><div class="dc-dv"><div>';
     h += '<div class="dc-vs"><div class="dc-cd"><span class="dc-lab">닷컴 모델</span>' + IMG(x.img, x.n) + '<div class="m">' + E(x.m) + '</div><div class="u">' + E(x.n) + '<br>' + E(sub(x)) + '</div></div><div class="dc-vsm">VS</div>';
     if (st) h += '<div class="dc-cd st"><span class="dc-lab">' + (x.same ? '매장 같은 모델' : '추천 모델') + '</span>' + IMG(imgOf(st), st) + '<div class="m">' + E(st) + '</div><div class="u">' + E(nameOf(st)) + '</div></div>';
@@ -1971,13 +1976,12 @@ window.IGXL = (() => {
     if (t.dataset.c != null) { S.c = +t.dataset.c; S.g = ''; save(); render(); return; }
     if (t.dataset.mode) { S.mode = t.dataset.mode; S.g = ''; save(); render(); return; }
     if (t.dataset.g != null) { S.g = t.dataset.g; save(); render(); return; }
-    if (t.dataset.pick) { S.pick = !S.pick; render(); return; }
-    if (t.dataset.alt != null) { S.alt = t.dataset.alt === S.x.st ? '' : t.dataset.alt; S.pick = false; render(); return; }
     if (t.dataset.i != null) { S.x = list()[+t.dataset.i]; S.view = 'detail'; S.add = ''; S.alt = ''; S.pick = false; try { history.pushState({ dc: 1 }, ''); } catch (er) {} render(); top(); return; }
     if (t.dataset.back) { if (history.state && history.state.dc) history.back(); else { S.view = 'list'; render(); } return; }
     if (t.dataset.diff != null) { S.diff = t.dataset.diff === '1'; render(); return; }
     if (t.dataset.add != null) { S.add = S.add === t.dataset.add ? '' : t.dataset.add; render(); }
   });
+  app.addEventListener('change', (e) => { if (e.target.dataset.sel && S.x) { S.alt = e.target.value === S.x.st ? '' : e.target.value; render(); } });
   app.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-i],[data-add]')) e.target.click(); });
   window.addEventListener('popstate', () => { if (S.view === 'detail') { S.view = 'list'; render(); top(); } });
   fetch('data/guide.json?v=' + Date.now()).then((r) => r.json()).then((d) => { G = d; if (S.c >= G.cats.length) S.c = 0; render(); })

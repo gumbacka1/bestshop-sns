@@ -23,6 +23,7 @@ for(const c of D.cats){const cc={key:c.key,name:c.name,groups:c.groups,buy:{},su
      st, same:!!(f&&f.same), alts:AL, pos:(D2.pos||[]).slice(0,6), neg:(D2.neg||[]).slice(0,4), twin:!!D2.twin}
   })}
  }
+ try{const seen=new Set();cc.all=(recCands(c)||[]).filter(r=>!BADROW(r)).map(r=>{const mm=(mdOf(r['모델'])||{}).m||dm(r['모델']);return [mm,r['구분']||'']}).filter(([mm])=>mm&&!/\*/.test(mm)&&!seen.has(mm)&&seen.add(mm));cc.all.forEach(([mm])=>{addSp(mm);addMi(mm);addCare(mm)})}catch(e){cc.all=[]}
  out.push(cc)}
 // 같이 쓰면 좋은 제품
 const ADDG=['얼음정수기','스탠바이미','로봇청소기','스타일러','식기세척기'];
