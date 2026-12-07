@@ -59,6 +59,15 @@ if CF.exists():
             care[m] = {'it': '', 'items': [], 'url': 'https://www.lge.co.kr' + r['url'], 'tit': r.get('tit', ''),
                        'svc': r.get('items') or [], 'vid': ({'src': r['vid'], 'poster': r.get('poster', '')} if r.get('vid') else None)}
 sp = {m: {k: v for k, v in (src['sp'].get(m) or {}).items() if not DROP.search(k)} for m in used}
+EXF = ROOT / 'data' / 'guide_spec_extra.json'   # 패키지 모델(워시콤보+미니워시 등) 스펙 보충
+if EXF.exists():
+    for m, e in json.load(open(EXF, encoding='utf-8')).items():
+        if m.startswith('_') or m not in used: continue
+        base = dict(sp.get(e['from'], {})) if e.get('from') else dict(sp.get(m, {}))
+        if e.get('from') and not base:
+            base = {k: v for k, v in (src['sp'].get(e['from']) or {}).items() if not DROP.search(k)}
+        base.update(e.get('add') or {})
+        sp[m] = base
 REFURB = re.compile(r'^\s*\[[^\]]*등급제품\]\s*')   # 리퍼비시(-r1) 페이지 이름 앞말 빼기
 mi = {m: {'n': REFURB.sub('', src['mi'][m]['n'] or ''), 'img': src['mi'][m]['img'], 'c': src['mi'][m]['c']} for m in used if m in src['mi']}
 df = {k: v for k, v in (src.get('df') or {}).items() if k.split('|')[0] in used}
