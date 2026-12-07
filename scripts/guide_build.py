@@ -22,7 +22,9 @@ def care_vid(m):
 
 cats = []
 used = set()
+SKIP = {'컨버터블 패키지'}   # 261207 사용자: 컨버터블 패키지는 빼기
 for c in src['cats']:
+    if c['name'] in SKIP: continue
     cc = {'key': c['key'], 'name': c['name'], 'groups': c['groups'], 'buy': {}, 'sub': {}, 'all': c.get('all') or []}
     used.update(m for m, _ in cc['all'])
     for md in ('buy', 'sub'):

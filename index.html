@@ -197,6 +197,7 @@ window.addEventListener('load',()=>dash._load());
   <section id="sec-dc">
   <style>
   #sec-dc { --dc-red: #C8102E; }
+  @media (max-width: 420px) { .ig-sec { font-size: 12.5px; padding: 6px 3px; flex: 1 1 auto; letter-spacing: -0.3px; } }
   .dc-cats { display: flex; gap: 2px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
   .dc-cats::-webkit-scrollbar { display: none; }
   .dc-ci { flex: none; width: 74px; border: 0; background: none; padding: 0; cursor: pointer; font: inherit; display: flex; flex-direction: column; align-items: center; }
@@ -211,6 +212,13 @@ window.addEventListener('load',()=>dash._load());
   .dc-seg button.on { background: var(--color-fg); color: #fff; font-weight: 600; }
   .dc-chip { border: 1px solid var(--color-border-line); background: #fff; border-radius: 999px; font: inherit; font-size: 13px; padding: 4px 12px; cursor: pointer; color: var(--color-fg); }
   .dc-chip.on { border-color: var(--dc-red); color: var(--dc-red); font-weight: 600; }
+  .dc-seg { flex: none; }
+  .dc-seg button { min-width: 92px; }
+  .dc-gs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 4px; }
+  .dc-gs::-webkit-scrollbar { display: none; }
+  .dc-gs .dc-chip { flex: none; white-space: nowrap; }
+  .dc-h { margin-bottom: 2px !important; }
+  .dc-sub { font-size: 12.5px; color: var(--color-fg-muted); margin: 0 0 8px; word-break: keep-all; }
   .dc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 8px; }
   .dc-it { display: flex; gap: 10px; align-items: center; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 10px; cursor: pointer; background: #fff; }
   .dc-it:hover { border-color: var(--dc-red); }
@@ -1688,7 +1696,6 @@ dash.calc('rvkpi', {
  </div>
  <div class="adm-box" id="admPanel" style="display:none">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h3 style="margin:0">관리자 작업함</h3><button class="adm-sub" id="admClose2">닫기</button></div>
-  <a href="dotcom-b7f21e3e.html" style="display:block;text-decoration:none;color:#1f1f1f;border:2px solid #A50034;background:#fdf6f8;border-radius:12px;padding:12px 14px;margin-bottom:12px"><b style="display:block;font-size:16px;color:#A50034">🛒 닷컴 비교 판매 (시험판) ›</b><span style="font-size:12.5px;color:#6b6b6b;line-height:1.5">엘지닷컴 랭킹 TOP 10 → 대결카드 → 구독 전환 · 매일 9시 전 갱신</span></a>
   <div class="adm-row"><button class="adm-sub" id="admOut">로그아웃</button></div>
   <div id="admMsg"></div>
  </div>
@@ -1880,10 +1887,10 @@ window.IGXL = (() => {
   function listView() {
     const c = cat(), L = list(), M = c[S.mode] || {};
     let h = catsHtml();
-    h += '<div class="dc-bar"><span class="dc-seg"><button type="button" data-mode="buy" class="' + (S.mode === 'buy' ? 'on' : '') + '">구매 인기</button><button type="button" data-mode="sub" class="' + (S.mode === 'sub' ? 'on' : '') + '">구독 인기</button></span>';
-    c.groups.filter((g) => (M[g] || []).length).forEach((g) => { h += '<button type="button" class="dc-chip' + (g === S.g ? ' on' : '') + '" data-g="' + E(g) + '">' + E(g) + '</button>'; });
-    h += '</div>';
-    h += '<h2 class="ig-h">엘지닷컴 ' + (S.mode === 'buy' ? '구매' : '구독') + ' 인기 순위 <span class="ig-note">' + E(c.name + ' · ' + S.g) + ' · 모델을 누르면 추천 모델과 비교해요</span></h2>';
+    h += '<div class="dc-bar"><span class="dc-seg"><button type="button" data-mode="buy" class="' + (S.mode === 'buy' ? 'on' : '') + '">구매 인기</button><button type="button" data-mode="sub" class="' + (S.mode === 'sub' ? 'on' : '') + '">구독 인기</button></span></div>';
+    const gs = c.groups.filter((g) => (M[g] || []).length);
+    if (gs.length > 1) h += '<div class="dc-gs">' + gs.map((g) => '<button type="button" class="dc-chip' + (g === S.g ? ' on' : '') + '" data-g="' + E(g) + '">' + E(g) + '</button>').join('') + '</div>';
+    h += '<h2 class="ig-h dc-h">엘지닷컴 ' + (S.mode === 'buy' ? '구매' : '구독') + ' 인기 순위</h2><p class="dc-sub">' + E(c.name + (gs.length > 1 ? ' · ' + S.g : '')) + ' · 모델을 누르면 추천 모델과 비교해요</p>';
     if (!L.length) h += '<p class="ig-note">이 분류는 순위가 없어요</p>';
     h += '<div class="dc-list">' + L.map((x, i) => {
       const to = x.same ? '<div class="dc-to same">✓ 매장에서도 같은 모델로 만나 보실 수 있어요</div>'
