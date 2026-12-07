@@ -120,6 +120,7 @@ window.addEventListener('load',()=>dash._load());
 .kw-bar .a { width: 58px; text-align: right; font-size: 11px; color: var(--color-fg-muted); }
 .kw-up { color: #1e8e3e; } .kw-dn { color: #E24B4A; }
 .kw-monmgr { padding: 4px 6px 8px 18px !important; background: #FAFAFA; }
+#sec-kw.kw-pub .kw-adm { display: none !important; }
 .kw-monmgr .ig-table { font-size: 12px; }
 .kw-ptab td.ig-l { padding-left: 10px; }
 .kw-ptab td.kw-up { color: #1e8e3e; } .kw-ptab td.kw-dn { color: #E24B4A; }
@@ -147,7 +148,8 @@ window.addEventListener('load',()=>dash._load());
 #team-table th:first-child { background: #EDEDED; }
 #team-table tr.ig-total td:first-child { background: var(--color-panel); }
 #team-table tr.ig-gb td:first-child { background: #FFF4D6; }
-.ig-secs { display: flex; gap: 0; margin: 0 0 var(--cds-gap-md); border-bottom: 2px solid var(--color-border-line); }
+.ig-secs { display: flex; gap: 0; margin: 0 0 var(--cds-gap-md); border-bottom: 2px solid var(--color-border-line); overflow-x: auto; scrollbar-width: none; }
+.ig-secs::-webkit-scrollbar { display: none; } .ig-sec { white-space: nowrap; flex: none; }
 .ig-sec { border: 0; background: none; color: var(--color-fg-muted); font: inherit; font-size: var(--cds-font-size-heading); font-weight: 600; padding: 8px 18px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; }
 .ig-sec.is-on { color: #C8102E; border-bottom-color: #C8102E; }
 .ig-table th.ig-g1 { background: #E2E2E2; }
@@ -156,7 +158,7 @@ window.addEventListener('load',()=>dash._load());
 #rv-team-table tr.ig-total td:first-child { background: var(--color-panel); }
 #rv-team-table tr.ig-gb td:first-child { background: #FFF4D6; }
 @media (max-width: 640px) {
-  .ig-sec { font-size: 15px; padding: 6px 12px; }
+  .ig-sec { font-size: 13.5px; padding: 6px 8px; }
   #rv-store-table thead tr:first-child th:first-child, #rv-store-table td:first-child { display: none; }
   #rv-store-table td:nth-child(2) { position: sticky; left: 0; z-index: 1; background: var(--color-bg); }
   #rv-store-table thead tr:first-child th:nth-child(2) { position: sticky; left: 0; z-index: 2; background: #EDEDED; }
@@ -187,13 +189,88 @@ window.addEventListener('load',()=>dash._load());
   <div class="ig-kicker" id="kicker">경북담당 실행강화팀 SNS관리용</div>
 
   <div class="ig-secs" id="sec-tabs" role="tablist" aria-label="화면 선택">
-    <button class="ig-sec is-on" role="tab" data-sec="sec-ig" type="button">📸 인스타</button>
+    <button class="ig-sec is-on" role="tab" data-sec="sec-dc" type="button">📊 닷컴 비교가이드</button>
+    <button class="ig-sec" role="tab" data-sec="sec-kw" type="button" id="kw-tab">🤝 교원</button>
+    <button class="ig-sec" role="tab" data-sec="sec-ig" type="button">📸 인스타</button>
     <button class="ig-sec" role="tab" data-sec="sec-rv" type="button">💬 온라인 리뷰</button>
-    <button class="ig-sec" role="tab" data-sec="sec-kw" type="button" id="kw-tab" hidden>🤝 교원</button>
   </div>
+  <section id="sec-dc">
+  <style>
+  #sec-dc { --dc-red: #C8102E; }
+  .dc-cats { display: flex; gap: 2px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
+  .dc-cats::-webkit-scrollbar { display: none; }
+  .dc-ci { flex: none; width: 74px; border: 0; background: none; padding: 0; cursor: pointer; font: inherit; display: flex; flex-direction: column; align-items: center; }
+  .dc-cc { width: 60px; height: 60px; border-radius: 50%; background: var(--color-panel); border: 2px solid transparent; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .dc-cc img { width: 44px; height: 44px; object-fit: contain; }
+  .dc-ci.on .dc-cc { border-color: var(--dc-red); background: #fff; }
+  .dc-cn { font-size: 12px; color: var(--color-fg-muted); margin-top: 4px; line-height: 1.25; text-align: center; word-break: keep-all; }
+  .dc-ci.on .dc-cn { color: var(--dc-red); font-weight: 700; }
+  .dc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 6px; }
+  .dc-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: 999px; overflow: hidden; }
+  .dc-seg button { border: 0; background: var(--color-panel); font: inherit; font-size: 13px; padding: 5px 14px; cursor: pointer; color: var(--color-fg); }
+  .dc-seg button.on { background: var(--color-fg); color: #fff; font-weight: 600; }
+  .dc-chip { border: 1px solid var(--color-border-line); background: #fff; border-radius: 999px; font: inherit; font-size: 13px; padding: 4px 12px; cursor: pointer; color: var(--color-fg); }
+  .dc-chip.on { border-color: var(--dc-red); color: var(--dc-red); font-weight: 600; }
+  .dc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 8px; }
+  .dc-it { display: flex; gap: 10px; align-items: center; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 10px; cursor: pointer; background: #fff; }
+  .dc-it:hover { border-color: var(--dc-red); }
+  .dc-rk { flex: none; width: 22px; height: 22px; border-radius: 4px; background: var(--color-fg); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .dc-it img { flex: none; width: 58px; height: 58px; object-fit: contain; }
+  .dc-tx { flex: 1; min-width: 0; }
+  .dc-nm { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dc-md { font-size: 12px; color: var(--color-fg-muted); margin-top: 1px; }
+  .dc-to { font-size: 12px; margin-top: 4px; color: var(--dc-red); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dc-to.same { color: var(--color-ok); }
+  .dc-to.none { color: var(--color-fg-muted); }
+  .dc-badge { display: inline-block; font-size: 10.5px; font-weight: 600; border-radius: 4px; padding: 0 5px; margin-left: 4px; background: #F1EFE8; color: #5F5E5A; vertical-align: 1px; }
+  .dc-back { border: 0; background: none; font: inherit; font-size: 14px; color: var(--color-fg-muted); padding: 2px 0 8px; cursor: pointer; }
+  .dc-vs { display: grid; grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr); align-items: stretch; }
+  .dc-cd { border: 1px solid var(--color-border-line); border-radius: 12px; padding: 10px 8px; text-align: center; background: #fff; }
+  .dc-cd.st { border: 2px solid var(--dc-red); }
+  .dc-lab { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--color-panel); color: var(--color-fg-muted); }
+  .dc-cd.st .dc-lab { background: var(--dc-red); color: #fff; }
+  .dc-cd img { width: 100%; max-width: 130px; height: 120px; object-fit: contain; display: block; margin: 6px auto 4px; }
+  .dc-cd .m { font-size: 13.5px; font-weight: 700; word-break: break-all; }
+  .dc-cd .u { font-size: 12px; color: var(--color-fg-muted); margin-top: 2px; line-height: 1.4; }
+  .dc-vsm { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--dc-red); }
+  .dc-box { border: 1px solid var(--color-border-line); border-radius: 12px; padding: 12px; margin-top: 10px; background: #fff; }
+  .dc-bt { font-size: 15px; font-weight: 700; margin: 0 0 8px; }
+  .dc-pos { margin: 0; padding: 0; list-style: none; }
+  .dc-pos li { font-size: 13.5px; line-height: 1.5; padding: 5px 0 5px 22px; position: relative; border-top: 1px solid #f0f0f0; }
+  .dc-pos li:first-child { border-top: 0; }
+  .dc-pos li::before { content: "+"; position: absolute; left: 4px; top: 4px; font-weight: 700; color: var(--color-ok); }
+  .dc-pos.neg li::before { content: "·"; color: var(--color-fg-muted); }
+  .dc-pos li small { color: var(--color-fg-muted); }
+  .dc-same { background: #EAF3DE; color: #27500A; border-radius: 8px; padding: 8px 10px; font-size: 13.5px; margin-top: 10px; }
+  .dc-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 8px; }
+  .dc-tags span { font-size: 12.5px; border-radius: 999px; padding: 3px 10px; background: var(--color-panel); border: 1px solid var(--color-border-line); }
+  .dc-vid { width: 100%; max-height: 260px; border-radius: 8px; background: #000; display: block; }
+  .dc-link { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--dc-red); text-decoration: none; }
+  .dc-cmp { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12.5px; }
+  .dc-cmp th, .dc-cmp td { border-top: 1px solid var(--color-border-line); padding: 7px 5px; text-align: center; word-break: keep-all; overflow-wrap: anywhere; vertical-align: middle; }
+  .dc-cmp th { background: #EDEDED; font-weight: 600; }
+  .dc-cmp td.k { text-align: left; color: var(--color-fg-muted); }
+  .dc-cmp tr.df td { background: #FCEBEB; }
+  .dc-cmp tr.df td.k { color: #A32D2D; font-weight: 600; }
+  .dc-adds { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .dc-ad { border: 1px solid var(--color-border-line); border-radius: 10px; padding: 8px; text-align: center; cursor: pointer; background: #fff; }
+  .dc-ad.on { border: 2px solid var(--dc-red); }
+  .dc-ad img { width: 76px; height: 76px; object-fit: contain; }
+  .dc-ad .g { font-size: 11.5px; color: var(--dc-red); font-weight: 600; }
+  .dc-ad .n { font-size: 12.5px; font-weight: 600; line-height: 1.35; margin-top: 2px; }
+  .dc-ad .m { font-size: 11.5px; color: var(--color-fg-muted); }
+  .dc-adx { margin-top: 8px; font-size: 13px; line-height: 1.6; background: var(--color-panel); border-radius: 8px; padding: 8px 10px; }
+  .dc-foot { font-size: 12px; color: var(--color-fg-muted); margin-top: 12px; line-height: 1.6; }
+  @media (min-width: 900px) {
+    .dc-dv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    .dc-cd img { max-width: 170px; height: 160px; }
+  }
+  </style>
+  <div id="dc-app"><p class="ig-note">닷컴 비교가이드를 불러오는 중…</p></div>
+  </section>
 
 
-  <section id="sec-ig">
+  <section id="sec-ig" hidden>
   <div class="ig-mini two" id="cards">
     <div class="ig-mc" id="card-fol"><span class="ig-ml">팔로워</span><span class="ig-mv"><span class="ig-mn" data-draw="k-fol" data-source="kpi" data-field="followers" data-row="0">—</span><span class="ig-ms">주 <span data-draw="k-fold" data-source="kpi" data-field="f_diff" data-row="0">—</span></span></span></div>
     <div class="ig-mc" id="card-stale"><span class="ig-ml">30일+ 게시 없음</span><span class="ig-mv"><span class="ig-mn bad" data-draw="k-stale" data-source="kpi" data-field="stale" data-row="0">—</span><span class="ig-ms">/ <span data-draw="k-acct" data-source="kpi" data-field="accounts" data-row="0">—</span>곳</span></span></div>
@@ -382,8 +459,8 @@ window.addEventListener('load',()=>dash._load());
         <div class="ig-mc"><span class="ig-ml">전환 대기(예약)</span><span class="ig-mv"><span class="ig-mn" id="kw-st-r">—</span><span class="ig-ms ig-flat">구좌</span></span></div>
         <div class="ig-mc" id="kw-st-cumcard"><span class="ig-ml">올해 누적 순위(경북)</span><span class="ig-mv"><span class="ig-mn" id="kw-st-cum">—</span><span class="ig-ms ig-flat" id="kw-st-cumsub"></span></span></div>
       </div>
-      <p class="kw-subh">매니저별 <span class="ig-note">0구좌 매니저는 빨간 글씨</span></p>
-      <table class="ig-table kw-table" id="kw-st-mgr">
+      <p class="kw-subh kw-adm">매니저별 <span class="ig-note">0구좌 매니저는 빨간 글씨 · 관리자만 보여요</span></p>
+      <table class="ig-table kw-table kw-adm" id="kw-st-mgr">
         <thead><tr><th>순</th><th>매니저</th><th class="ig-grp">완료</th><th>구독</th><th>일반</th><th>오늘</th><th>대기</th></tr></thead>
         <tbody id="kw-st-mgr-body"></tbody>
       </table>
@@ -436,7 +513,7 @@ window.addEventListener('load',()=>dash._load());
   <h2 class="ig-h" id="h-kw-store">지점별 교원 <span class="ig-note" id="kw-store-count">—</span><button class="ig-reset" id="kw-store-reset" type="button">↺ 정렬 초기화</button><button class="ig-reset" data-snap="h-kw-store" type="button">📷 이미지 생성</button><span class="snap-upd kw-upd">—</span></h2>
   <div class="ig-tools">
     <input class="ig-search" id="kw-search" type="search" placeholder="지점명 검색" aria-label="지점 검색">
-    <span class="ig-note">표 머리를 누르면 정렬되고, 지점 줄을 누르면 아래에 매니저별·상품별이 나와요</span>
+    <span class="ig-note">표 머리를 누르면 정렬되고, 지점 줄을 누르면 아래에 상품별이 나와요(관리자 모드는 매니저별도)</span>
   </div>
   <div class="ig-wrap">
     <table class="ig-table kw-table" id="kw-store-table">
@@ -469,6 +546,7 @@ window.addEventListener('load',()=>dash._load());
   </div>
 
   <div id="kw-detail" hidden>
+    <div class="kw-adm">
     <h2 class="ig-h" id="h-kw-mgr">매니저별 교원 <span class="ig-note" id="kw-mgr-title">—</span><button class="ig-reset" data-snap="h-kw-mgr" type="button">📷 이미지 생성</button><span class="snap-upd kw-upd">—</span></h2>
     <div class="ig-wrap" style="max-width:640px">
       <table class="ig-table kw-table" id="kw-mgr-table">
@@ -478,6 +556,7 @@ window.addEventListener('load',()=>dash._load());
         </thead>
         <tbody id="kw-mgr-body"></tbody>
       </table>
+    </div>
     </div>
     <h2 class="ig-h" id="h-kw-prod">지점 상품별 교원 <span class="ig-note" id="kw-prod-title">—</span><button class="ig-reset" data-snap="h-kw-prod" type="button">📷 이미지 생성</button><span class="snap-upd kw-upd">—</span></h2>
     <div class="ig-wrap" style="max-width:520px">
@@ -497,7 +576,7 @@ window.addEventListener('load',()=>dash._load());
     <p>· 완료 = 고객상태 '신청완료', 예약 = '예약' + '콜대기중'. 취소 등 다른 상태는 넣지 않아요. 오늘 완료는 신청완료일자, 오늘 예약은 접수일자 기준이에요.</p>
     <p>· 우리 297개 지점 이름과 맞는 매장만 세요(다른 운영사 매장은 빠져요). 매니저 이름은 가운데를 가리고, 고객 정보는 저장하지 않아요.</p>
     <p>· 매일 7:30·13:30·16:30·18:30에 수집을 시작해서 9시·15시·18시·20시에 볼 수 있게 맞췄어요(깃허브 사정으로 조금 늦을 수 있어요).</p>
-    <p>· 이 탭과 자료는 관리자 로그인 때만 열려요(자료 파일은 관리자 비밀번호로 잠겨 있어요).</p>
+    <p>· 담당별·지점별 숫자는 누구나 볼 수 있고, 매니저별 실적은 관리자 로그인 때만 보여요(매니저 자료는 관리자 비밀번호로 잠겨 있어요).</p>
   </details>
   </div>
   </section>
@@ -521,18 +600,29 @@ window.addEventListener('load',()=>dash._load());
     const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: new TextEncoder().encode(SALT), iterations: 200000, hash: 'SHA-256' }, base, 256);
     return btoa(String.fromCharCode(...new Uint8Array(bits)));
   }
+  // 261207: 지점 숫자는 누구나(kyowon_pub.json), 매니저별은 관리자 로그인 때만(kyowon.json 암호화)
+  let KW_ADMIN = false;
+  const admMark = () => { $('sec-kw').classList.toggle('kw-pub', !KW_ADMIN); };
+  async function loadPub() {
+    say('교원 자료 여는 중…');
+    const r = await fetch('data/kyowon_pub.json?v=' + Date.now());
+    if (!r.ok) { say('교원 자료를 준비하는 중이에요 (다음 수집 뒤에 나와요)'); return false; }
+    FULL = await r.json(); KW_ADMIN = false; admMark(); return true;
+  }
   async function load() {
     const k = ss.get('kwKey');
-    if (!k) { say('관리자 로그아웃 후 다시 로그인하면 교원 자료가 열려요'); return; }
-    say('교원 자료 여는 중…');
-    const r = await fetch('data/kyowon.json?v=' + Date.now());
-    if (!r.ok) { say('아직 수집된 교원 자료가 없어요'); return; }
-    const box = await r.json();
-    const key = await crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']);
-    try {
-      const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(box.iv) }, key, b64(box.ct));
-      FULL = JSON.parse(new TextDecoder().decode(pt));
-    } catch (e) { say('교원 자료를 열지 못했어요 (수집 때 쓴 관리자 비밀번호와 달라요)'); return; }
+    if (!k) { if (!(await loadPub())) return; }
+    else {
+      say('교원 자료 여는 중…');
+      const r = await fetch('data/kyowon.json?v=' + Date.now());
+      if (!r.ok) { say('아직 수집된 교원 자료가 없어요'); return; }
+      const box = await r.json();
+      const key = await crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']);
+      try {
+        const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(box.iv) }, key, b64(box.ct));
+        FULL = JSON.parse(new TextDecoder().decode(pt)); KW_ADMIN = true; admMark();
+      } catch (e) { say('매니저 자료를 열지 못했어요 (수집 때 쓴 관리자 비밀번호와 달라요)'); if (!(await loadPub())) return; }
+    }
     // 261201: 월초 1~3일은 지난달 마감을 먼저 보여 줌
     const saved = ss.get('kwMonth');
     setMonth(saved === 'cur' || saved === 'prev' ? saved : (Number((FULL.today || '').slice(8, 10)) <= 3 ? 'prev' : 'cur'), true);
@@ -563,12 +653,10 @@ window.addEventListener('load',()=>dash._load());
   document.querySelectorAll('#kw-mtg button').forEach((b) => b.addEventListener('click', () => setMonth(b.getAttribute('data-m'))));
   window.kwUnlock = async (pw) => { try { ss.set('kwKey', await derive(pw)); await load(); } catch (e) { say('교원 자료를 열지 못했어요'); } };
   window.kwMark = (on) => {
-    $('kw-tab').hidden = !on;
-    if (!on) {
-      ss.del('kwKey'); KD = null; FULL = null;
-      if (!$('sec-kw').hidden) document.querySelector('.ig-sec[data-sec="sec-ig"]').click();
-    } else if (!KD) load().catch(() => say('교원 자료를 열지 못했어요'));
+    if (!on) { ss.del('kwKey'); KD = null; FULL = null; KW_ADMIN = false; admMark(); load().catch(() => say('교원 자료를 열지 못했어요')); }
+    else if (!KD || !KW_ADMIN) load().catch(() => say('교원 자료를 열지 못했어요'));
   };
+  admMark(); if (!KD) load().catch(() => say('교원 자료를 열지 못했어요'));
 
   const z = () => ({ ld: 0, lr: 0, cd: 0, cr: 0, td: 0, tr: 0, dt: 0, rt: 0, dy: 0, ry: 0 });
   const NUM = ['ld', 'lr', 'cd', 'cr', 'td', 'tr', 'dt', 'rt', 'dy', 'ry'];
@@ -785,7 +873,8 @@ window.addEventListener('load',()=>dash._load());
     const isGb = t === '경북담당';
     $('kw-st-cumcard').hidden = isTeam || !isGb; $('kw-st-cum').textContent = '—'; $('kw-st-cumsub').textContent = '';
     $('kw-st-mlast').textContent = isTeam ? '지점당' : '경북 순위';
-    $('kw-st-mnote').textContent = '경북담당만 · 신청완료 구좌 · 달을 누르면 그 달 매니저 실적이 펼쳐져요' + (isTeam ? '' : ' · 누계 줄은 올해 누적 순위');
+    $('kw-st-mnote').textContent = '경북담당만 · 신청완료 구좌' + (KW_ADMIN ? ' · 달을 누르면 그 달 매니저 실적이 펼쳐져요' : '') + (isTeam ? '' : ' · 누계 줄은 올해 누적 순위');
+    if (!KW_ADMIN) monOpen = null;
     if (!isGb) { body.innerHTML = '<tr><td colspan="5" class="ig-c">경북담당만 보여요</td></tr>'; return; }
     const C = (KD.sites.care || {}).mon || {}, L = (KD.sites.life || {}).mon || {};
     const yms = [...new Set([...Object.keys(C), ...Object.keys(L)])].sort();
@@ -800,9 +889,9 @@ window.addEventListener('load',()=>dash._load());
       else { const all = gb.map((sn) => val(C, ym, [sn]) + val(L, ym, [sn])).sort((a, b) => b - a); last = (all.indexOf(tt) + 1) + '위'; }
       tot.t += tt; tot.c += c; tot.l += l;
       const cur = ym === KD.from.slice(0, 7), open = monOpen === ym;
-      const tr = document.createElement('tr'); tr.className = 'kw-click' + (open ? ' ig-picked' : '');
-      tr.innerHTML = '<td class="ig-c">' + (open ? '▾ ' : '▸ ') + Number(ym.slice(5)) + '월' + (cur ? '(진행 중)' : '') + '</td><td class="kw-sum ig-grp' + (tt ? '' : ' kw-zero') + '">' + (tt ? f(tt) : '0') + '</td><td>' + f(c) + '</td><td>' + f(l) + '</td><td class="ig-grp">' + last + '</td>';
-      tr.addEventListener('click', () => { monOpen = monOpen === ym ? null : ym; render(); });
+      const tr = document.createElement('tr'); tr.className = (KW_ADMIN ? 'kw-click' : '') + (open ? ' ig-picked' : '');
+      tr.innerHTML = '<td class="ig-c">' + (KW_ADMIN ? (open ? '▾ ' : '▸ ') : '') + Number(ym.slice(5)) + '월' + (cur ? '(진행 중)' : '') + '</td><td class="kw-sum ig-grp' + (tt ? '' : ' kw-zero') + '">' + (tt ? f(tt) : '0') + '</td><td>' + f(c) + '</td><td>' + f(l) + '</td><td class="ig-grp">' + last + '</td>';
+      if (KW_ADMIN) tr.addEventListener('click', () => { monOpen = monOpen === ym ? null : ym; render(); });
       body.appendChild(tr);
       if (open) {
         const ms = monMgr(ym, stores, isTeam);
@@ -1288,7 +1377,7 @@ dash.calc('rvkpi', {
       const on = b.getAttribute('data-sec') === id;
       b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    ['sec-ig', 'sec-rv', 'sec-kw'].forEach((s) => document.querySelectorAll('#' + s).forEach((el) => { el.hidden = s !== id; }));
+    ['sec-dc', 'sec-ig', 'sec-rv', 'sec-kw'].forEach((s) => document.querySelectorAll('#' + s).forEach((el) => { el.hidden = s !== id; }));
     dash.setLink(id);
   };
   document.querySelectorAll('.ig-sec').forEach((b) => b.addEventListener('click', () => show(b.getAttribute('data-sec'))));
@@ -1755,6 +1844,117 @@ window.IGXL = (() => {
   }
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.xl-btn'); if (b) download(b); });
   return { build, download };
+})();
+</script>
+<script>
+/* ── 닷컴 비교가이드 (261207): 금액 없이 스펙 비교 · 고객에게 보여 주는 화면 ── */
+(() => {
+  const app = document.getElementById('dc-app'); if (!app) return;
+  const E = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const IMG = (u, alt) => u ? '<img src="' + E(u) + '" alt="' + E(alt || '') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">' : '<img alt="" style="visibility:hidden">';
+  const ss = { get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+  let G = null; const S = { c: 0, mode: 'buy', g: '', view: 'list', x: null, diff: true, add: '' };
+  try { const o = JSON.parse(ss.get('dcState') || '{}'); if (o.c != null) S.c = o.c; if (o.mode) S.mode = o.mode; if (o.g) S.g = o.g; } catch (e) {}
+  const save = () => ss.set('dcState', JSON.stringify({ c: S.c, mode: S.mode, g: S.g }));
+  const cat = () => G.cats[S.c] || G.cats[0];
+  const list = () => { const c = cat(), M = c[S.mode] || {}; if (!S.g || !(S.g in M)) S.g = c.groups.find((g) => (M[g] || []).length) || c.groups[0]; return M[S.g] || []; };
+  const short = (m) => String(m || '');
+  const sub = (x) => [x.sz, x.gr, x.rel ? x.rel.replace('-', '.') + ' 출시' : ''].filter(Boolean).join(' · ');
+  const nameOf = (m) => (G.mi[m] || {}).n || '';
+  const imgOf = (m) => (G.mi[m] || {}).img || '';
+
+  function catsHtml() {
+    return '<div class="dc-cats" role="tablist" aria-label="품목 고르기">' + G.cats.map((c, i) => {
+      const f = ((c.buy[c.groups[0]] || [])[0] || (c.sub[c.groups[0]] || [])[0] || {});
+      return '<button type="button" class="dc-ci' + (i === S.c ? ' on' : '') + '" data-c="' + i + '"><span class="dc-cc">' + IMG(f.img, c.name) + '</span><span class="dc-cn">' + E(c.name) + '</span></button>';
+    }).join('') + '</div>';
+  }
+  function listView() {
+    const c = cat(), L = list(), M = c[S.mode] || {};
+    let h = catsHtml();
+    h += '<div class="dc-bar"><span class="dc-seg"><button type="button" data-mode="buy" class="' + (S.mode === 'buy' ? 'on' : '') + '">구매 인기</button><button type="button" data-mode="sub" class="' + (S.mode === 'sub' ? 'on' : '') + '">구독 인기</button></span>';
+    c.groups.filter((g) => (M[g] || []).length).forEach((g) => { h += '<button type="button" class="dc-chip' + (g === S.g ? ' on' : '') + '" data-g="' + E(g) + '">' + E(g) + '</button>'; });
+    h += '</div>';
+    h += '<h2 class="ig-h">엘지닷컴 ' + (S.mode === 'buy' ? '구매' : '구독') + ' 인기 순위 <span class="ig-note">' + E(c.name + ' · ' + S.g) + ' · 모델을 누르면 추천 모델과 비교해요</span></h2>';
+    if (!L.length) h += '<p class="ig-note">이 분류는 순위가 없어요</p>';
+    h += '<div class="dc-list">' + L.map((x, i) => {
+      const to = x.same ? '<div class="dc-to same">✓ 매장에서도 같은 모델로 만나 보실 수 있어요</div>'
+        : x.st ? '<div class="dc-to">추천 모델 ' + E(short(x.st)) + (nameOf(x.st) ? ' · ' + E(nameOf(x.st)) : '') + ' ›</div>'
+        : '<div class="dc-to none">매장에서 비슷한 모델로 상담해 드려요</div>';
+      return '<div class="dc-it" role="button" tabindex="0" data-i="' + i + '"><span class="dc-rk">' + (i + 1) + '</span>' + IMG(x.img, x.n) +
+        '<div class="dc-tx"><div class="dc-nm">' + E(x.n || x.m) + (x.only ? '<span class="dc-badge">닷컴 전용</span>' : '') + '</div><div class="dc-md">' + E(x.m) + (sub(x) ? ' · ' + E(sub(x)) : '') + '</div>' + to + '</div></div>';
+    }).join('') + '</div>';
+    h += foot();
+    app.innerHTML = h;
+  }
+  const foot = () => '<p class="dc-foot">· 엘지닷컴 순위는 ' + E(G.updated) + ' 기준이에요. 추천 모델은 ' + E(G.basis || '매장 운영 모델') + '이에요.<br>· 사양은 엘지닷컴 표기 기준이고, 매장 상황에 따라 모델이 달라질 수 있어요.</p>';
+  function posLi(t) { const k = t.indexOf(' (닷컴 모델'); return '<li>' + (k > 0 ? E(t.slice(0, k)) + ' <small>' + E(t.slice(k + 1).replace(/^\(|\)$/g, '')) + '</small>' : E(t)) + '</li>'; }
+  const norm = (v) => String(v || '').replace(/\s+/g, '').toLowerCase();
+  function cmpTable(a, b) {
+    const A = G.sp[a] || {}, B = b ? (G.sp[b] || {}) : {}, keys = [...new Set([...Object.keys(A), ...Object.keys(B)])];
+    const rows = keys.map((k) => ({ k, a: A[k] || '-', b: B[k] || '-', df: !!b && norm(A[k]) !== norm(B[k]) }));
+    const show = S.diff && b ? rows.filter((r) => r.df) : rows;
+    if (!keys.length) return '<p class="ig-note">엘지닷컴에 사양표가 없어요</p>';
+    let h = '<table class="dc-cmp"><colgroup><col style="width:30%"><col style="width:35%"><col style="width:35%"></colgroup><thead><tr><th>항목</th><th>닷컴 모델</th><th>' + (b ? '추천 모델' : '-') + '</th></tr></thead><tbody>';
+    show.forEach((r) => { h += '<tr' + (r.df && !S.diff ? ' class="df"' : '') + '><td class="k">' + E(r.k) + '</td><td>' + E(r.a) + '</td><td>' + E(b ? r.b : '-') + '</td></tr>'; });
+    if (!show.length) h += '<tr><td colspan="3" class="k" style="text-align:center">다른 점이 없어요</td></tr>';
+    return h + '</tbody></table>';
+  }
+  function careBox(m) {
+    const c = G.care[m]; if (!c || (!c.it && !c.items.length && !c.vid && !c.url)) return '';
+    let h = '<div class="dc-box"><p class="dc-bt">구독하면 받는 케어</p>';
+    const tags = [...new Set([c.it, ...c.items].filter((t) => t && t !== '케어서비스'))];
+    if (tags.length) h += '<div class="dc-tags">' + tags.map((t) => '<span>' + E(t) + '</span>').join('') + '</div>';
+    if (c.vid) h += '<video class="dc-vid" controls playsinline preload="none"' + (c.vid.poster ? ' poster="' + E(c.vid.poster) + '"' : '') + ' src="' + E(c.vid.src) + '"></video>';
+    if (c.url) h += '<a class="dc-link" href="' + E(c.url) + '" target="_blank" rel="noopener noreferrer">케어 서비스 자세히 보기 ›</a>';
+    return h + '</div>';
+  }
+  function addsBox() {
+    const cn = cat().name, A = (G.adds || []).filter((a) => a.ms.length && cn.indexOf(a.g) < 0 && !(a.g === '스타일러' && cn === '의류관리기') && !(a.g === '로봇청소기' && cn === '청소기'));
+    if (!A.length) return '';
+    let h = '<div class="dc-box"><p class="dc-bt">같이 쓰면 좋은 제품</p><div class="dc-adds">';
+    A.forEach((a) => { const m = a.ms[0]; h += '<div class="dc-ad' + (S.add === m ? ' on' : '') + '" role="button" tabindex="0" data-add="' + E(m) + '">' + IMG(imgOf(m), m) + '<div class="g">' + E(a.g) + '</div><div class="n">' + E(nameOf(m) || m) + '</div><div class="m">' + E(short(m)) + '</div></div>'; });
+    h += '</div>';
+    if (S.add) {
+      const sp = G.sp[S.add] || {}, pick = Object.keys(sp).filter((k) => /용량|크기|에너지|주요 기능|청소|세척|화면|인치|소음|흡입|살균|건조/.test(k)).slice(0, 4);
+      const c = G.care[S.add] || {}, tags = [...new Set([c.it, ...(c.items || [])].filter(Boolean))].slice(0, 4);
+      h += '<div class="dc-adx"><b>' + E(nameOf(S.add) || S.add) + '</b> ' + E(S.add) + (pick.length ? '<br>' + pick.map((k) => E(k) + ': ' + E(sp[k])).join('<br>') : '') + (tags.length ? '<br>구독 케어: ' + tags.map(E).join(', ') : '') + '</div>';
+    }
+    return h + '</div>';
+  }
+  function detailView() {
+    const x = S.x, st = x.st;
+    let h = '<button type="button" class="dc-back" data-back="1">‹ 순위로 돌아가기</button><div class="dc-dv"><div>';
+    h += '<div class="dc-vs"><div class="dc-cd"><span class="dc-lab">닷컴 모델</span>' + IMG(x.img, x.n) + '<div class="m">' + E(x.m) + '</div><div class="u">' + E(x.n) + '<br>' + E(sub(x)) + '</div></div><div class="dc-vsm">VS</div>';
+    if (st) h += '<div class="dc-cd st"><span class="dc-lab">' + (x.same ? '매장 같은 모델' : '추천 모델') + '</span>' + IMG(imgOf(st), st) + '<div class="m">' + E(st) + '</div><div class="u">' + E(nameOf(st)) + '</div></div>';
+    else h += '<div class="dc-cd"><span class="dc-lab">추천 모델</span><div class="u" style="margin-top:40px">매장에서 비슷한 모델로<br>상담해 드려요</div></div>';
+    h += '</div>';
+    if (x.same) h += '<div class="dc-same">✓ 보신 모델을 매장에서도 똑같이 만나 보실 수 있어요</div>';
+    if (st && !x.same && x.pos.length) h += '<div class="dc-box"><p class="dc-bt">추천 모델은 이런 점이 달라요</p><ul class="dc-pos">' + x.pos.map(posLi).join('') + '</ul></div>';
+    if (st && !x.same && x.neg.length) h += '<div class="dc-box"><p class="dc-bt" style="font-size:13.5px;color:var(--color-fg-muted)">참고로 알아 두세요</p><ul class="dc-pos neg">' + x.neg.map(posLi).join('') + '</ul></div>';
+    h += careBox(st || x.m);
+    h += '</div><div>';
+    h += '<div class="dc-box" style="margin-top:0"><p class="dc-bt" style="display:flex;align-items:center;justify-content:space-between;gap:6px">한눈에 비교' + (st && !x.same ? '<span class="dc-seg"><button type="button" data-diff="0" class="' + (S.diff ? '' : 'on') + '">전체</button><button type="button" data-diff="1" class="' + (S.diff ? 'on' : '') + '">다른 점만</button></span>' : '') + '</p>' + cmpTable(x.m, x.same ? null : st) + '</div>';
+    h += addsBox();
+    h += '</div></div>' + foot();
+    app.innerHTML = h;
+  }
+  const render = () => { if (!G) return; if (S.view === 'detail' && S.x) detailView(); else listView(); };
+  const top = () => { const r = app.getBoundingClientRect(); if (r.top < 0) window.scrollBy(0, r.top - 70); };
+  app.addEventListener('click', (e) => {
+    const t = e.target.closest('button,[data-i],[data-add]'); if (!t) return;
+    if (t.dataset.c != null) { S.c = +t.dataset.c; S.g = ''; save(); render(); return; }
+    if (t.dataset.mode) { S.mode = t.dataset.mode; S.g = ''; save(); render(); return; }
+    if (t.dataset.g != null) { S.g = t.dataset.g; save(); render(); return; }
+    if (t.dataset.i != null) { S.x = list()[+t.dataset.i]; S.view = 'detail'; S.add = ''; try { history.pushState({ dc: 1 }, ''); } catch (er) {} render(); top(); return; }
+    if (t.dataset.back) { if (history.state && history.state.dc) history.back(); else { S.view = 'list'; render(); } return; }
+    if (t.dataset.diff != null) { S.diff = t.dataset.diff === '1'; render(); return; }
+    if (t.dataset.add != null) { S.add = S.add === t.dataset.add ? '' : t.dataset.add; render(); }
+  });
+  app.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-i],[data-add]')) e.target.click(); });
+  window.addEventListener('popstate', () => { if (S.view === 'detail') { S.view = 'list'; render(); top(); } });
+  fetch('data/guide.json?v=' + Date.now()).then((r) => r.json()).then((d) => { G = d; if (S.c >= G.cats.length) S.c = 0; render(); })
+    .catch(() => { app.innerHTML = '<p class="ig-note">닷컴 비교가이드 자료를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'; });
 })();
 </script>
 </body></html>

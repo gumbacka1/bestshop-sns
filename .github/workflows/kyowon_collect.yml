@@ -29,11 +29,11 @@ jobs:
           KW_BACKFILL: ${{ github.event.inputs.backfill }}
       - run: |
           git config user.name "kyowon-bot"; git config user.email "kyowon-bot@users.noreply.github.com"
-          cp data/kyowon.json /tmp/kyowon.json
+          cp data/kyowon.json /tmp/kyowon.json; cp data/kyowon_pub.json /tmp/kyowon_pub.json
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
-            cp /tmp/kyowon.json data/kyowon.json
-            git add data/kyowon.json
+            cp /tmp/kyowon.json data/kyowon.json; cp /tmp/kyowon_pub.json data/kyowon_pub.json
+            git add data/kyowon.json data/kyowon_pub.json
             git diff --cached --quiet && exit 0
             git commit -q -m "교원 수집 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
             git push -q origin HEAD:main && exit 0

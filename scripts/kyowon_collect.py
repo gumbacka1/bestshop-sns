@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data' / 'kyowon.json'
+PUB = ROOT / 'data' / 'kyowon_pub.json'   # 공개용: 매니저 정보 없음
 KST = dt.timezone(dt.timedelta(hours=9))
 DEBUG = os.environ.get('KW_DEBUG') == '1'
 
@@ -382,6 +383,22 @@ def collect_site(pw_ctx, key, cfg, d1, d2, match, today, yday, months=(), gb=())
 
 
 # ---------- 암호화 ----------
+def public_copy(data):
+    """매니저 이름·매니저별 숫자(mgr, monm)를 뺀 사본"""
+    import copy
+    d = copy.deepcopy(data)
+    def strip(sites):
+        for s in (sites or {}).values():
+            s.pop('monm', None)
+            for a in (s.get('stores') or {}).values():
+                a.pop('mgr', None)
+    strip(d.get('sites'))
+    strip((d.get('prev') or {}).get('sites'))
+    txt = json.dumps(d, ensure_ascii=False)
+    assert '"mgr"' not in txt and '"monm"' not in txt
+    return d
+
+
 def kdf(pw, salt):
     from cryptography.hazmat.primitives import hashes
     from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
@@ -514,6 +531,8 @@ def main():
     if not any(s.get('ok') for s in sites.values()) and not prev_sites and prev:
         sys.exit('두 사이트 모두 실패 — 이전 자료 유지')
     OUT.write_text(json.dumps(enc(data, apw), ensure_ascii=False), encoding='utf-8')
+    # 261207: 공개용(암호화 안 함) — 담당·지점·상품 숫자만, 매니저 이름·매니저별 실적은 빼고 저장
+    PUB.write_text(json.dumps(public_copy(data), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     import difflib
     names = [st for _, st in stores]
     for k, s in sites.items():
