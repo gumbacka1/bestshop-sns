@@ -1023,7 +1023,7 @@ dash.calc('snap', {
         team: r.team, store: r.store, handle: r.handle,
         followers: num(r.followers), following: num(r.following), fl_diff: ld, fl_rate: rate(ld, pl), f_diff: fd, f_rate: rate(fd, pf), f_week: diff(num(r.followers), bf),
         kakao: num(r.kakao), k_diff: kd, k_rate: rate(kd, pk), k_week: diff(num(r.kakao), bk),
-        posts: num(r.posts), lastPost: r.lastPost, days: days === null ? null : Math.max(0, days),
+        posts: num(r.posts), lastPost: r.lastPost, shared: !!r.lastPostShared, days: days === null ? null : Math.max(0, days),
         reelsMax: num(r.reelsMax), reelsUrl: r.reelsUrl || '',
         likesTot: num(r.likesTot), commentsTot: num(r.commentsTot), likesHidden: num(r.likesHidden),
         recent: (() => { let v = r.recent; if (typeof v === 'string') { try { v = JSON.parse(v); } catch (e) { v = null; } } return Array.isArray(v) ? v : []; })(),
@@ -1227,7 +1227,7 @@ dash.draw('store-body', (tb) => {
     td(tr, IG.fmt(r.followers)); td(tr, IG.sfmt(r.f_diff), IG.cls(r.f_diff)); rateCell(tr, r.f_rate);
     td(tr, IG.fmt(r.following)); td(tr, IG.sfmt(r.fl_diff), IG.cls(r.fl_diff));
     td(tr, IG.fmt(r.posts));
-    { const dc = td(tr, '', 'ig-days'); const sp = document.createElement('span'); sp.className = 'ig-dv'; if (ag === 3) { const w = document.createElement('span'); w.className = 'ig-warn'; w.textContent = '⚠'; sp.appendChild(w); } sp.appendChild(document.createTextNode(r.days === null ? '—' : (r.days === 0 ? '오늘' : r.days + '일 전'))); dc.appendChild(sp); }
+    { const dc = td(tr, '', 'ig-days'); const sp = document.createElement('span'); sp.className = 'ig-dv'; if (ag === 3) { const w = document.createElement('span'); w.className = 'ig-warn'; w.textContent = '⚠'; sp.appendChild(w); } sp.appendChild(document.createTextNode(r.days === null ? '—' : (r.days === 0 ? '오늘' : r.days + '일 전'))); if (r.shared) { sp.appendChild(document.createTextNode(' (공유)')); dc.title = '공유(콜라보) 글 — 게시물 수가 늘어난 날 기준, 하루 정도 차이 날 수 있음'; } dc.appendChild(sp); }
     const rc = td(tr, '');
     if (r.reelsMax !== null && r.reelsUrl) { const ra = document.createElement('a'); ra.href = r.reelsUrl; ra.target = '_blank'; ra.rel = 'noopener'; ra.addEventListener('click', (e) => e.stopPropagation()); ra.textContent = IG.fmt(r.reelsMax); rc.appendChild(ra); } else rc.textContent = IG.fmt(r.reelsMax);
     { const lc = td(tr, IG.fmt(r.likesTot)); if (r.likesHidden) { const h = document.createElement('div'); h.className = 'ig-hid'; h.textContent = '숨김 ' + r.likesHidden + '개'; lc.appendChild(h); } }

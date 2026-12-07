@@ -80,6 +80,7 @@ def instagram(handle, full=False):
     top = max(reels, key=lambda m: m['view_count']) if reels else None
     return {'followers': bd.get('followers_count'), 'following': bd.get('follows_count'), 'posts': bd.get('media_count'),
             'lastPost': media[0]['timestamp'][:10] if media else None,
+            'lastPostShared': None,   # 새로 받은 lastPost는 직접 올린 글 날짜 (공유 날짜는 아래 SHARED_STORES에서 다시 계산)
             'reelsTot': sum(m['view_count'] for m in reels) if reels else None,
             'reelsMax': top['view_count'] if top else None, 'reelsN': len(reels) if reels else None,
             'reelsUrl': top.get('permalink') if top else None,
@@ -116,7 +117,7 @@ ig_used, ig_stop, ig_codes = 0, False, {}
 for s in stores:
     base = {'team': s['team'], 'store': s['store'], 'handle': s['ig']}
     prev = old_latest.get(s['ig'], {})
-    rec = {**base, **{k: prev.get(k) for k in ('followers', 'following', 'posts', 'lastPost', 'kakao', 'reelsTot', 'reelsMax', 'reelsN', 'reelsUrl', 'igDate', 'igSrc', 'recent', 'seen', 'likesTot', 'commentsTot', 'likesHidden', 'engageN', 'engageAt')}}
+    rec = {**base, **{k: prev.get(k) for k in ('followers', 'following', 'posts', 'lastPost', 'lastPostOwn', 'lastPostShared', 'kakao', 'reelsTot', 'reelsMax', 'reelsN', 'reelsUrl', 'igDate', 'igSrc', 'recent', 'seen', 'likesTot', 'commentsTot', 'likesHidden', 'engageN', 'engageAt')}}
     rec['status'] = 'ok'
     if s.get('kakao') and not SKIP_KAKAO:
         try:
@@ -174,6 +175,24 @@ for s in stores:
             daily[key]['am_' + k] = old['am_' + k]
         elif ig_now and now.hour < 12 and rec.get(k) is not None:
             daily[key]['am_' + k] = rec.get(k)
+
+# 261207: 공유(콜라보) 글만 올리는 지점 — 메타 API 글 목록에 공유 글이 안 들어와서 '게시물 수가 마지막으로 늘어난 날'을 최근 게시로 씀
+# (사용자 요청으로 울산달동점만 적용. 다른 지점은 직접 올린 글 날짜 그대로 — 아침 기록이라 하루 늦게 잡히는 문제 때문)
+SHARED_STORES = {'울산달동점'}
+for rec in latest:
+    if rec['store'] not in SHARED_STORES:
+        continue
+    own = rec.get('lastPostOwn') if rec.get('lastPostShared') else rec.get('lastPost')
+    hist = sorted((d, r.get('posts')) for (d, h), r in daily.items() if h == rec['handle'] and r.get('posts') is not None)
+    inc = None
+    for (a, pa), (b, pb) in zip(hist, hist[1:]):
+        if pb > pa:
+            inc = b
+    rec['lastPostOwn'] = own
+    if inc and (not own or inc > own):
+        rec['lastPost'], rec['lastPostShared'] = inc, True
+    else:
+        rec['lastPost'], rec['lastPostShared'] = own, None
 
 rows = sorted(daily.values(), key=lambda r: (r['date'], r['team'] or '', r['store'] or ''))
 ddir = os.path.dirname(os.path.abspath(dout))
