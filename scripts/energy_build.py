@@ -40,6 +40,11 @@ CATS = {
                bands=[(0, 10, '9kg 이하'), (10, 14, '10~13kg'), (14, 17, '14~16kg'), (17, 21, '17~20kg'), (21, 99, '21kg 이상')]),
     'dr': dict(name='건조기', unit='Wh/회', cyc=160, lists=[(306, 1.0)], val='1회건조', cap='표준건조용량', capu='kg',
                bands=[(0, 9, '8kg 이하'), (9, 12, '9~11kg'), (12, 17, '12~16kg'), (17, 99, '17kg 이상')]),
+    # 에어컨: 현재 기준 목록(260, 2018년 8월~)만. 값 = 라벨의 냉방기간 월간소비전력량(1:1 기준), 용량 = 정격 냉방능력(W)
+    # 실외기 모델명이 비어 있는 행은 창문형 같은 일체형이라 연도표에서는 빼고 모델명 찾기에만 둠
+    'ac': dict(name='에어컨', unit='kWh/월', lists=[(260, 1.0)], val='(1:1기준)', cap='정격냉방능력', capu='W',
+               stat_ok=lambda d: (pick(d, '실외기모델명') or '').strip() not in ('', '-'),
+               bands=[(0, 2900, '6~7평'), (2900, 4500, '8~11평'), (4500, 6600, '13~16평'), (6600, 7600, '17~19평'), (7600, 9500, '20~25평')]),
 }
 CONV = {'fr': True, 'kc': True}   # 옛 목록 값을 현재 기준으로 환산(같은 모델이 두 목록에 있는 경우로 배수 확인)
 
@@ -73,7 +78,7 @@ for c, cf in CATS.items():
                 continue
             g = (pick(d, '효율등급') or '').strip()
             lg = 1 if 'LG' in (pick(d, '업체명') or '') else 0
-            seen[m] = (n, m, y, cp, round(v * k, 2), g, lg, 1 if k != 1.0 else 0, v)
+            seen[m] = (n, m, y, cp, round(v * k, 2), g, lg, 1 if k != 1.0 else 0, v, 0 if (cf.get('stat_ok') and not cf['stat_ok'](d)) else 1)
         per_list[n] = seen
         recs += list(seen.values())
     # 환산 배수 확인: 옛 목록과 현재 목록에 같이 있는 모델의 값 비율
@@ -90,7 +95,7 @@ for c, cf in CATS.items():
             best[r[1]] = r
         stat = list(best.values())
     else:
-        stat = recs                  # 세탁기는 기준이 달라 목록별 값을 그대로 둠
+        stat = [r for r in recs if r[9]]   # 세탁기는 기준이 달라 목록별 값을 그대로 둠
     ys = sorted({r[2] for r in stat})
     table = {}
     for y in range(ys[0], ys[-1] + 1):
@@ -105,7 +110,7 @@ for c, cf in CATS.items():
         if r[6] and r[2] >= 2022:
             lgcur[m] = [r[3], r[8], r[5], r[2]]
     ref['cats'][c] = {'name': cf['name'], 'unit': cf['unit'], 'cyc': cf.get('cyc'), 'capu': cf['capu'], 'bands': [b[2] for b in cf['bands']],
-                      'years': table, 'n': {str(n): len(v) for n, v in per_list.items()}, 'check': check, 'lg': lgcur if c in ('dw', 'tw', 'dr') else {}}
+                      'years': table, 'n': {str(n): len(v) for n, v in per_list.items()}, 'check': check, 'lg': lgcur if c in ('dw', 'tw', 'dr', 'ac') else {}}
     look = {}
     for r in recs:                   # 모델명 찾기: 뒤 목록(현재 기준)이 덮어씀
         look[r[1]] = [r[1], r[2], r[3], r[4], r[5], r[7]]
