@@ -1,0 +1,139 @@
+
+
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+    <meta name="ProgId" content="Excel.Sheet">
+    <meta name="Generator" content="Microsoft Excel 9">
+    <meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+    <style>
+        td{text-align:center;}
+    </style>
+</head>
+
+
+<body>
+    <div id="notice_div" align="center" x:publishsource="Excel">
+        <table border="1" cellpadding="0" cellspacing="0" style='border-collapse: collapse; table-layout: fixed;'>
+            <colgroup>
+                <col width="150">
+                <col width="200">
+                <col width="200">
+                <col width="300">
+                <col width="400">
+                <col width="150">
+                <col width="400">
+                <col width="150">
+                <col width="100">
+                <col width="100">
+                <col width="100">
+                <col width="100">
+                <col width="100">
+            </colgroup>
+
+            <tr style="height: 30px;">
+                <td colspan="13" style="height: 30px; text-align: center;">제품 상세 항목</td>
+            </tr>
+
+            <tr style='height: 33.75pt'>
+                <td style='background-color: Gray; text-align: center;'>번호</td>
+                <td style='background-color: Gray; text-align: center;'>업체명</td>
+                <td style='background-color: Gray; text-align: center;'>완료일자</td>
+                <td style='background-color: Gray; text-align: center;'>모델명</td>
+                <td style='background-color: Gray; text-align: center;'>시험기관</td>
+                <td style='background-color: Gray; text-align: center;'>제조원</td>
+                <td style='background-color: Gray; text-align: center;'>국산/수입</td>
+                <td style='background-color: Gray; text-align: center;'></td>
+                <td style='background-color: Gray; text-align: center;'></td>
+                <td style='background-color: Gray; text-align: center;'>소비자효율등급지표</td>
+                <td style='background-color: Gray; text-align: center;'>효율등급</td>
+                <td style='background-color: Gray; text-align: center;'>소비자효율등급지표</td>
+                <td style='background-color: Gray; text-align: center;'>효율등급</td>
+            </tr>
+
+            
+
+                    <tr id="list_RT_ctl00_charge_1">
+	<td>1</td>
+	<td>(?)????-????</td>
+	<td>2012-09-10</td>
+	<td>KRUM-290HEE01</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>28,500</td>
+	<td>32,600</td>
+	<td>23,655</td>
+	<td>3.261</td>
+	<td>???</td>
+	<td>5</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl01_charge_1">
+	<td>2</td>
+	<td>(?)????-????</td>
+	<td>2012-09-10</td>
+	<td>KRUM-350HEE01</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>34,000</td>
+	<td>39,200</td>
+	<td>28,220</td>
+	<td>3.156</td>
+	<td>???</td>
+	<td>5</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl02_charge_1">
+	<td>3</td>
+	<td>(?)????-????</td>
+	<td>2012-09-10</td>
+	<td>KRUM-230HSE03</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>23,000</td>
+	<td>26,000</td>
+	<td>19,090</td>
+	<td>3.07</td>
+	<td>???</td>
+	<td>5</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl03_charge_1">
+	<td>4</td>
+	<td>(?)????-????</td>
+	<td>2012-08-21</td>
+	<td>KRUM-230HEE01</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>23,000</td>
+	<td>26,000</td>
+	<td>22,000</td>
+	<td>3.523</td>
+	<td>???</td>
+	<td>4</td>
+</tr>
+
+
+                
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>

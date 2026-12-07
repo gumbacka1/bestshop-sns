@@ -1,0 +1,2 @@
+done 262 멀티전기히트펌프시스템(~26.10.31) total 1058 rows 1058 uniq 1001 excel 353556
+done 158 멀티전기히트펌프시스템 total 4 rows 4 uniq 4 excel 3855

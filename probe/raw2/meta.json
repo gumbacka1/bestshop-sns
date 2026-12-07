@@ -1,0 +1,50 @@
+{
+ "262": {
+  "title": "멀티전기히트펌프시스템(~26.10.31)",
+  "total": 1058,
+  "head": [
+   "신청번호",
+   "업체명",
+   "모델명",
+   "정격 냉방용량(W)",
+   "정격 난방용량(W)",
+   "효율등급",
+   "구효율등급",
+   "완료일"
+  ],
+  "notes": [],
+  "rows": 1058,
+  "uniq": 1001,
+  "excel": {
+   "len": 353556,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "158": {
+  "title": "멀티전기히트펌프시스템",
+  "total": 4,
+  "head": [
+   "선택비교",
+   "신청번호",
+   "업체명",
+   "모델명",
+   "정격 냉방용량(W)",
+   "정격 난방용량(W)",
+   "효율수준",
+   "구효율수준",
+   "완료일",
+   "신고확인서"
+  ],
+  "notes": [],
+  "rows": 4,
+  "uniq": 4,
+  "excel": {
+   "len": 3855,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ }
+}
