@@ -2,13 +2,13 @@
 import re, json, time, os, math
 import requests
 
-OUT = 'probe/raw'
+OUT = 'probe/raw2'
 os.makedirs(OUT, exist_ok=True)
 S = requests.Session()
 S.headers.update({'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
                   'Accept-Language': 'ko-KR,ko;q=0.9'})
 BASE = 'https://eep.energy.or.kr/certification/'
-CATS = [252, 148, 123, 241, 132, 298, 299, 239, 240, 103, 118, 306, 260, 261, 146, 153, 157, 310, 311, 312]
+CATS = [262, 158]   # 2in1(홈멀티)이 26.10.31까지 들어 있던 멀티 목록 추가 확인
 log = []
 meta = {}
 
