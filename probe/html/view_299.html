@@ -1,0 +1,360 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ko" lang="ko">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Script-Type" content="text/javascript" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<title>한국에너지공단 효율관리제도</title>
+<meta name="description" content="효율제도 개요, 효율등급제도, 절약마크제도, 고효율기자재인증제도, 에너지절약효과비교, 효율바다 등 소개.">
+<meta name="keywords" content="비용계산기, 효율비교, 효율안내, 절약 노하우, 생활속 에너지효율, 제품신고, 효율관리제도, 에너지효율, 효율관리기자재, 대기전력, 고효율인증, 한국에너지공단, 에너지관리공단, 효율관리, 효율바다">
+<link type="text/css" rel="stylesheet" href="../common/css/default.css" />
+<script type="text/javascript" src="../common/js/jquery.min.js"></script>
+<script type="text/javascript" src="../common/js/design.js"></script>
+<script type="text/javascript" src="../common/js/jquery.bxslider.min.js"></script>
+
+<link href="../../datatable/datatables.min.css" rel="stylesheet" />
+<link href="../../datatable/jquery-ui.custom.min.css" rel="stylesheet" />
+<script src="../../datatable/datatables.min.js"></script>
+<!--260109 HSH 구글 애널리틱스-->
+<script async src="https://googletagmanager.com/gtag/js?id=G-B7FEMREYKN"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-B7FEMREYKN');
+</script>   
+	 
+
+
+</head>
+<body>
+	
+	
+	<!--skip menu-->
+	<p id="skipNav">
+		<a href="#content">본문 바로가기</a>
+		<a href="#nav">주메뉴 바로가기</a>
+		<a href="#footer">카피라이트 바로가기</a>
+	</p>
+	
+	<!--/skip menu-->
+
+	<div class="wrap body_wrapper">
+		<div class="common_wrapper">
+			
+			<!--header_wrap-->
+			<div class="header_wrap">
+
+				<div class="header">
+					<h1><a href="../main/main.aspx"><img src="../images/header/tit_logo.png" alt="효율관리제도" /></a></h1>
+					<div class="search_box" style="display:none;">
+						<input type="text" placeholder="검색어를 입력해주세요" />
+						<input type="button" value="검색" />
+					</div>
+					<ul class="top_util_ul fix">
+						<li><a href="../main/main.aspx">HOME</a></li>
+						<li><a href="http://www.energy.or.kr/web/kem_home_new/introduce/introduce/general/map.asp" target="_blank">MAP</a></li>						
+						<li><a href="../sitemap/sitemap.aspx">SITEMAP</a></li>
+						<li class="last_child"><a href="http://as82.kr/energy" target="_blank">원격지원</a></li>
+					</ul>
+
+					<div class="main_navi" id="nav">
+						<h2 class="skip">주메뉴</h2>
+						<ul class="fix">
+							<li><a href="../business_introduction/present_condition.aspx">제도안내</a>
+								<ul class="ul_2depth ul_2depth_2th">
+									<li><a href="../business_introduction/present_condition.aspx">효율관리제도</a></li>
+									<li><a href="../business_introduction/effi_summary.aspx">효율등급제도</a></li>
+									<li><a href="../business_introduction/high_summary.aspx">고효율인증제도</a></li>
+									<li><a href="../business_introduction/standby_summary.aspx">대기전력저감<br />프로그램</a></li>
+								</ul>
+							</li>
+							<!-- 2019.10.07 인트로 화면 추가 certi_intro.aspx to => certi_intro_01.aspx-->
+							<li><a href="../certification/certi_intro_01.aspx">제품검색</a>
+								<ul class="ul_2depth ul_2depth_3th">
+									<li><a href="../certification/certi_intro_01.aspx">효율등급제도</a>
+										<div class="dep3_wrap">
+											<ul>
+												<!-- 2019.10.07 인트로 화면 추가 certi_intro.aspx to => certi_intro_01.aspx-->
+												<li><a href="../certification/certi_intro_01.aspx">제품검색</a></li>
+												<li><a href="../report/test_agency.aspx">시험기관검색</a></li>
+											</ul>
+										</div>									
+									</li>
+									<li><a href="../higheff/hieff_intro.aspx">고효율인증제도</a>
+										<div class="dep3_wrap">
+											<ul>
+												<li><a href="../higheff/hieff_intro.aspx">제품검색</a></li>
+												<li><a href="../report/test_agency2.aspx">시험기관검색</a></li>
+											</ul>
+										</div>					
+									</li>
+									<li><a href="../electricity/elec_intro.aspx">대기전력저감<br />프로그램</a>
+										<div class="dep3_wrap">
+											<ul>
+												<li><a href="../electricity/elec_intro.aspx">제품검색</a></li>
+												<li><a href="../report/test_agency3.aspx">시험기관검색</a></li>
+											</ul>
+										</div>										
+									</li>
+									<!-- 2019.09.02 숨김처리 -->
+									<!--<li><a href="../certification/myselection.aspx">선택 제품 목록1</a></li>-->
+								</ul>
+							</li>
+							<li><a href="../report/report.aspx">제품신고 및 인증신청</a>
+								<ul class="ul_2depth ul_2depth_4th">
+									<li><a href="../report/report.aspx">효율등급제도</a></li>
+									<li><a href="../report/report2.aspx">고효율인증제도</a></li>
+									<li><a href="../report/report3.aspx">대기전력저감<br />프로그램</a></li>
+								</ul>
+							</li>
+							<li><a href="../notice/list.aspx">고객센터</a>
+								<ul class="ul_2depth ul_2depth_6th">
+									<li><a href="../notice/list.aspx">공지사항</a></li>
+									<li><a href="../report/application.aspx">품목확대신청</a></li>
+									<!--<li><a href="../more/api_info.aspx">효율정보공개</a></li>-->
+									<li><a href="../pds/list.aspx">자료실</a></li>
+									<li><a href="../faq/list.aspx">FAQ</a></li>
+								</ul>
+							</li>
+							<!--
+							<li><a href="../more/knowhow.aspx">더알아보기</a>
+								<ul class="ul_2depth ul_2depth_5th">
+									<li><a href="../more/knowhow.aspx">절약노하우</a></li>
+									<li><a href="../more/calculator.aspx">비용계산기</a></li>
+									<li><a href="../more/support_system.aspx">지원제도</a></li>
+								</ul>
+							</li>
+							-->
+						</ul>
+					</div>
+				</div>
+
+			</div>
+			<!--/header_wrap-->
+
+			<hr />
+
+			<!--container_wrapper-->
+			<div class="container_wrapper" id="content">
+
+				<div class="contents_section">
+
+					<!--location_section-->
+                    
+					<div class="location_section">
+					<!--	
+						<h3>제품신고 및 검색</h3>
+						<a href="#" class="btn_pre"><img src="../images/header/btn_pre.png" alt="이전 메뉴" /></a>
+						<a href="#" class="btn_nxt"><img src="../images/header/btn_nxt.png" alt="다음 메뉴" /></a>
+					-->	
+					</div>
+                    
+					<!--/location_section-->
+					
+                    <!-- top_wrapper -->
+
+<!--tab-->
+
+
+<!--tab-->
+<ul class="two_depth_tab_form fix">
+    <li class="on"><a href="../certification/certi_intro.aspx">효율등급 제도</a></li>
+    <li class=""><a href="../higheff/hieff_intro.aspx">고효율 인증 제도</a></li>
+    <li class=""><a href="../electricity/elec_intro.aspx">대기전력 저감 프로그램</a></li>
+
+	<!--2019.09.02 헬프데스크 수정 : 숨김처리 -->
+   <!-- <li class=""><a href="../certification/myselection.aspx">선택 제품 목록</a></li>-->
+</ul>
+<!--/tab-->
+					<!--/tab-->
+				
+					<!--컨텐츠 시작-->
+					<div class="contetns_form">
+						<div class="top_tit_line">
+							<div class="fix mb25">
+								<h4 class="tit_h4">효율등급제도</h4>
+
+								<p class="s_location_form">
+									<span>제품신고 및 검색</span>
+									<strong>효율등급제도</strong>
+								</p>
+							</div>
+
+						</div>
+
+						<div>
+							<div class="mb30">
+								<h5 class="tit_h5">에너지소비효율 등급 정보</h5>
+								<table cellpadding="0" cellspacing="0" border="0" summary="제품정보" class="table_type1">
+									<caption>제품정보</caption>
+									<colgroup>
+										<col width="40%" />
+										<col width="" />
+										<col width="" />
+									</colgroup>
+
+									<tbody>
+										<tr>
+											<td rowspan="5" class="center"><img id ="viewImg"  src="https://eep.energy.or.kr/efms/product_image/2026/11/20/20261120-e12b30f2-070b-4a80-9795-06ea64ca507d.JPG" height='300'></td>
+											<th>업체명</th>
+											<td>LG전자(주)</td>
+										</tr>
+
+										<tr>
+											<th>모델명</th>
+											<td>FL25EJUEQ</td>
+										</tr>
+
+										<tr>
+											<th>완료일자</th>
+											<td></td>
+										</tr>
+
+										<tr>
+											<th>시험기관</th>
+											<td>한국산업기술시험원(안산)  </td>
+										</tr>
+
+										<tr>
+											<th>구매연락처 / 제품설명</th>
+											<td></td>
+										</tr>
+
+									</tbody>
+								</table>
+							</div>
+
+							<div class="mb30">
+								<h5 class="tit_h5">에너지소비효율 등급 제품상세 정보</h5>
+								<table cellpadding="0" cellspacing="0" border="0" summary="제품상세정보" class="table_type2">
+									<caption>제품상세정보</caption>
+									<colgroup>
+										<col width="25%" />
+										<col width="25%" />
+										<col width="25%" />
+										<col width="25%" />
+									</colgroup>
+
+									<tbody>
+		
+										<tr>
+											<th>업체명</th>
+											<td>LG전자(주)</td>
+											<th>완료일자</th>
+											<td></td>
+										</tr>
+
+										<tr>
+											<th>모델명</th>
+											<td>FL25EJUEQ</td>
+											<th>시험기관</th>
+											<td>한국산업기술시험원(안산)  </td>
+										</tr>
+
+										<tr>
+										
+											<th>국산/수입</th>
+											<td>국산</td>
+										</tr>
+
+										<tr>
+											
+											<th>표준세탁용량(kg)</th>
+											<td>25</td>
+										</tr>
+
+                                        <tr>
+											<th>1회세탁소비전력량</th>
+											<td>454.6</td>
+											<th>효율등급</th>
+											<td>1</td>
+										</tr>
+										<tr>
+											<th>1회 세탁시 CO2 배출량(g/회) </th>
+											<td>193</td>
+                                            <th>연간에너지비용(원) </th>
+											<td>15,000</td>
+										</tr>
+
+										<tr>
+											<th>소비효율등급부여지표</th>
+											<td>27.6</td>
+											<th>표준프로그램</th>
+											<td>온수세탁</td>
+										</tr>
+
+									</tbody>
+								</table>
+
+									<!--	<p class="btn_ij"><a href="#">인증서보기</a></p>-->
+							</div>
+
+							<p class="right">
+								<a href="javascript:history.back()"><img src="../images/header/btn_list.gif" alt="목록으로" /></a>
+							</p>
+
+						</div>
+
+					</div>
+					<!--/컨텐츠 시작-->
+
+				</div>
+			</div>
+			<!--/container_wrapper-->
+
+			<hr />
+		
+
+
+
+<!--footer_wrapper-->
+			<div class="footer_wrapper" id="footer">
+				<div class="footer_section fix">
+						<h2 class="skip">카피라이트</h2>
+						<p class="ico_footer"><img src="../images/header/ico_footer.gif" alt="한국에너지공단" /></p>
+
+						<div class="rit_footer">
+							<ul class="fix" style="display:none">
+								<li><a href="#">개인정보취급방침</a></li>
+								<li><a href="#">이메일무단수집거부</a></li>
+								<li><a href="#">찾아오시는길</a></li>
+							</ul>
+										
+							<ul class="fix">
+								<li><span>울산광역시 중구 종가로 323 (우정동 528-1) (우)44538</span></li>
+								<li>
+									<a href="https://www.energy.or.kr/front/conts/107001000000000.do" target = "_blank">
+										<span style="color: #dc0000;"><b>개인정보처리방침</b></span>
+									</a>
+								</li>
+							</ul>
+
+							 
+							<!--
+							<address>
+				
+							</address>
+							-->
+						</div>
+				</div>
+			</div>
+			<!--/footer_wrapper-->
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-92901113-1', 'auto');
+  ga('send', 'pageview');
+</script>
+
+		</div>
+	</div>
+
+</body>
+</html>

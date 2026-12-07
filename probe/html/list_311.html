@@ -1,0 +1,1519 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ko" lang="ko">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Script-Type" content="text/javascript" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<title>한국에너지공단 효율관리제도</title>
+<meta name="description" content="효율제도 개요, 효율등급제도, 절약마크제도, 고효율기자재인증제도, 에너지절약효과비교, 효율바다 등 소개.">
+<meta name="keywords" content="비용계산기, 효율비교, 효율안내, 절약 노하우, 생활속 에너지효율, 제품신고, 효율관리제도, 에너지효율, 효율관리기자재, 대기전력, 고효율인증, 한국에너지공단, 에너지관리공단, 효율관리, 효율바다">
+<link type="text/css" rel="stylesheet" href="../common/css/default.css" />
+<script type="text/javascript" src="../common/js/jquery.min.js"></script>
+<script type="text/javascript" src="../common/js/design.js"></script>
+<script type="text/javascript" src="../common/js/jquery.bxslider.min.js"></script>
+
+<link href="../../datatable/datatables.min.css" rel="stylesheet" />
+<link href="../../datatable/jquery-ui.custom.min.css" rel="stylesheet" />
+<script src="../../datatable/datatables.min.js"></script>
+<!--260109 HSH 구글 애널리틱스-->
+<script async src="https://googletagmanager.com/gtag/js?id=G-B7FEMREYKN"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-B7FEMREYKN');
+</script>   
+	 
+<script type="text/javascript" src="../common/js/search.js"></script>
+<script type="text/javascript">
+
+    function excel_export(searchfield, searchword) {
+
+        if (confirm("데이터가 많을경우 다운로드 대기시간이 지연될 수 있습니다.\n다운로드 하시겠습니까?")) {
+            location.href = './certi_excel_311.aspx?searchfield=' + searchfield + '&searchword=' + searchword;
+        }
+
+    }
+
+    function CERTI_POPUP(APP_NO, JOB_SCT, MACH_CODE) {
+    	  var popWidth     = "900";
+		  var popHeight    = "800";
+		  var screenWidth  = screen.availWidth;
+		  var screenHeight = screen.availHeight;
+		  var positionX    = (screenWidth-popWidth)/2;
+		  var positionY    = (screenHeight-popHeight)/2;
+		  var param       = "";
+		  var codeReportSct = "";
+		  
+		  var key1 = APP_NO;
+		  var key2 = "JOB001";
+		  var key3 = MACH_CODE;
+		  
+		  if(key2 == "JOB001"){
+		     if(key3 == "144"){
+		        param += "&codeReportSct=EF02";
+		     }else if(key3 == "151"){
+		        param += "&codeReportSct=EF04";
+		     }else if(key3 == "262"){
+                 param += "&codeReportSct=EF05";
+             } else if (key3 == "311") {
+                 param += "&codeReportSct=EF09";
+		     }else{
+		        param += "&codeReportSct=EF01";
+		     }
+		  }else if(key2 == "JOB002"){
+		     param += "&codeReportSct=EF07";
+		  }
+		  param += "&paramArr="+key1+":"+key2+":"+key3+":";
+		  window.open("https://min24.energy.or.kr/report/data/ReportDesinerCall.do?sysCode=EFMS"+param,"","top="+positionY+", left="+positionX+", width="+popWidth+", height="+popHeight+", toolbar=no, menubar=no, scrollbars=yes, resizable=yes, copyhistory=no");
+
+    }
+
+    $(document).ready(function () {
+
+        $(".post_paing_click").on("click", function () {
+
+            var page = $(this).attr("id").replace("paging_", "");
+            $("#page").val(page);
+            $("#searchform").submit();
+
+        });
+
+        $("#record_cnt").change(function () {
+
+            $("#searchform").submit();
+
+        });
+
+    });
+
+</script>
+
+
+</head>
+<body>
+	
+	
+	<!--skip menu-->
+	<p id="skipNav">
+		<a href="#content">본문 바로가기</a>
+		<a href="#nav">주메뉴 바로가기</a>
+		<a href="#footer">카피라이트 바로가기</a>
+	</p>
+	
+	<!--/skip menu-->
+
+	<div class="wrap body_wrapper">
+		<div class="common_wrapper">
+			
+			<!--header_wrap-->
+			<div class="header_wrap">
+
+				<div class="header">
+					<h1><a href="../main/main.aspx"><img src="../images/header/tit_logo.png" alt="효율관리제도" /></a></h1>
+					<div class="search_box" style="display:none;">
+						<input type="text" placeholder="검색어를 입력해주세요" />
+						<input type="button" value="검색" />
+					</div>
+					<ul class="top_util_ul fix">
+						<li><a href="../main/main.aspx">HOME</a></li>
+						<li><a href="http://www.energy.or.kr/web/kem_home_new/introduce/introduce/general/map.asp" target="_blank">MAP</a></li>						
+						<li><a href="../sitemap/sitemap.aspx">SITEMAP</a></li>
+						<li class="last_child"><a href="http://as82.kr/energy" target="_blank">원격지원</a></li>
+					</ul>
+
+					<div class="main_navi" id="nav">
+						<h2 class="skip">주메뉴</h2>
+						<ul class="fix">
+							<li><a href="../business_introduction/present_condition.aspx">제도안내</a>
+								<ul class="ul_2depth ul_2depth_2th">
+									<li><a href="../business_introduction/present_condition.aspx">효율관리제도</a></li>
+									<li><a href="../business_introduction/effi_summary.aspx">효율등급제도</a></li>
+									<li><a href="../business_introduction/high_summary.aspx">고효율인증제도</a></li>
+									<li><a href="../business_introduction/standby_summary.aspx">대기전력저감<br />프로그램</a></li>
+								</ul>
+							</li>
+							<!-- 2019.10.07 인트로 화면 추가 certi_intro.aspx to => certi_intro_01.aspx-->
+							<li><a href="../certification/certi_intro_01.aspx">제품검색</a>
+								<ul class="ul_2depth ul_2depth_3th">
+									<li><a href="../certification/certi_intro_01.aspx">효율등급제도</a>
+										<div class="dep3_wrap">
+											<ul>
+												<!-- 2019.10.07 인트로 화면 추가 certi_intro.aspx to => certi_intro_01.aspx-->
+												<li><a href="../certification/certi_intro_01.aspx">제품검색</a></li>
+												<li><a href="../report/test_agency.aspx">시험기관검색</a></li>
+											</ul>
+										</div>									
+									</li>
+									<li><a href="../higheff/hieff_intro.aspx">고효율인증제도</a>
+										<div class="dep3_wrap">
+											<ul>
+												<li><a href="../higheff/hieff_intro.aspx">제품검색</a></li>
+												<li><a href="../report/test_agency2.aspx">시험기관검색</a></li>
+											</ul>
+										</div>					
+									</li>
+									<li><a href="../electricity/elec_intro.aspx">대기전력저감<br />프로그램</a>
+										<div class="dep3_wrap">
+											<ul>
+												<li><a href="../electricity/elec_intro.aspx">제품검색</a></li>
+												<li><a href="../report/test_agency3.aspx">시험기관검색</a></li>
+											</ul>
+										</div>										
+									</li>
+									<!-- 2019.09.02 숨김처리 -->
+									<!--<li><a href="../certification/myselection.aspx">선택 제품 목록1</a></li>-->
+								</ul>
+							</li>
+							<li><a href="../report/report.aspx">제품신고 및 인증신청</a>
+								<ul class="ul_2depth ul_2depth_4th">
+									<li><a href="../report/report.aspx">효율등급제도</a></li>
+									<li><a href="../report/report2.aspx">고효율인증제도</a></li>
+									<li><a href="../report/report3.aspx">대기전력저감<br />프로그램</a></li>
+								</ul>
+							</li>
+							<li><a href="../notice/list.aspx">고객센터</a>
+								<ul class="ul_2depth ul_2depth_6th">
+									<li><a href="../notice/list.aspx">공지사항</a></li>
+									<li><a href="../report/application.aspx">품목확대신청</a></li>
+									<!--<li><a href="../more/api_info.aspx">효율정보공개</a></li>-->
+									<li><a href="../pds/list.aspx">자료실</a></li>
+									<li><a href="../faq/list.aspx">FAQ</a></li>
+								</ul>
+							</li>
+							<!--
+							<li><a href="../more/knowhow.aspx">더알아보기</a>
+								<ul class="ul_2depth ul_2depth_5th">
+									<li><a href="../more/knowhow.aspx">절약노하우</a></li>
+									<li><a href="../more/calculator.aspx">비용계산기</a></li>
+									<li><a href="../more/support_system.aspx">지원제도</a></li>
+								</ul>
+							</li>
+							-->
+						</ul>
+					</div>
+				</div>
+
+			</div>
+			<!--/header_wrap-->
+
+			<hr />
+
+			<!--container_wrapper-->
+			<div class="container_wrapper" id="content">
+
+				<div class="contents_section">
+
+					<!--location_section-->
+                    
+					<div class="location_section">
+					<!--	
+						<h3>제품신고 및 검색</h3>
+						<a href="#" class="btn_pre"><img src="../images/header/btn_pre.png" alt="이전 메뉴" /></a>
+						<a href="#" class="btn_nxt"><img src="../images/header/btn_nxt.png" alt="다음 메뉴" /></a>
+					-->	
+					</div>
+                    
+					<!--/location_section-->
+					
+                    <!-- top_wrapper -->
+
+<!--tab-->
+
+
+<!--tab-->
+<ul class="two_depth_tab_form fix">
+    <li class="on"><a href="../certification/certi_intro.aspx">효율등급 제도</a></li>
+    <li class=""><a href="../higheff/hieff_intro.aspx">고효율 인증 제도</a></li>
+    <li class=""><a href="../electricity/elec_intro.aspx">대기전력 저감 프로그램</a></li>
+
+	<!--2019.09.02 헬프데스크 수정 : 숨김처리 -->
+   <!-- <li class=""><a href="../certification/myselection.aspx">선택 제품 목록</a></li>-->
+</ul>
+<!--/tab-->
+<!--/tab-->
+
+<!--컨텐츠 시작-->
+<div class="contetns_form">
+    <div class="top_tit_line">
+        <div class="fix mb25">
+            <h4 class="tit_h4">효율등급제도</h4>
+
+            <p class="s_location_form">
+                <span>제품신고 및 검색</span>
+                <strong>효율등급제도</strong>
+            </p>
+        </div>
+    </div>
+
+    <div>
+
+        <h5 class="tit_h5">전기냉방기 멀티형</h5>
+        <div class="mb30">
+            <form name="searchform" method="post" action="certi_list_311.aspx" id="searchform">
+<div>
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwULLTEyMzkwMjAyMThkZL7BUn3go1UE9XzpyBmWjZ0qjZnr" />
+</div>
+
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="F9482F7D" />
+</div>
+                <input type="hidden" id="CSRFToken" name="CSRFToken" value="8dMszlHrQendOVVLhzr5" />
+                <input type="hidden" name="page" id="page" value="1" />
+                <input type="hidden" name="Nowpage" id="Nowpage" value="1" />
+                <input type="hidden" name="grade" id="grade" value="" />
+                <fieldset>
+                    <legend>게시물 검색</legend>
+                    <div class="search_section">
+						<div class="search_wrap fix">
+							<select name="searchfield" id="">
+								<option value="MODEL_TERM" >모델명</option>
+								<option value="ENTE_TERM"  >업체명</option>
+								<option value="APP_NO"  >신청번호</option>
+                            </select>
+                            <input type="text" name="searchword" class="responsiveWidth" placeholder="모델명 or 업체명 or 신청번호을 검색해주세요." value="">
+							<input type="image" src="../images/sub/ico_search.gif" alt="검색">
+						</div>
+					</div>
+
+                </fieldset>
+                
+                <!--유의사항-->
+                <div class="ms_div">
+                    <strong class="tit_strong">제품 검색 시 유의사항</strong>
+
+                    <ol class="num_ul">
+                        <li><span>1</span> 측정방법 변경 및 기준 강화에 따른 제품의 제조일자에 따라 소비효율등급 및 소비효율이 달라질 수 있습니다.</li>
+                        <li><span>2</span>업체의 사정으로 인해 <font style="color:red;">신고된</font> 제품의 측정결과보다 낮은 소비효율, 소비효율등급이 <font style="color:red;">실제</font>제품라벨에 표기될 수 있습니다. (효율관리기자재 운용규정 제 15조 1항)</li>
+                    </ol>
+                </div>
+                <br/>
+                <!--/유의사항-->
+
+
+                <div class="total_table_list fix">
+                    <strong class="count_strong">총 <span>66</span> 건</strong>
+
+                    <p class="rit_total_table_list">
+                        <select class="input_text" style="width: 100px;display:none;" id="record_cnt" name="record_cnt">
+                            <option value="10" selected='selected' >10개</option>
+                            <option value="20"  >20개</option>
+                            <option value="50"  >50개</option>
+                        </select>
+
+                        <a href="javascript:excel_export('', '');">
+                            <img src="../images/header/btn_excel.gif" alt="엑셀로 내보내기" /></a>
+                        <a href="./certi_intro.aspx">
+                            <img src="../images/header/btn_list.gif" alt="목록으로" /></a>
+                    </p>
+                </div>
+
+            </form>
+
+            <table cellpadding="0" cellspacing="0" border="0" summary="업체리스트" class="table_type3" id="example">
+                <caption>업체리스트</caption>
+                <colgroup>
+                    <col width="" />
+                    <col width="" />
+                    <col width="" />
+                    <col width="" />
+                    <col width="" />
+					<col width="" />
+                    <col width="" />
+                    <col width="" />
+                </colgroup>
+
+                <thead>
+                    <tr>
+                        <th>신청번호</th>
+                        <th>업체명</th>
+                        <th>모델명<br/>(실외기)</th>
+                        <th>조합조건<br/>(측정시)</th>
+                        <th>정격냉방능력(W)</th>
+						<th>효율등급</th>
+                        <th>완료일</th>
+                        <th>신고확인서</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    
+
+										        <tr>
+											        <td>311260073</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260073">
+                                                        AM050FXMRHC1
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">14,500</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-09</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260073','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260044</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260044">
+                                                        RPUQ0257A2R
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">7,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260044','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260045</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260045">
+                                                        RPUQ0305A2R
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">9,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260045','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260046</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260046">
+                                                        RPUQ0307A2A
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">9,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260046','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260047</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260047">
+                                                        RPUQ0307A2R
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">9,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260047','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260048</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260048">
+                                                        RPUQ0405B2R
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">11,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260048','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260049</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260049">
+                                                        RPUQ0407B2A
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">11,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260049','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260050</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260050">
+                                                        RPUQ0407B2R
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">11,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260050','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260051</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260051">
+                                                        RPUQ0506S2R
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">14,500</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260051','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260052</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260052">
+                                                        RPUQ0507S2A
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">14,500</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260052','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260053</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260053">
+                                                        RPUQ0507S2R
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">14,500</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260053','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260054</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260054">
+                                                        RPUQ0606S2R
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">17,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260054','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260055</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260055">
+                                                        RPUQ0607S2A
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">17,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260055','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260056</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260056">
+                                                        RPUQ0607S2R
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">17,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260056','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260057</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260057">
+                                                        MUV0721A23V
+							                        </td>
+											        <td class="center">1:3</td>
+                                                    <td class="center">7,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260057','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260058</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260058">
+                                                        MUV0722A23A
+							                        </td>
+											        <td class="center">1:3</td>
+                                                    <td class="center">7,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260058','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260059</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260059">
+                                                        MUV0722A23V
+							                        </td>
+											        <td class="center">1:3</td>
+                                                    <td class="center">7,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260059','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260060</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260060">
+                                                        MUV0901A24V
+							                        </td>
+											        <td class="center">1:4</td>
+                                                    <td class="center">9,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260060','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260061</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260061">
+                                                        MUV0902A24A
+							                        </td>
+											        <td class="center">1:4</td>
+                                                    <td class="center">9,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260061','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260062</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260062">
+                                                        MUV0902A24V
+							                        </td>
+											        <td class="center">1:4</td>
+                                                    <td class="center">9,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260062','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260063</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260063">
+                                                        MUV1451S25V
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">14,500</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260063','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260064</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260064">
+                                                        MUV1452S25A
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">14,500</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260064','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260065</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260065">
+                                                        MUV1452S25V
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">14,500</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260065','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260066</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260066">
+                                                        MUV1101B25V
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">11,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260066','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260067</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260067">
+                                                        MUV1102B25A
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">14,500</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260067','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260068</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260068">
+                                                        MUV1102B25V
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">11,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260068','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260069</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260069">
+                                                        AJ050RXH5BC1
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">14,500</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260069','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260070</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260070">
+                                                        AJ025HCH4BC1
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">7,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260070','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260071</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260071">
+                                                        AJ030HCH4BC1
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">9,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260071','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260072</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260072">
+                                                        AJ050HCH5BC1
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">14,500</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260072','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260042</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260042">
+                                                        RPUQ0255A2R
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">7,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260042','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260043</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260043">
+                                                        RPUQ0257A2A
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">7,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-02</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260043','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260006</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260006">
+                                                        AJ025HCHNBC1
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">7,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260006','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260007</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260007">
+                                                        AJ030HCHNBC1
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">9,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260007','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260008</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260008">
+                                                        AJ040HCHNBC1
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">11,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260008','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260009</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260009">
+                                                        AJ040HCH4BC1
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">11,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260009','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260010</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260010">
+                                                        AJ050HCHNBC1
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">14,500</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260010','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260011</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260011">
+                                                        AJ060HCHNBC1
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">17,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260011','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260013</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260013">
+                                                        RPUQ0255A2A
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">7,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260013','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260014</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260014">
+                                                        RPUQ0305A2A
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">9,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260014','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260015</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260015">
+                                                        RPUQ0405B2A
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">11,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260015','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260016</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260016">
+                                                        RPUQ0506S2A
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">14,500</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260016','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260017</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260017">
+                                                        RPUQ0606S2A
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">17,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260017','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260018</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260018">
+                                                        RPUJ0300S2A
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">9,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260018','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260019</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260019">
+                                                        RPUJ0400S2A
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">11,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260019','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260020</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260020">
+                                                        RPUJ0500S2A
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">14,500</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260020','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260021</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260021">
+                                                        RPUJ0600S2A
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">17,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260021','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260022</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260022">
+                                                        MUV1451S25A
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">14,500</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260022','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260023</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260023">
+                                                        MUV0721A23A
+							                        </td>
+											        <td class="center">1:3</td>
+                                                    <td class="center">7,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260023','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260024</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260024">
+                                                        MUV0901A24A
+							                        </td>
+											        <td class="center">1:4</td>
+                                                    <td class="center">9,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260024','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260025</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260025">
+                                                        MUV1101B25A
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">11,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260025','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260026</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260026">
+                                                        RPUQ041S2S
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">11,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260026','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260027</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260027">
+                                                        RPUQ051S2S
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">14,500</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260027','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260028</td>
+											        <td>LG전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260028">
+                                                        RPUQ061S2S
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">17,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260028','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260029</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260029">
+                                                        AJ025MXHNBC1
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">7,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260029','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260030</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260030">
+                                                        AJ025RXH3BC1
+							                        </td>
+											        <td class="center">1:4</td>
+                                                    <td class="center">7,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260030','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260031</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260031">
+                                                        AJ030MXHNBC1
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">9,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260031','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260032</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260032">
+                                                        AJ030RXH4BC1
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">9,200</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260032','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260033</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260033">
+                                                        AJ040MXHNBC1
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">11,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260033','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260034</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260034">
+                                                        AJ050MXHNBC1
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">14,500</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260034','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260035</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260035">
+                                                        AJ060MXHNBC1
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">17,000</td>
+                                                    <td class="center">2</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260035','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260036</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260036">
+                                                         AJ040RXH4BC1
+							                        </td>
+											        <td class="center">1:5</td>
+                                                    <td class="center">11,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260036','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260037</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260037">
+                                                        AM040FXMDBC1
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">11,000</td>
+                                                    <td class="center">1</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260037','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260038</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260038">
+                                                        AM050FXMDBC1
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">14,500</td>
+                                                    <td class="center">2</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260038','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260040</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260040">
+                                                        AM050TXMRBC1
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">14,500</td>
+                                                    <td class="center">2</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260040','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td>311260041</td>
+											        <td>삼성전자(주)</td>
+											        <td>
+                                                        <a href="./certi_view_311.aspx?no=311260041">
+                                                        AM060TXMDBC1
+							                        </td>
+											        <td class="center">1:6</td>
+                                                    <td class="center">16,000</td>
+                                                    <td class="center">2</td>
+                                                    <td class="center">2026-11-01</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('311260041','JOB001','311')">확인서</a></td>
+										        </tr>
+
+                                           
+
+                    
+
+                </tbody>
+            </table>
+
+        </div>
+
+        <div class="total_table_list fix">
+	    	<strong class="count_strong">* 완료일 : 효율관리기자재 운용규정 제13조제5항에 따라 신고 완료 후, 신고확인서가 최초 발급된 날</strong>
+	    	<p class="rit_total_table_list">
+	    	<div class="right">
+	    		<div class="gr_btn_box">
+	    		</div>
+	    	</div>
+	    	</p>
+	    </div>
+
+        
+          <script>
+
+              var lang_kor = {
+                  "decimal": "",
+                  "emptyTable": "데이터가 없습니다.",
+                  "info": "_START_ - _END_ (총 _TOTAL_ )",
+                  "infoEmpty": "0",
+                  "infoFiltered": "(전체 _MAX_  중 검색결과)",
+                  "infoPostFix": "",
+                  "thousands": ",",
+                  "lengthMenu": "_MENU_ 개씩 보기",
+                  "loadingRecords": "로딩중...",
+                  "processing": "처리중...",
+                  "search": "결과 내 검색 : ",
+                  "zeroRecords": "검색된 데이터가 없습니다.",
+                  "paginate": {
+                      "first": "첫 페이지",
+                      "last": "마지막 페이지",
+                      "next": "다음",
+                      "previous": "이전"
+                  },
+                  "aria": {
+                      "sortAscending": " :  오름차순 정렬",
+                      "sortDescending": " :  내림차순 정렬"
+                  }
+              };
+
+
+              $(document).ready(function () {
+                  $('#example').DataTable(
+                      {
+                          language: lang_kor,
+                          ordering: false
+                      }
+                  );
+              }
+              );
+          </script>
+    </div>
+
+</div>
+<!--/컨텐츠 시작-->
+
+</div>
+			</div>
+			<!--/container_wrapper-->
+
+<hr />
+
+
+
+
+<!--footer_wrapper-->
+			<div class="footer_wrapper" id="footer">
+				<div class="footer_section fix">
+						<h2 class="skip">카피라이트</h2>
+						<p class="ico_footer"><img src="../images/header/ico_footer.gif" alt="한국에너지공단" /></p>
+
+						<div class="rit_footer">
+							<ul class="fix" style="display:none">
+								<li><a href="#">개인정보취급방침</a></li>
+								<li><a href="#">이메일무단수집거부</a></li>
+								<li><a href="#">찾아오시는길</a></li>
+							</ul>
+										
+							<ul class="fix">
+								<li><span>울산광역시 중구 종가로 323 (우정동 528-1) (우)44538</span></li>
+								<li>
+									<a href="https://www.energy.or.kr/front/conts/107001000000000.do" target = "_blank">
+										<span style="color: #dc0000;"><b>개인정보처리방침</b></span>
+									</a>
+								</li>
+							</ul>
+
+							 
+							<!--
+							<address>
+				
+							</address>
+							-->
+						</div>
+				</div>
+			</div>
+			<!--/footer_wrapper-->
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-92901113-1', 'auto');
+  ga('send', 'pageview');
+</script>
+
+		</div>
+	</div>
+
+</body>
+</html>

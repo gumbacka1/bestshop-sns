@@ -1,0 +1,570 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ko" lang="ko">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Script-Type" content="text/javascript" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<title>한국에너지공단 효율관리제도</title>
+<meta name="description" content="효율제도 개요, 효율등급제도, 절약마크제도, 고효율기자재인증제도, 에너지절약효과비교, 효율바다 등 소개.">
+<meta name="keywords" content="비용계산기, 효율비교, 효율안내, 절약 노하우, 생활속 에너지효율, 제품신고, 효율관리제도, 에너지효율, 효율관리기자재, 대기전력, 고효율인증, 한국에너지공단, 에너지관리공단, 효율관리, 효율바다">
+<link type="text/css" rel="stylesheet" href="../common/css/default.css" />
+<script type="text/javascript" src="../common/js/jquery.min.js"></script>
+<script type="text/javascript" src="../common/js/design.js"></script>
+<script type="text/javascript" src="../common/js/jquery.bxslider.min.js"></script>
+
+<link href="../../datatable/datatables.min.css" rel="stylesheet" />
+<link href="../../datatable/jquery-ui.custom.min.css" rel="stylesheet" />
+<script src="../../datatable/datatables.min.js"></script>
+<!--260109 HSH 구글 애널리틱스-->
+<script async src="https://googletagmanager.com/gtag/js?id=G-B7FEMREYKN"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-B7FEMREYKN');
+</script>   
+	 
+<script type="text/javascript" src="../common/js/search.js"></script>
+<script type="text/javascript">
+
+    function excel_export(searchfield, searchword) {
+
+        if (confirm("데이터가 많을경우 다운로드 대기시간이 지연될 수 있습니다.\n다운로드 하시겠습니까?")) {
+            location.href = './certi_excel_157.aspx?searchfield=' + searchfield + '&searchword=' + searchword;
+        }
+
+    }
+
+    function SearchClick(grade) {
+
+        $("#grade").val(grade);
+        $("#searchform").submit();
+
+    }
+
+    function CERTI_POPUP(APP_NO, JOB_SCT, MACH_CODE) {
+/*
+        var popUrl = 'https://ef.kemco.or.kr/efficiency/ReportDesinerCall.do?appNo=' + APP_NO + '&jobSct=' + JOB_SCT + '&machCode=' + MACH_CODE;
+        var popOption = "width=900, height=750, resizable=no, scrollbars=no, status=no;";    //팝업창 옵션(optoin)
+
+        window.open(popUrl, "", popOption);
+*/
+    	  var popWidth     = "900";
+		  var popHeight    = "800";
+		  var screenWidth  = screen.availWidth;
+		  var screenHeight = screen.availHeight;
+		  var positionX    = (screenWidth-popWidth)/2;
+		  var positionY    = (screenHeight-popHeight)/2;
+		  var param       = "";
+		  var codeReportSct = "";
+		  
+		  var key1 = APP_NO;
+		  var key2 = JOB_SCT;
+		  var key3 = MACH_CODE;
+		  
+		  if(key2 == "JOB001"){
+		     if(key3 == "144"){
+		        param += "&codeReportSct=EF02";
+		     }else if(key3 == "151"){
+		        param += "&codeReportSct=EF04";
+		     }else if(key3 == "262"){
+		        param += "&codeReportSct=EF05";
+		     }else{
+		        param += "&codeReportSct=EF01";
+		     }
+		  }else if(key2 == "JOB002"){
+		     param += "&codeReportSct=EF07";
+		  }
+		  param += "&paramArr="+key1+":"+key2+":"+key3+":";
+		  window.open("https://min24.energy.or.kr/report/data/ReportDesinerCall.do?sysCode=EFMS"+param,"","top="+positionY+", left="+positionX+", width="+popWidth+", height="+popHeight+", toolbar=no, menubar=no, scrollbars=yes, resizable=yes, copyhistory=no");
+
+    }
+
+    $(document).ready(function () {
+
+        $(".post_paing_click").on("click", function () {
+
+            var page = $(this).attr("id").replace("paging_", "");
+            $("#page").val(page);
+            $("#searchform").submit();
+
+        });
+
+        $("#record_cnt").change(function () {
+
+            $("#searchform").submit();
+
+        });
+
+    });
+
+</script>
+
+
+</head>
+<body>
+	
+	
+	<!--skip menu-->
+	<p id="skipNav">
+		<a href="#content">본문 바로가기</a>
+		<a href="#nav">주메뉴 바로가기</a>
+		<a href="#footer">카피라이트 바로가기</a>
+	</p>
+	
+	<!--/skip menu-->
+
+	<div class="wrap body_wrapper">
+		<div class="common_wrapper">
+			
+			<!--header_wrap-->
+			<div class="header_wrap">
+
+				<div class="header">
+					<h1><a href="../main/main.aspx"><img src="../images/header/tit_logo.png" alt="효율관리제도" /></a></h1>
+					<div class="search_box" style="display:none;">
+						<input type="text" placeholder="검색어를 입력해주세요" />
+						<input type="button" value="검색" />
+					</div>
+					<ul class="top_util_ul fix">
+						<li><a href="../main/main.aspx">HOME</a></li>
+						<li><a href="http://www.energy.or.kr/web/kem_home_new/introduce/introduce/general/map.asp" target="_blank">MAP</a></li>						
+						<li><a href="../sitemap/sitemap.aspx">SITEMAP</a></li>
+						<li class="last_child"><a href="http://as82.kr/energy" target="_blank">원격지원</a></li>
+					</ul>
+
+					<div class="main_navi" id="nav">
+						<h2 class="skip">주메뉴</h2>
+						<ul class="fix">
+							<li><a href="../business_introduction/present_condition.aspx">제도안내</a>
+								<ul class="ul_2depth ul_2depth_2th">
+									<li><a href="../business_introduction/present_condition.aspx">효율관리제도</a></li>
+									<li><a href="../business_introduction/effi_summary.aspx">효율등급제도</a></li>
+									<li><a href="../business_introduction/high_summary.aspx">고효율인증제도</a></li>
+									<li><a href="../business_introduction/standby_summary.aspx">대기전력저감<br />프로그램</a></li>
+								</ul>
+							</li>
+							<!-- 2019.10.07 인트로 화면 추가 certi_intro.aspx to => certi_intro_01.aspx-->
+							<li><a href="../certification/certi_intro_01.aspx">제품검색</a>
+								<ul class="ul_2depth ul_2depth_3th">
+									<li><a href="../certification/certi_intro_01.aspx">효율등급제도</a>
+										<div class="dep3_wrap">
+											<ul>
+												<!-- 2019.10.07 인트로 화면 추가 certi_intro.aspx to => certi_intro_01.aspx-->
+												<li><a href="../certification/certi_intro_01.aspx">제품검색</a></li>
+												<li><a href="../report/test_agency.aspx">시험기관검색</a></li>
+											</ul>
+										</div>									
+									</li>
+									<li><a href="../higheff/hieff_intro.aspx">고효율인증제도</a>
+										<div class="dep3_wrap">
+											<ul>
+												<li><a href="../higheff/hieff_intro.aspx">제품검색</a></li>
+												<li><a href="../report/test_agency2.aspx">시험기관검색</a></li>
+											</ul>
+										</div>					
+									</li>
+									<li><a href="../electricity/elec_intro.aspx">대기전력저감<br />프로그램</a>
+										<div class="dep3_wrap">
+											<ul>
+												<li><a href="../electricity/elec_intro.aspx">제품검색</a></li>
+												<li><a href="../report/test_agency3.aspx">시험기관검색</a></li>
+											</ul>
+										</div>										
+									</li>
+									<!-- 2019.09.02 숨김처리 -->
+									<!--<li><a href="../certification/myselection.aspx">선택 제품 목록1</a></li>-->
+								</ul>
+							</li>
+							<li><a href="../report/report.aspx">제품신고 및 인증신청</a>
+								<ul class="ul_2depth ul_2depth_4th">
+									<li><a href="../report/report.aspx">효율등급제도</a></li>
+									<li><a href="../report/report2.aspx">고효율인증제도</a></li>
+									<li><a href="../report/report3.aspx">대기전력저감<br />프로그램</a></li>
+								</ul>
+							</li>
+							<li><a href="../notice/list.aspx">고객센터</a>
+								<ul class="ul_2depth ul_2depth_6th">
+									<li><a href="../notice/list.aspx">공지사항</a></li>
+									<li><a href="../report/application.aspx">품목확대신청</a></li>
+									<!--<li><a href="../more/api_info.aspx">효율정보공개</a></li>-->
+									<li><a href="../pds/list.aspx">자료실</a></li>
+									<li><a href="../faq/list.aspx">FAQ</a></li>
+								</ul>
+							</li>
+							<!--
+							<li><a href="../more/knowhow.aspx">더알아보기</a>
+								<ul class="ul_2depth ul_2depth_5th">
+									<li><a href="../more/knowhow.aspx">절약노하우</a></li>
+									<li><a href="../more/calculator.aspx">비용계산기</a></li>
+									<li><a href="../more/support_system.aspx">지원제도</a></li>
+								</ul>
+							</li>
+							-->
+						</ul>
+					</div>
+				</div>
+
+			</div>
+			<!--/header_wrap-->
+
+			<hr />
+
+			<!--container_wrapper-->
+			<div class="container_wrapper" id="content">
+
+				<div class="contents_section">
+
+					<!--location_section-->
+                    
+					<div class="location_section">
+					<!--	
+						<h3>제품신고 및 검색</h3>
+						<a href="#" class="btn_pre"><img src="../images/header/btn_pre.png" alt="이전 메뉴" /></a>
+						<a href="#" class="btn_nxt"><img src="../images/header/btn_nxt.png" alt="다음 메뉴" /></a>
+					-->	
+					</div>
+                    
+					<!--/location_section-->
+					
+                    <!-- top_wrapper -->
+
+<!--tab-->
+
+
+<!--tab-->
+<ul class="two_depth_tab_form fix">
+    <li class="on"><a href="../certification/certi_intro.aspx">효율등급 제도</a></li>
+    <li class=""><a href="../higheff/hieff_intro.aspx">고효율 인증 제도</a></li>
+    <li class=""><a href="../electricity/elec_intro.aspx">대기전력 저감 프로그램</a></li>
+
+	<!--2019.09.02 헬프데스크 수정 : 숨김처리 -->
+   <!-- <li class=""><a href="../certification/myselection.aspx">선택 제품 목록</a></li>-->
+</ul>
+<!--/tab-->
+<!--/tab-->
+
+<!--컨텐츠 시작-->
+<div class="contetns_form">
+    <div class="top_tit_line">
+        <div class="fix mb25">
+            <h4 class="tit_h4">효율등급제도</h4>
+
+            <p class="s_location_form">
+                <span>제품신고 및 검색</span>
+                <strong>효율등급제도</strong>
+            </p>
+        </div>
+    </div>
+
+    <div>
+
+        <h5 class="tit_h5">전기냉난방기</h5>
+        <div class="mb30">
+            <form name="searchform" method="post" action="certi_list_157.aspx" id="searchform">
+<div>
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKLTM3Nzc0OTAzOWRkLZySAD2JM0hF5LyJPrm1iQoSkRI=" />
+</div>
+
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="54958686" />
+</div>
+                <input type="hidden" id="CSRFToken" name="CSRFToken" value="ZA4TFivl8gt2kuTb11Cv" />
+                <input type="hidden" name="page" id="page" value="1" />
+                <input type="hidden" name="Nowpage" id="Nowpage" value="1" />
+                <input type="hidden" name="grade" id="grade" value="" />
+                <fieldset>
+                    <legend>게시물 검색</legend>
+                    <div class="search_section">
+						<div class="search_wrap fix">
+							<select name="searchfield" id="">
+								<option value="MODEL_TERM" >모델명</option>
+								<option value="ENTE_TERM"  >업체명</option>
+								<option value="APP_NO"  >신청번호</option>
+                            </select>
+                            <input type="text" name="searchword" class="responsiveWidth" placeholder="모델명 or 업체명 or 신청번호을 검색해주세요." value="">
+							<input type="image" src="../images/sub/ico_search.gif" alt="검색">
+						</div>
+					</div>
+
+                </fieldset>
+
+								<div class="wrap_grade_box">
+                    <div class="grade_box fix">
+                        <div class="grede_box_info">
+                            <p>우측 등급을 선택하시면 각 등급에 맞는 제품을 보실 수 있습니다.</p>
+                        </div>
+                        <div class="grede_box_level">
+                            <a href="javascript:SearchClick('');" class="level_type0 on">전체</a>
+                            <a href="javascript:SearchClick('1');" class="level_type1 ">1등급</a>
+                            <a href="javascript:SearchClick('2');" class="level_type2 ">2등급</a>
+                            <a href="javascript:SearchClick('3');" class="level_type3 ">3등급</a>
+                            <a href="javascript:SearchClick('4');" class="level_type4 ">4등급</a>
+                            <a href="javascript:SearchClick('5');" class="level_type5 ">5등급</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!--유의사항-->
+                <div class="ms_div">
+                    <strong class="tit_strong">제품 검색 시 유의사항</strong>
+
+                    <ol class="num_ul">
+                        <li><span>1</span> 측정방법 변경 및 기준 강화에 따른 제품의 제조일자에 따라 소비효율등급 및 소비효율이 달라질 수 있습니다.</li>
+                        <li><span>2</span>업체의 사정으로 인해 <font style="color:red;">신고된</font> 제품의 측정결과보다 낮은 소비효율, 소비효율등급이 <font style="color:red;">실제</font>제품라벨에 표기될 수 있습니다. (효율관리기자재 운용규정 제 15조 1항)</li>
+                    </ol>
+                </div>
+                <br/>
+                <!--/유의사항-->
+
+                <div class="total_table_list fix">
+                    <strong class="count_strong">총 <span>5</span> 건</strong>
+
+                    <p class="rit_total_table_list">
+                        <select class="input_text" style="width: 100px;" id="record_cnt" name="record_cnt">
+                            <option value="10" selected='selected' >10개</option>
+                            <option value="20"  >20개</option>
+                            <option value="50"  >50개</option>
+                        </select>
+
+                        <a href="javascript:excel_export('', '');">
+                            <img src="../images/header/btn_excel.gif" alt="엑셀로 내보내기" /></a>
+                        <a href="./certi_intro.aspx">
+                            <img src="../images/header/btn_list.gif" alt="목록으로" /></a>
+                    </p>
+                    <strong class="count_strong">인증서가 안보일 시, <span>[도구] -> [호환성보기 설정] -> kemco.or.kr </span> 추가 해주시기 바랍니다.</strong>
+
+                </div>
+
+            </form>
+
+            <table cellpadding="0" cellspacing="0" border="0" summary="업체리스트" class="table_type3">
+                <caption>업체리스트</caption>
+                <colgroup>
+                    <col width="" />
+                    <col width="" />
+                    <col width="" />
+                    <col width="" />
+                    <col width="" />
+                    <col width="" />
+                    <col width="" />
+                    <col width="" />
+                </colgroup>
+
+                <thead>
+                    <tr>
+                        <th>선택비교</th>
+                        <th>신청번호</th>
+                        <th>업체명</th>
+                        <th>모델명</th>
+                        <th>연간소비<br />
+                            전력량(kWh/년)</th>
+                        <th>월간소비<br />
+                            전력량(kWh)</th>
+                        <th>효율등급</th>
+						<th>구효율등급</th>
+                        <th>
+                            <p class="btn_p">
+                                완료일
+													<span>
+                                                        <a href="#">
+                                                            <img src="../images/header/btn_up_on.gif" alt="" /></a>
+                                                        <a href="#">
+                                                            <img src="../images/header/btn_down_off.gif" alt="" /></a>
+                                                    </span>
+                            </p>
+                        </th>
+						<th>신고확인서</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    
+
+										        <tr>
+											        <td class="center">
+												        <input type="checkbox" name="seq"" value="147130111" />
+											        </td>
+											        <td>147130111</td>
+											        <td>(주)귀뚜라미-아산공장</td>
+											        <td>
+                                                        <a href="./certi_view_157.aspx?no=147130111">
+                                                        KPV-583R01
+							                        </td>
+											        <td class="center">17,062.7</td>
+											        <td class="center">2,132.84</td>
+											        <td class="center">4</td>
+													<td class="center">3</td>
+											        <td class="center">2013-03-28</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('147130111','JOB001','157')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td class="center">
+												        <input type="checkbox" name="seq"" value="147130108" />
+											        </td>
+											        <td>147130108</td>
+											        <td>(주)귀뚜라미-아산공장</td>
+											        <td>
+                                                        <a href="./certi_view_157.aspx?no=147130108">
+                                                        KPV-303RT4
+							                        </td>
+											        <td class="center">7,270.1</td>
+											        <td class="center">908.76</td>
+											        <td class="center">3</td>
+													<td class="center">3</td>
+											        <td class="center">2013-02-28</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('147130108','JOB001','157')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td class="center">
+												        <input type="checkbox" name="seq"" value="147130110" />
+											        </td>
+											        <td>147130110</td>
+											        <td>(주)귀뚜라미-아산공장</td>
+											        <td>
+                                                        <a href="./certi_view_157.aspx?no=147130110">
+                                                        KPV-403R01
+							                        </td>
+											        <td class="center">11,520.7</td>
+											        <td class="center">1,440.09</td>
+											        <td class="center">4</td>
+													<td class="center">3</td>
+											        <td class="center">2013-02-28</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('147130110','JOB001','157')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td class="center">
+												        <input type="checkbox" name="seq"" value="147130107" />
+											        </td>
+											        <td>147130107</td>
+											        <td>(주)귀뚜라미-아산공장</td>
+											        <td>
+                                                        <a href="./certi_view_157.aspx?no=147130107">
+                                                        KPV-303R
+							                        </td>
+											        <td class="center">7,474.7</td>
+											        <td class="center">934.34</td>
+											        <td class="center">4</td>
+													<td class="center">3</td>
+											        <td class="center">2013-02-28</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('147130107','JOB001','157')">확인서</a></td>
+										        </tr>
+
+                                           
+
+										        <tr>
+											        <td class="center">
+												        <input type="checkbox" name="seq"" value="147130109" />
+											        </td>
+											        <td>147130109</td>
+											        <td>(주)귀뚜라미-아산공장</td>
+											        <td>
+                                                        <a href="./certi_view_157.aspx?no=147130109">
+                                                        KPV-363RT4
+							                        </td>
+											        <td class="center">8,743</td>
+											        <td class="center">1,092.88</td>
+											        <td class="center">3</td>
+													<td class="center">3</td>
+											        <td class="center">2013-02-28</td>
+                                                    <td class="center"><a href="javascript:CERTI_POPUP('147130109','JOB001','157')">확인서</a></td>
+										        </tr>
+
+                                           
+
+                    
+
+                </tbody>
+            </table>
+
+        </div>
+
+        <div class="total_table_list fix">
+	    	<strong class="count_strong">* 완료일 : 효율관리기자재 운용규정 제13조제5항에 따라 신고 완료 후, 신고확인서가 최초 발급된 날</strong>
+	    	<p class="rit_total_table_list">
+	    	<div class="right">
+	    		<div class="gr_btn_box">
+	    			<!--250610 HSH 헬프데스크 지원요청 51796 유재현 대리 요청 
+					<a href="javascript:myEffic();">선택효율비교</a>-->
+	    		</div>
+	    	</div>
+	    	</p>
+	    </div>
+
+        <div class='pageList mt20'><ul class='leftnav'></ul><ol><li><a href='#'><strong>1</strong></a></li></ol><ul class='rightnav'></ul></div>
+
+    </div>
+
+</div>
+<!--/컨텐츠 시작-->
+
+</div>
+			</div>
+			<!--/container_wrapper-->
+
+<hr />
+
+
+
+
+<!--footer_wrapper-->
+			<div class="footer_wrapper" id="footer">
+				<div class="footer_section fix">
+						<h2 class="skip">카피라이트</h2>
+						<p class="ico_footer"><img src="../images/header/ico_footer.gif" alt="한국에너지공단" /></p>
+
+						<div class="rit_footer">
+							<ul class="fix" style="display:none">
+								<li><a href="#">개인정보취급방침</a></li>
+								<li><a href="#">이메일무단수집거부</a></li>
+								<li><a href="#">찾아오시는길</a></li>
+							</ul>
+										
+							<ul class="fix">
+								<li><span>울산광역시 중구 종가로 323 (우정동 528-1) (우)44538</span></li>
+								<li>
+									<a href="https://www.energy.or.kr/front/conts/107001000000000.do" target = "_blank">
+										<span style="color: #dc0000;"><b>개인정보처리방침</b></span>
+									</a>
+								</li>
+							</ul>
+
+							 
+							<!--
+							<address>
+				
+							</address>
+							-->
+						</div>
+				</div>
+			</div>
+			<!--/footer_wrapper-->
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-92901113-1', 'auto');
+  ga('send', 'pageview');
+</script>
+
+		</div>
+	</div>
+
+</body>
+</html>
