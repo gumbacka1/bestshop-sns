@@ -3,7 +3,8 @@
 - 추출 JSON: 판촉이 들어간 닷컴 비교 판매 HTML(비공개)에서 scripts/guide_extract.js 로 뽑은 결과
   (매장 추천 모델·스펙 차이·스펙표만, 금액 없음)
 - 케어 영상: data/care_videos.json (제품군|세부) 중 케어 서비스 영상만
-- 결과: data/guide.json  ← 금액이 들어가면 실패하도록 마지막에 검사
+- 결과: data/guide.json  ← 매장 금액이 들어가면 실패하도록 마지막에 검사
+  (예외: dp = 엘지닷컴 공개 가격, [닷컴 가격 보기] 버튼용 — 261207 사용자 요청)
 """
 import json, re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -76,7 +77,24 @@ for m, c in care.items():
         c['url'] = ''   # 분류 목록 페이지는 모델과 안 맞아서 빼기
     if not c.get('svc'):
         c['gen'] = 1    # 제품군 공통 케어(모델별로 다를 수 있음)
-out = {'updated': src['updated'], 'basis': basis, 'cats': cats, 'mi': mi, 'sp': sp, 'care': care, 'adds': adds, 'df': df}
+# 261207 사용자 요청: 닷컴 모델만 [닷컴 가격 보기] 버튼으로 판매가·최대혜택가·월 구독료(6년) 보기 — 엘지닷컴 순위 수집값(data/lge_dotcom.json)만 사용
+DP = {}
+try:
+    LD = json.load(open(ROOT / 'data' / 'lge_dotcom.json', encoding='utf-8'))
+    for c in LD.get('cats', []):
+        for md in ('buy', 'sub'):
+            for L in (c.get(md) or {}).values():
+                for y in L:
+                    e = DP.setdefault(y['m'], [0, 0, 0])
+                    if md == 'buy':
+                        e[0] = e[0] or int(y.get('price') or 0); e[1] = e[1] or int(y.get('max') or 0)
+                    else:
+                        e[2] = e[2] or int(y.get('price') or 0)
+    DPU = LD.get('updated', '')
+except Exception:
+    DPU = ''
+dpm = {m: v for m, v in DP.items() if any(v) and any(x['m'] == m for c in cats for md in ('buy', 'sub') for L in c[md].values() for x in L)}
+out = {'updated': src['updated'], 'basis': basis, 'dp': dpm, 'dpu': DPU, 'cats': cats, 'mi': mi, 'sp': sp, 'care': care, 'adds': adds, 'df': df}
 txt = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
 bad = re.findall(r'.{20}(?:\d[\d,]{2,}원|\d+만\s?원|"(?:price|orig|max|결제가|구독월)").{10}', txt)
 if bad:
