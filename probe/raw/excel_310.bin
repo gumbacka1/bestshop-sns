@@ -1,0 +1,769 @@
+
+
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+    <meta name="ProgId" content="Excel.Sheet">
+    <meta name="Generator" content="Microsoft Excel 9">
+    <meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+    <style>
+        td{text-align:center;}
+    </style>
+</head>
+
+
+<body>
+    <div id="notice_div" align="center" x:publishsource="Excel">
+        <table border="1" cellpadding="0" cellspacing="0" style='border-collapse: collapse; table-layout: fixed;'>
+            <colgroup>
+                <col width="150">
+                <col width="200">
+                <col width="200">
+                <col width="300">
+                <col width="400">
+                
+                <col width="150">
+                <col width="200">
+                <col width="150">
+            </colgroup>
+
+            <tr style="height: 30px;">
+                <td colspan="16" style="height: 30px; text-align: center;">제품 상세 항목</td>
+            </tr>
+
+            <tr style='height: 33.75pt'>
+                <td style='background-color: Gray; text-align: center;'>번호</td>
+                <td style='background-color: Gray; text-align: center;'>업체명</td>
+                <td style='background-color: Gray; text-align: center;'>완료일자</td>
+                <td style='background-color: Gray; text-align: center;'>모델명</td>
+                <td style='background-color: Gray; text-align: center;'>시험기관</td>
+                
+                <td style='background-color: Gray; text-align: center;'>국산/수입</td>
+				<td style='background-color: Gray; text-align: center;'>모델명(실외기)</td>
+				<td style='background-color: Gray; text-align: center;'>정격냉방능력(W)</td>
+				<td style='background-color: Gray; text-align: center;'>실내기/실외기 조합상태</td>
+				<td style='background-color: Gray; text-align: center;'>모델명1</td>
+
+				<td style='background-color: Gray; text-align: center;'>모델명2</td>
+				<td style='background-color: Gray; text-align: center;'>냉방기간에너지소비효율(CSPF)(W/W)</td>
+				<td style='background-color: Gray; text-align: center;'>냉방기간월간소비전력량(kWh/월)</td>
+				<td style='background-color: Gray; text-align: center;'>1시간사용시 CO2 배출량(g/시간)</td>
+				<td style='background-color: Gray; text-align: center;'>월간에너지비용(원)</td>
+				
+				<td style='background-color: Gray; text-align: center;'>효율등급</td>
+            </tr>
+
+            
+
+                    <tr id="list_RT_ctl00_charge_1">
+	<td>1</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-06</td>
+	<td>FQ17HK1HCN</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>FQ23HUAU</td>
+	<td>9,300</td>
+	<td>1:2</td>
+	<td>SQ06GA1WAJ</td>
+	<td></td>
+	<td>5.964</td>
+	<td>315.8</td>
+	<td>570</td>
+	<td>70,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl01_charge_1">
+	<td>2</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-05</td>
+	<td>FQ18HK1HDN</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>FQ24HUAU</td>
+	<td>9,500</td>
+	<td>1:2</td>
+	<td>SQ06GA1WAJ</td>
+	<td></td>
+	<td>5.887</td>
+	<td>326.8</td>
+	<td>590</td>
+	<td>72,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl02_charge_1">
+	<td>3</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-05</td>
+	<td>FQ17GW1HDN</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>FQ23GUAU</td>
+	<td>9,300</td>
+	<td>1:2</td>
+	<td>SQ06GA1WAJ</td>
+	<td></td>
+	<td>5.964</td>
+	<td>315.8</td>
+	<td>570</td>
+	<td>70,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl03_charge_1">
+	<td>4</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF70F19D11GN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF70F19D1PBX</td>
+	<td>10,000</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6</td>
+	<td>337.5</td>
+	<td>610</td>
+	<td>75,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl04_charge_1">
+	<td>5</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF60F17D12WN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF60F17D1QBX</td>
+	<td>9,300</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6.004</td>
+	<td>313.7</td>
+	<td>567</td>
+	<td>69,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl05_charge_1">
+	<td>6</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF60F17D11WN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF60F17D1QBX</td>
+	<td>9,300</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6.004</td>
+	<td>313.7</td>
+	<td>567</td>
+	<td>69,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl06_charge_1">
+	<td>7</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF60F17D11BN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF60F17D1QBX</td>
+	<td>9,300</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6.004</td>
+	<td>313.7</td>
+	<td>567</td>
+	<td>69,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl07_charge_1">
+	<td>8</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF60F19D11WN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF60F19D1PBX</td>
+	<td>10,000</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6.004</td>
+	<td>337.3</td>
+	<td>609</td>
+	<td>75,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl08_charge_1">
+	<td>9</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF60F19D11GN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF60F19D1PBX</td>
+	<td>10,000</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6.004</td>
+	<td>337.3</td>
+	<td>609</td>
+	<td>75,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl09_charge_1">
+	<td>10</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF90H19D35WN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF90H19D0PBX</td>
+	<td>10,000</td>
+	<td>1:2</td>
+	<td>AR70H06D1A1Q</td>
+	<td></td>
+	<td>6.546</td>
+	<td>309.4</td>
+	<td>559</td>
+	<td>68,000</td>
+	<td>2</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl10_charge_1">
+	<td>11</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF90H19D24SN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF90H19D0PBX</td>
+	<td>10,000</td>
+	<td>1:2</td>
+	<td>AR70H06D1A1Q</td>
+	<td></td>
+	<td>6.546</td>
+	<td>309.4</td>
+	<td>559</td>
+	<td>68,000</td>
+	<td>2</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl11_charge_1">
+	<td>12</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF90H19D24GN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF90H19D0PBX</td>
+	<td>10,000</td>
+	<td>1:2</td>
+	<td>AR70H06D1A1Q</td>
+	<td></td>
+	<td>6.546</td>
+	<td>309.4</td>
+	<td>559</td>
+	<td>68,000</td>
+	<td>2</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl12_charge_1">
+	<td>13</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF90H17D35WN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF90H17D0QBX</td>
+	<td>9,300</td>
+	<td>1:2</td>
+	<td>AR70H06D1A1Q</td>
+	<td></td>
+	<td>6.504</td>
+	<td>289.6</td>
+	<td>523</td>
+	<td>64,000</td>
+	<td>2</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl13_charge_1">
+	<td>14</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF90H17D35EN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF90H17D0QBX</td>
+	<td>9,300</td>
+	<td>1:2</td>
+	<td>AR70H06D1A1Q</td>
+	<td></td>
+	<td>6.504</td>
+	<td>289.6</td>
+	<td>523</td>
+	<td>64,000</td>
+	<td>2</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl14_charge_1">
+	<td>15</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF90H17D24GN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF90H17D0QBX</td>
+	<td>9,300</td>
+	<td>1:2</td>
+	<td>AR70H06D1A1Q</td>
+	<td></td>
+	<td>6.504</td>
+	<td>289.6</td>
+	<td>523</td>
+	<td>64,000</td>
+	<td>2</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl15_charge_1">
+	<td>16</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF70F19D24IN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF70F19D2PBX</td>
+	<td>10,000</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6</td>
+	<td>337.5</td>
+	<td>610</td>
+	<td>75,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl16_charge_1">
+	<td>17</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF70F19D24RN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF70F19D2PBX</td>
+	<td>10,000</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6</td>
+	<td>337.5</td>
+	<td>610</td>
+	<td>75,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl17_charge_1">
+	<td>18</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF70F19D11WN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF70F19D1PBX</td>
+	<td>10,000</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6</td>
+	<td>337.5</td>
+	<td>610</td>
+	<td>75,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl18_charge_1">
+	<td>19</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF70F19D11LN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF70F19D1PBX</td>
+	<td>10,000</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6</td>
+	<td>337.5</td>
+	<td>610</td>
+	<td>75,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl19_charge_1">
+	<td>20</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF70F19D11BN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF70F19D1PBX</td>
+	<td>10,000</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6</td>
+	<td>337.5</td>
+	<td>610</td>
+	<td>75,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl20_charge_1">
+	<td>21</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF70F17D11WN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF70F17D1QBX</td>
+	<td>9,300</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6.002</td>
+	<td>313.8</td>
+	<td>567</td>
+	<td>69,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl21_charge_1">
+	<td>22</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF70F17D11GN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF70F17D1QBX</td>
+	<td>9,300</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6.002</td>
+	<td>313.8</td>
+	<td>567</td>
+	<td>69,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl22_charge_1">
+	<td>23</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF70F17D11LN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF70F17D1QBX</td>
+	<td>9,300</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6.002</td>
+	<td>313.8</td>
+	<td>567</td>
+	<td>69,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl23_charge_1">
+	<td>24</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF70F17D24IN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF70F17D2QBX</td>
+	<td>9,300</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6.002</td>
+	<td>313.8</td>
+	<td>567</td>
+	<td>69,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl24_charge_1">
+	<td>25</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF70F17D24WN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF70F17D2QBX</td>
+	<td>9,300</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6.002</td>
+	<td>313.8</td>
+	<td>567</td>
+	<td>69,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl25_charge_1">
+	<td>26</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AF60F19D11BN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF60F19D1PBX</td>
+	<td>10,000</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6.004</td>
+	<td>337.3</td>
+	<td>609</td>
+	<td>75,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl26_charge_1">
+	<td>27</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AF90H17D24SN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF90H17D0QBX</td>
+	<td>9,300</td>
+	<td>1:2</td>
+	<td>AR70H06D1A1Q</td>
+	<td></td>
+	<td>6.504</td>
+	<td>289.6</td>
+	<td>523</td>
+	<td>64,000</td>
+	<td>2</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl27_charge_1">
+	<td>28</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AF90H19D35EN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF90H19D0PBX</td>
+	<td>10,000</td>
+	<td>1:2</td>
+	<td>AR70H06D1A1Q</td>
+	<td></td>
+	<td>6.546</td>
+	<td>309.4</td>
+	<td>559</td>
+	<td>68,000</td>
+	<td>2</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl28_charge_1">
+	<td>29</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AF70F19D24LN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF70F19D2PBX</td>
+	<td>10,000</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6</td>
+	<td>337.5</td>
+	<td>610</td>
+	<td>75,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl29_charge_1">
+	<td>30</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AF60F17D11GN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF60F17D1QBX</td>
+	<td>9,300</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6.004</td>
+	<td>313.7</td>
+	<td>567</td>
+	<td>69,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl30_charge_1">
+	<td>31</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AF60F19D12WN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF60F19D1PBX</td>
+	<td>10,000</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6.004</td>
+	<td>337.3</td>
+	<td>609</td>
+	<td>75,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl31_charge_1">
+	<td>32</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AF70F17D11BN</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>AF70F17D1QBX</td>
+	<td>9,300</td>
+	<td>1:2</td>
+	<td>AR60F06D1A0Q</td>
+	<td></td>
+	<td>6.002</td>
+	<td>313.8</td>
+	<td>567</td>
+	<td>69,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>

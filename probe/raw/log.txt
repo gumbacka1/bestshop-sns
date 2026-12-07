@@ -1,0 +1,31 @@
+done 252 전기냉장고 total 5593 rows 5593 uniq 5593 excel 1805518
+paged 148 page1 rows 50 pages 36
+done 148 전기냉장고 total 1779 rows 1779 uniq 1779 excel 498040
+paged 123 page1 rows 50 pages 30
+done 123 전기냉장고 total 1498 rows 1498 uniq 1498 excel 406791
+done 241 김치냉장고 total 4065 rows 4065 uniq 4065 excel 1373625
+paged 132 page1 rows 50 pages 47
+done 132 김치냉장고 total 2325 rows 2325 uniq 2325 excel 677514
+done 298 전기세탁기(일반) total 766 rows 766 uniq 766 excel 266929
+done 299 전기세탁기(드럼) total 1042 rows 1042 uniq 1042 excel 360583
+paged 239 page1 rows 50 pages 4
+done 239 전기세탁기(일반) total 166 rows 166 uniq 165 excel 51276
+paged 240 page1 rows 50 pages 4
+done 240 전기세탁기(드럼) total 177 rows 177 uniq 177 excel 2441
+paged 103 page1 rows 50 pages 34
+done 103 전기세탁기(일반) total 1653 rows 1653 uniq 1653 excel 470664
+paged 118 page1 rows 50 pages 32
+done 118 전기세탁기(드럼) total 1599 rows 1599 uniq 1599 excel 477502
+done 306 의류건조기 total 1068 rows 1068 uniq 1068 excel 326127
+paged 260 page1 rows 50 pages 27
+done 260 전기냉방기 싱글형(일체형) total 1347 rows 1347 uniq 1347 excel 520545
+paged 261 page1 rows 50 pages 28
+done 261 전기냉난방기 싱글형 total 1384 rows 1384 uniq 1384 excel 558601
+paged 146 page1 rows 50 pages 20
+done 146 전기냉방기 total 998 rows 998 uniq 998 excel 323433
+paged 153 page1 rows 45 pages 1
+done 153 전기냉방기 total 45 rows 45 uniq 45 excel 17998
+done 157 전기냉난방기 total 5 rows 5 uniq 5 excel 4699
+done 310 전기냉방기 홈멀티형 total 32 rows 32 uniq 32 excel 15323
+done 311 전기냉방기 멀티형 total 66 rows 66 uniq 66 excel 25976
+done 312 전기냉난방기 멀티형 total 87 rows 87 uniq 87 excel 35301

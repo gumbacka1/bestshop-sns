@@ -1,0 +1,63 @@
+
+
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+    <meta name="ProgId" content="Excel.Sheet">
+    <meta name="Generator" content="Microsoft Excel 9">
+    <meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+    <style>
+        td{text-align:center;}
+    </style>
+</head>
+
+
+<body>
+    <div id="notice_div" align="center" x:publishsource="Excel">
+        <table border="1" cellpadding="0" cellspacing="0" style='border-collapse: collapse; table-layout: fixed;'>
+            <colgroup>
+                <col width="150">
+                <col width="200">
+                <col width="200">
+                <col width="300">
+                <col width="400">
+                <col width="150">
+                <col width="400">
+                
+                <col width="100">
+                <col width="100">
+                <col width="100">
+                <col width="100">
+				<col width="100">
+            </colgroup>
+
+            <tr style="height: 30px;">
+                <td colspan="13" style="height: 30px; text-align: center;">제품 상세 항목</td>
+            </tr>
+
+            <tr style='height: 33.75pt'>
+                <td style='background-color: Gray; text-align: center;'>번호</td>
+                <td style='background-color: Gray; text-align: center;'>업체명</td>
+                <td style='background-color: Gray; text-align: center;'>완료일자</td>
+                <td style='background-color: Gray; text-align: center;'>모델명</td>
+                <td style='background-color: Gray; text-align: center;'>시험기관</td>
+                <td style='background-color: Gray; text-align: center;'>제조원</td>
+                <td style='background-color: Gray; text-align: center;'>국산/수입</td>
+                
+                <td style='background-color: Gray; text-align: center;'>표준세탁용량(kg)</td>
+                <td style='background-color: Gray; text-align: center;'>1회세탁소비전력량</td>
+                <td style='background-color: Gray; text-align: center;'>효율등급</td>
+                <td style='background-color: Gray; text-align: center;'>소비자효율등급지표</td>
+				<td style='background-color: Gray; text-align: center;'>표준프로그램</td>
+            </tr>
+
+            
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>

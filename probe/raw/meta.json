@@ -1,0 +1,507 @@
+{
+ "252": {
+  "title": "전기냉장고",
+  "total": 5593,
+  "head": [
+   "선택비교",
+   "신청번호",
+   "업체명",
+   "모델명",
+   "월간소비 전력량(kWh/월)",
+   "용량",
+   "효율등급",
+   "구효율등급",
+   "완료일",
+   "신고확인서"
+  ],
+  "notes": [],
+  "rows": 5593,
+  "uniq": 5593,
+  "excel": {
+   "len": 1805518,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "148": {
+  "title": "전기냉장고",
+  "total": 1779,
+  "head": [
+   "선택비교",
+   "신청번호",
+   "업체명",
+   "모델명",
+   "월간소비 전력량(kWh/월)",
+   "용량",
+   "효율등급",
+   "구효율등급",
+   "완료일",
+   "신고확인서"
+  ],
+  "notes": [],
+  "rows": 1779,
+  "uniq": 1779,
+  "excel": {
+   "len": 498040,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "123": {
+  "title": "전기냉장고",
+  "total": 1498,
+  "head": [
+   "선택비교",
+   "신청번호",
+   "업체명",
+   "모델명",
+   "월간소비 전력량(kWh/월)",
+   "용량",
+   "효율등급",
+   "완료일"
+  ],
+  "notes": [],
+  "rows": 1498,
+  "uniq": 1498,
+  "excel": {
+   "len": 406791,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "241": {
+  "title": "김치냉장고",
+  "total": 4065,
+  "head": [
+   "선택비교",
+   "신청번호",
+   "업체명",
+   "모델명",
+   "김치저장실 유효내용적(ℓ)",
+   "월간소비전력량 (kWh/월)",
+   "효율등급",
+   "구효율등급",
+   "소비효율 등급지표",
+   "완료일",
+   "신고확인서"
+  ],
+  "notes": [
+   "※2017년 7월 1일부터 김치냉장고의 효율등급 기준이 상향되었습니다. 등급 기준 상향이 적용되는 시행일은 제품의 제조일자 기준이므로, 모델명이 같아도 제조된 날짜에 따라 등급이 다르게 표시되어 있을 수 있습니다."
+  ],
+  "rows": 4065,
+  "uniq": 4065,
+  "excel": {
+   "len": 1373625,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "132": {
+  "title": "김치냉장고",
+  "total": 2325,
+  "head": [
+   "선택비교",
+   "신청번호",
+   "업체명",
+   "모델명",
+   "김치저장실 유효내용적(ℓ)",
+   "월간소비전력량 (kWh/월)",
+   "효율등급",
+   "소비효율 등급지표",
+   "완료일"
+  ],
+  "notes": [
+   "※2017년 7월 1일부터 김치냉장고의 효율등급 기준이 상향되었습니다. 등급 기준 상향이 적용되는 시행일은 제품의 제조일자 기준이므로, 모델명이 같아도 제조된 날짜에 따라 등급이 다르게 표시되어 있을 수 있습니다."
+  ],
+  "rows": 2325,
+  "uniq": 2325,
+  "excel": {
+   "len": 677514,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "298": {
+  "title": "전기세탁기(일반)",
+  "total": 766,
+  "head": [
+   "선택비교",
+   "신청번호",
+   "업체명",
+   "모델명",
+   "표준세탁 용량(kg)",
+   "1회세탁시 소비전력량(wh)",
+   "효율등급",
+   "구효율등급",
+   "완료일",
+   "신고확인서"
+  ],
+  "notes": [
+   "※2017년 7월 1일부터 전기세탁기(일반)의 효율등급 기준이 상향되었습니다. 등급 기준 상향이 적용되는 시행일은 제품의 제조일자 기준이므로, 모델명이 같아도 제조된 날짜에 따라 등급이 다르게 표시되어 있을 수 있습니다."
+  ],
+  "rows": 766,
+  "uniq": 766,
+  "excel": {
+   "len": 266929,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "299": {
+  "title": "전기세탁기(드럼)",
+  "total": 1042,
+  "head": [
+   "선택비교",
+   "신청번호",
+   "업체명",
+   "모델명",
+   "표준세탁 용량(kg)",
+   "1회세탁 소비전력량(wh)",
+   "효율등급",
+   "구효율등급",
+   "완료일",
+   "신고확인서"
+  ],
+  "notes": [
+   "※2017년 7월 1일부터 전기세탁기(드럼)의 효율등급 기준이 상향되었습니다. 등급 기준 상향이 적용되는 시행일은 제품의 제조일자 기준이므로, 모델명이 같아도 제조된 날짜에 따라 등급이 다르게 표시되어 있을 수 있습니다."
+  ],
+  "rows": 1042,
+  "uniq": 1042,
+  "excel": {
+   "len": 360583,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "239": {
+  "title": "전기세탁기(일반)",
+  "total": 166,
+  "head": [
+   "선택비교",
+   "신청번호",
+   "업체명",
+   "모델명",
+   "표준세탁 용량(kg)",
+   "1회세탁시 소비전력량(wh)",
+   "효율등급",
+   "구효율등급",
+   "완료일",
+   "신고확인서"
+  ],
+  "notes": [
+   "※2017년 7월 1일부터 전기세탁기(일반)의 효율등급 기준이 상향되었습니다. 등급 기준 상향이 적용되는 시행일은 제품의 제조일자 기준이므로, 모델명이 같아도 제조된 날짜에 따라 등급이 다르게 표시되어 있을 수 있습니다."
+  ],
+  "rows": 166,
+  "uniq": 165,
+  "excel": {
+   "len": 51276,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "240": {
+  "title": "전기세탁기(드럼)",
+  "total": 177,
+  "head": [
+   "선택비교",
+   "신청번호",
+   "업체명",
+   "모델명",
+   "표준세탁 용량(kg)",
+   "1회세탁 소비전력량(wh)",
+   "효율등급",
+   "구효율등급",
+   "완료일",
+   "신고확인서"
+  ],
+  "notes": [
+   "※2017년 7월 1일부터 전기세탁기(드럼)의 효율등급 기준이 상향되었습니다. 등급 기준 상향이 적용되는 시행일은 제품의 제조일자 기준이므로, 모델명이 같아도 제조된 날짜에 따라 등급이 다르게 표시되어 있을 수 있습니다."
+  ],
+  "rows": 177,
+  "uniq": 177,
+  "excel": {
+   "len": 2441,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "103": {
+  "title": "전기세탁기(일반)",
+  "total": 1653,
+  "head": [
+   "선택비교",
+   "신청번호",
+   "업체명",
+   "모델명",
+   "표준세탁 용량(kg)",
+   "1회세탁시 소비전력량(wh)",
+   "효율등급",
+   "완료일"
+  ],
+  "notes": [
+   "※2017년 7월 1일부터 전기세탁기(일반)의 효율등급 기준이 상향되었습니다. 등급 기준 상향이 적용되는 시행일은 제품의 제조일자 기준이므로, 모델명이 같아도 제조된 날짜에 따라 등급이 다르게 표시되어 있을 수 있습니다."
+  ],
+  "rows": 1653,
+  "uniq": 1653,
+  "excel": {
+   "len": 470664,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "118": {
+  "title": "전기세탁기(드럼)",
+  "total": 1599,
+  "head": [
+   "선택비교",
+   "신청번호",
+   "업체명",
+   "모델명",
+   "표준세탁 용량(kg)",
+   "1회세탁 소비전력량(wh)",
+   "효율등급",
+   "완료일"
+  ],
+  "notes": [
+   "※2017년 7월 1일부터 전기세탁기(드럼)의 효율등급 기준이 상향되었습니다. 등급 기준 상향이 적용되는 시행일은 제품의 제조일자 기준이므로, 모델명이 같아도 제조된 날짜에 따라 등급이 다르게 표시되어 있을 수 있습니다."
+  ],
+  "rows": 1599,
+  "uniq": 1599,
+  "excel": {
+   "len": 477502,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "306": {
+  "title": "의류건조기",
+  "total": 1068,
+  "head": [
+   "신청번호",
+   "업체명",
+   "모델명",
+   "표준건조용량",
+   "1회 건조 소비전력량(Wh/회)",
+   "효율등급",
+   "(구)효율등급",
+   "완료일",
+   "신고확인서"
+  ],
+  "notes": [],
+  "rows": 1068,
+  "uniq": 1068,
+  "excel": {
+   "len": 326127,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "260": {
+  "title": "전기냉방기 싱글형(일체형)",
+  "total": 1347,
+  "head": [
+   "신청번호",
+   "업체명",
+   "실내기 모델명",
+   "실외기 모델명",
+   "정격 냉방능력(W)",
+   "월간소비 전력량 (kWh/월) (1:1기준)",
+   "효율 등급",
+   "완료일",
+   "신고확인서"
+  ],
+  "notes": [],
+  "rows": 1347,
+  "uniq": 1347,
+  "excel": {
+   "len": 520545,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "261": {
+  "title": "전기냉난방기 싱글형",
+  "total": 1384,
+  "head": [
+   "신청번호",
+   "업체명",
+   "모델명 (실내기메인)",
+   "정격 냉방능력(W)",
+   "정격 난방능력(W)",
+   "냉방 효율 등급",
+   "난방 효율 등급",
+   "(구)냉방 효율 등급",
+   "(구)난방 효율 등급",
+   "완료일",
+   "신고 확인서"
+  ],
+  "notes": [],
+  "rows": 1384,
+  "uniq": 1384,
+  "excel": {
+   "len": 558601,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "146": {
+  "title": "전기냉방기",
+  "total": 998,
+  "head": [
+   "선택 비교",
+   "신청번호",
+   "업체명",
+   "모델명",
+   "정격 냉방능력(W)",
+   "월간소비 전력량 (kWh/월) (1:1기준)",
+   "월간소비 전력량 (kWh/월) (1:2기준)",
+   "효율 등급",
+   "완료일"
+  ],
+  "notes": [],
+  "rows": 998,
+  "uniq": 998,
+  "excel": {
+   "len": 323433,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "153": {
+  "title": "전기냉방기",
+  "total": 45,
+  "head": [
+   "선택 비교",
+   "신청번호",
+   "업체명",
+   "모델명",
+   "정격 냉방능력(W)",
+   "월간소비 전력량 (kWh/월) (1:1기준)",
+   "월간소비 전력량 (kWh/월) (1:2기준)",
+   "효율 등급",
+   "구효율 등급",
+   "완료일",
+   "신고확인서"
+  ],
+  "notes": [],
+  "rows": 45,
+  "uniq": 45,
+  "excel": {
+   "len": 17998,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "157": {
+  "title": "전기냉난방기",
+  "total": 5,
+  "head": [
+   "선택비교",
+   "신청번호",
+   "업체명",
+   "모델명",
+   "연간소비 전력량(kWh/년)",
+   "월간소비 전력량(kWh)",
+   "효율등급",
+   "구효율등급",
+   "완료일",
+   "신고확인서"
+  ],
+  "notes": [],
+  "rows": 5,
+  "uniq": 5,
+  "excel": {
+   "len": 4699,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "310": {
+  "title": "전기냉방기 홈멀티형",
+  "total": 32,
+  "head": [
+   "신청번호",
+   "업체명",
+   "모델명(실내기 메인)",
+   "조합조건",
+   "정격냉방능력(W)",
+   "효율등급",
+   "완료일",
+   "신고확인서"
+  ],
+  "notes": [],
+  "rows": 32,
+  "uniq": 32,
+  "excel": {
+   "len": 15323,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "311": {
+  "title": "전기냉방기 멀티형",
+  "total": 66,
+  "head": [
+   "신청번호",
+   "업체명",
+   "모델명 (실외기)",
+   "조합조건 (측정시)",
+   "정격냉방능력(W)",
+   "효율등급",
+   "완료일",
+   "신고확인서"
+  ],
+  "notes": [],
+  "rows": 66,
+  "uniq": 66,
+  "excel": {
+   "len": 25976,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ },
+ "312": {
+  "title": "전기냉난방기 멀티형",
+  "total": 87,
+  "head": [
+   "신청번호",
+   "업체명",
+   "모델명 (실외기)",
+   "조합조건 측정시",
+   "정격 냉방능력(W)",
+   "정격 난방능력(W)",
+   "냉방소비 효율등급",
+   "난방소비 효율등급",
+   "완료일",
+   "신고확인서"
+  ],
+  "notes": [],
+  "rows": 87,
+  "uniq": 87,
+  "excel": {
+   "len": 35301,
+   "type": "application/vnd.ms-excel; charset=ks_c_5601-1987",
+   "disp": "attachment;filename=%ec%a0%9c%ed%92%88%20%ec%83%81%ec%84%b8%20%ed%95%ad%eb%aa%a9%20(20261207).xls",
+   "head": "b'\\r\\n\\r\\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\\r\\nxmlns:x=\"urn:schema'"
+  }
+ }
+}

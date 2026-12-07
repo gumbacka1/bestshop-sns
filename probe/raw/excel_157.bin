@@ -1,0 +1,172 @@
+
+
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+    <meta name="ProgId" content="Excel.Sheet">
+    <meta name="Generator" content="Microsoft Excel 9">
+    <meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+    <style>
+        td{text-align:center;}
+    </style>
+</head>
+
+
+<body>
+    <div id="notice_div" align="center" x:publishsource="Excel">
+        <table border="1" cellpadding="0" cellspacing="0" style='border-collapse: collapse; table-layout: fixed;'>
+            <colgroup>
+                <col width="150">
+                <col width="200">
+                <col width="200">
+                <col width="300">
+                <col width="400">
+                <col width="150">
+                <col width="400">
+                <col width="150">
+                <col width="100">
+                <col width="100">
+                <col width="100">
+                <col width="150">
+                <col width="100">
+                <col width="100">
+                <col width="100">
+            </colgroup>
+
+            <tr style="height: 30px;">
+                <td colspan="15" style="height: 30px; text-align: center;">제품 상세 항목</td>
+            </tr>
+
+            <tr style='height: 33.75pt'>
+                <td style='background-color: Gray; text-align: center;'>번호</td>
+                <td style='background-color: Gray; text-align: center;'>업체명</td>
+                <td style='background-color: Gray; text-align: center;'>완료일자</td>
+                <td style='background-color: Gray; text-align: center;'>모델명</td>
+                <td style='background-color: Gray; text-align: center;'>시험기관</td>
+                <td style='background-color: Gray; text-align: center;'>제조원</td>
+                <td style='background-color: Gray; text-align: center;'>국산/수입</td>
+                <td style='background-color: Gray; text-align: center;'>정격냉방능력(W)</td>
+                <td style='background-color: Gray; text-align: center;'>정격난방능력(W)</td>
+                <td style='background-color: Gray; text-align: center;'>연간소비전력량(kWh/년)</td>
+                <td style='background-color: Gray; text-align: center;'>냉난방효율(W/W)</td>
+                <td style='background-color: Gray; text-align: center;'>월간소비전력량(kWh)</td>
+                <td style='background-color: Gray; text-align: center;'>1시간소비전력량(Wh)</td>
+                <td style='background-color: Gray; text-align: center;'>월간에너지비용(원)</td>
+                <td style='background-color: Gray; text-align: center;'>효율등급</td>
+            </tr>
+
+            
+
+                    <tr id="list_RT_ctl00_charge_1">
+	<td>1</td>
+	<td>(?)????-????</td>
+	<td>2013-03-28</td>
+	<td>KPV-583R01</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>21,000</td>
+	<td>23,000</td>
+	<td>17,062.7</td>
+	<td>3.549</td>
+	<td>2,132.84</td>
+	<td>4,502.03</td>
+	<td>241,000</td>
+	<td>4</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl01_charge_1">
+	<td>2</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>KPV-303RT4</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>11,000</td>
+	<td>13,200</td>
+	<td>7,270.1</td>
+	<td>3.93</td>
+	<td>908.76</td>
+	<td>1,918.23</td>
+	<td>103,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl02_charge_1">
+	<td>3</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>KPV-403R01</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>14,500</td>
+	<td>16,000</td>
+	<td>11,520.7</td>
+	<td>3.477</td>
+	<td>1,440.09</td>
+	<td>3,039.76</td>
+	<td>163,000</td>
+	<td>4</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl03_charge_1">
+	<td>4</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>KPV-303R</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>11,000</td>
+	<td>13,200</td>
+	<td>7,474.7</td>
+	<td>3.869</td>
+	<td>934.34</td>
+	<td>1,972.22</td>
+	<td>106,000</td>
+	<td>4</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl04_charge_1">
+	<td>5</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>KPV-363RT4</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>13,000</td>
+	<td>15,000</td>
+	<td>8,743</td>
+	<td>3.922</td>
+	<td>1,092.88</td>
+	<td>2,306.86</td>
+	<td>123,000</td>
+	<td>3</td>
+</tr>
+
+
+                
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>

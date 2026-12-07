@@ -1,0 +1,919 @@
+
+
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+    <meta name="ProgId" content="Excel.Sheet">
+    <meta name="Generator" content="Microsoft Excel 9">
+    <meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+    <style>
+        td{text-align:center;}
+    </style>
+</head>
+
+
+<body>
+    <div id="notice_div" align="center" x:publishsource="Excel">
+        <table border="1" cellpadding="0" cellspacing="0" style='border-collapse: collapse; table-layout: fixed;'>
+            <colgroup>
+                <col width="150">
+                <col width="200">
+                <col width="200">
+                <col width="300">
+                <col width="400">
+                <col width="150">
+                <col width="400">
+                <col width="150">
+                <col width="100">
+                <col width="100">
+                <col width="100">
+                <col width="100">
+                
+            </colgroup>
+
+            <tr style="height: 30px;">
+                <td colspan="13" style="height: 30px; text-align: center;">제품 상세 항목</td>
+            </tr>
+
+            <tr style='height: 33.75pt'>
+                <td style='background-color: Gray; text-align: center;'>번호</td>
+                <td style='background-color: Gray; text-align: center;'>업체명</td>
+                <td style='background-color: Gray; text-align: center;'>완료일자</td>
+                <td style='background-color: Gray; text-align: center;'>모델명</td>
+                <td style='background-color: Gray; text-align: center;'>시험기관</td>
+                <td style='background-color: Gray; text-align: center;'>제조원</td>
+                <td style='background-color: Gray; text-align: center;'>국산/수입</td>
+                <td style='background-color: Gray; text-align: center;'>정격냉방능력(W)</td>
+                <td style='background-color: Gray; text-align: center;'>냉방기간월간소비전력량<br />(kWh/월)(1:1기준)</td>
+                <td style='background-color: Gray; text-align: center;'>냉방기간월간소비전력량<br />(kWh/월)(1:2기준)</td>
+                <td style='background-color: Gray; text-align: center;'>냉방기간에너지소비효율(CSPF)(W/W)(1:1기준)</td>
+                <td style='background-color: Gray; text-align: center;'>냉방기간에너지소비효율(CSPF)(W/W)(1:2기준)</td>
+                <td style='background-color: Gray; text-align: center;'>효율등급</td>
+                
+            </tr>
+
+            
+                    
+                    <tr id="list_RT_ctl00_charge_1">
+	<td>1</td>
+	<td>(?)????-????</td>
+	<td>2014-05-14</td>
+	<td>PA-A88GY9E</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>216.1</td>
+	<td>0</td>
+	<td>3.035</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl01_charge_1">
+	<td>2</td>
+	<td>(?)????-????</td>
+	<td>2014-05-14</td>
+	<td>PA-A88GY9B</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>213.8</td>
+	<td>0</td>
+	<td>3.068</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl02_charge_1">
+	<td>3</td>
+	<td>(?)????-????</td>
+	<td>2014-05-14</td>
+	<td>PA-A88GG9F</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>213.6</td>
+	<td>0</td>
+	<td>3.071</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl03_charge_1">
+	<td>4</td>
+	<td>(?)????-????</td>
+	<td>2014-05-14</td>
+	<td>PA-A88GG9E</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>214.6</td>
+	<td>0</td>
+	<td>3.058</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl04_charge_1">
+	<td>5</td>
+	<td>(?)????-????</td>
+	<td>2014-05-14</td>
+	<td>PA-A88GY9F</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>213.6</td>
+	<td>0</td>
+	<td>3.072</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl05_charge_1">
+	<td>6</td>
+	<td>(?)????-????</td>
+	<td>2014-05-14</td>
+	<td>PA-A88GG9B</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>213</td>
+	<td>0</td>
+	<td>3.08</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl06_charge_1">
+	<td>7</td>
+	<td>(?)????-????</td>
+	<td>2014-04-26</td>
+	<td>SVR30A4P</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>213</td>
+	<td>0</td>
+	<td>3.08</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl07_charge_1">
+	<td>8</td>
+	<td>(?)????-????</td>
+	<td>2014-04-26</td>
+	<td>SVR30A7P</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>214.6</td>
+	<td>0</td>
+	<td>3.058</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl08_charge_1">
+	<td>9</td>
+	<td>(?)????-????</td>
+	<td>2014-04-26</td>
+	<td>SVR30A8P</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>213.6</td>
+	<td>0</td>
+	<td>3.071</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl09_charge_1">
+	<td>10</td>
+	<td>(?)????-????</td>
+	<td>2014-04-26</td>
+	<td>SVR30A4PE4</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>213.8</td>
+	<td>0</td>
+	<td>3.068</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl10_charge_1">
+	<td>11</td>
+	<td>(?)????-????</td>
+	<td>2014-04-26</td>
+	<td>SVR30A8PE8</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>213.6</td>
+	<td>0</td>
+	<td>3.072</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl11_charge_1">
+	<td>12</td>
+	<td>(?)????-????</td>
+	<td>2014-04-26</td>
+	<td>SVR30A7PE7</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>216.1</td>
+	<td>0</td>
+	<td>3.035</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl12_charge_1">
+	<td>13</td>
+	<td>(?)????-????</td>
+	<td>2013-03-25</td>
+	<td>SVR-50T8P</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>14,500</td>
+	<td>369.1</td>
+	<td>0</td>
+	<td>3.183</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl13_charge_1">
+	<td>14</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>SVR50T7P</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>14,500</td>
+	<td>369</td>
+	<td>0</td>
+	<td>3.176</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl14_charge_1">
+	<td>15</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>SVR50T6P</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>14,500</td>
+	<td>373.4</td>
+	<td>0</td>
+	<td>3.144</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl15_charge_1">
+	<td>16</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>SVR30T8P</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>215.1</td>
+	<td>0</td>
+	<td>3.048</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl16_charge_1">
+	<td>17</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>SVR30T7P</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>216</td>
+	<td>0</td>
+	<td>3.037</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl17_charge_1">
+	<td>18</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>SVR30T4P</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>215.8</td>
+	<td>0</td>
+	<td>3.041</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl18_charge_1">
+	<td>19</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>KPC-230HE</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,300</td>
+	<td>151</td>
+	<td>0</td>
+	<td>4.448</td>
+	<td>0</td>
+	<td>3</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl19_charge_1">
+	<td>20</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>KPC-402RF</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>14,500</td>
+	<td>397.8</td>
+	<td>0</td>
+	<td>2.95</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl20_charge_1">
+	<td>21</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>KPC-402RC</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>14,500</td>
+	<td>405.9</td>
+	<td>0</td>
+	<td>2.891</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl21_charge_1">
+	<td>22</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>KPC-402R</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>14,500</td>
+	<td>400.9</td>
+	<td>0</td>
+	<td>2.924</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl22_charge_1">
+	<td>23</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>KPC-302R</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>11,000</td>
+	<td>309.8</td>
+	<td>0</td>
+	<td>2.876</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl23_charge_1">
+	<td>24</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>KPC-232R</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,300</td>
+	<td>214.8</td>
+	<td>0</td>
+	<td>3.119</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl24_charge_1">
+	<td>25</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>KPC-172R</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>7,000</td>
+	<td>185.9</td>
+	<td>0</td>
+	<td>3.053</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl25_charge_1">
+	<td>26</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>KPC-152R</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>6,000</td>
+	<td>157.3</td>
+	<td>0</td>
+	<td>3.118</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl26_charge_1">
+	<td>27</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>KPC-132R</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>5,200</td>
+	<td>134.9</td>
+	<td>0</td>
+	<td>3.121</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl27_charge_1">
+	<td>28</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>KPC-182RS</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>7,200</td>
+	<td>183.6</td>
+	<td>0</td>
+	<td>3.175</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl28_charge_1">
+	<td>29</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>KPC-152RS</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>6,000</td>
+	<td>156.2</td>
+	<td>0</td>
+	<td>3.109</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl29_charge_1">
+	<td>30</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>KPC-200HE</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>146.3</td>
+	<td>0</td>
+	<td>4.483</td>
+	<td>0</td>
+	<td>3</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl30_charge_1">
+	<td>31</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>KPC-180HE</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>7,200</td>
+	<td>131.2</td>
+	<td>0</td>
+	<td>4.458</td>
+	<td>0</td>
+	<td>3</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl31_charge_1">
+	<td>32</td>
+	<td>(?)????-????</td>
+	<td>2013-02-28</td>
+	<td>KPC-150HE</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>6,000</td>
+	<td>108.9</td>
+	<td>0</td>
+	<td>4.465</td>
+	<td>0</td>
+	<td>3</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl32_charge_1">
+	<td>33</td>
+	<td>(?)????-????</td>
+	<td>2013-02-22</td>
+	<td>KPE-232R</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,300</td>
+	<td>214.1</td>
+	<td>0</td>
+	<td>3.138</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl33_charge_1">
+	<td>34</td>
+	<td>(?)????-????</td>
+	<td>2013-02-22</td>
+	<td>KPE-302R</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>11,000</td>
+	<td>308</td>
+	<td>0</td>
+	<td>2.89</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl34_charge_1">
+	<td>35</td>
+	<td>(?)????-????</td>
+	<td>2013-02-22</td>
+	<td>KPE-402R</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>14,500</td>
+	<td>398.1</td>
+	<td>0</td>
+	<td>2.948</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl35_charge_1">
+	<td>36</td>
+	<td>(?)????-????</td>
+	<td>2013-02-22</td>
+	<td>KPE-402RC</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>14,500</td>
+	<td>398.9</td>
+	<td>0</td>
+	<td>2.943</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl36_charge_1">
+	<td>37</td>
+	<td>(?)????-????</td>
+	<td>2013-02-22</td>
+	<td>KPE-402RF</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>14,500</td>
+	<td>394.9</td>
+	<td>0</td>
+	<td>2.974</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl37_charge_1">
+	<td>38</td>
+	<td>(?)????-????</td>
+	<td>2013-02-22</td>
+	<td>SVR30T4PE4</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>215.9</td>
+	<td>0</td>
+	<td>3.04</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl38_charge_1">
+	<td>39</td>
+	<td>(?)????-????</td>
+	<td>2013-02-22</td>
+	<td>SVR30T7PE7</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>215.9</td>
+	<td>0</td>
+	<td>3.044</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl39_charge_1">
+	<td>40</td>
+	<td>(?)????-????</td>
+	<td>2013-02-22</td>
+	<td>SVR30T8PE8</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>8,100</td>
+	<td>214.9</td>
+	<td>0</td>
+	<td>3.053</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl40_charge_1">
+	<td>41</td>
+	<td>(?)????-????</td>
+	<td>2013-02-22</td>
+	<td>SVR50T7PE7</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>14,500</td>
+	<td>369.1</td>
+	<td>0</td>
+	<td>3.18</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl41_charge_1">
+	<td>42</td>
+	<td>(?)????-????</td>
+	<td>2013-02-22</td>
+	<td>SVR50T6PE6</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>14,500</td>
+	<td>373.2</td>
+	<td>0</td>
+	<td>3.145</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl42_charge_1">
+	<td>43</td>
+	<td>(?)????-????</td>
+	<td>2013-02-22</td>
+	<td>KPE-152R</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>6,000</td>
+	<td>156.1</td>
+	<td>0</td>
+	<td>3.112</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl43_charge_1">
+	<td>44</td>
+	<td>(?)????-????</td>
+	<td>2013-02-22</td>
+	<td>KPE-182R</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>7,200</td>
+	<td>185.2</td>
+	<td>0</td>
+	<td>3.147</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+                    
+                    <tr id="list_RT_ctl44_charge_1">
+	<td>45</td>
+	<td>(?)????-????</td>
+	<td>2013-02-21</td>
+	<td>SVR50T8PE8</td>
+	<td>?????????(??)  </td>
+	<td>(?)????-????</td>
+	<td>??</td>
+	<td>14,500</td>
+	<td>370.8</td>
+	<td>0</td>
+	<td>3.166</td>
+	<td>0</td>
+	<td>5</td>
+</tr>
+
+
+                
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>

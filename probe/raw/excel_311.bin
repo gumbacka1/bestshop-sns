@@ -1,0 +1,1388 @@
+
+
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+    <meta name="ProgId" content="Excel.Sheet">
+    <meta name="Generator" content="Microsoft Excel 9">
+    <meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+    <style>
+        td{text-align:center;}
+    </style>
+</head>
+
+
+<body>
+    <div id="notice_div" align="center" x:publishsource="Excel">
+        <table border="1" cellpadding="0" cellspacing="0" style='border-collapse: collapse; table-layout: fixed;'>
+            <colgroup>
+                <col width="150">
+                <col width="200">
+                <col width="200">
+                <col width="300">
+                <col width="400">
+                
+                <col width="150">
+                <col width="200">
+				<col width="200">
+                <col width="150">
+				<col width="200">
+				
+				<col width="200">
+				<col width="200">
+                <col width="200">
+            </colgroup>
+
+            <tr style="height: 30px;">
+                <td colspan="14" style="height: 30px; text-align: center;">제품 상세 항목</td>
+            </tr>
+
+            <tr style='height: 33.75pt'>
+                <td style='background-color: Gray; text-align: center;'>번호</td>
+                <td style='background-color: Gray; text-align: center;'>업체명</td>
+                <td style='background-color: Gray; text-align: center;'>완료일자</td>
+                <td style='background-color: Gray; text-align: center;'>모델명</td>
+                <td style='background-color: Gray; text-align: center;'>시험기관</td>
+                
+                <td style='background-color: Gray; text-align: center;'>국산/수입</td>
+                <td style='background-color: Gray; text-align: center;'>정격냉방능력(W)</td>
+				<td style='background-color: Gray; text-align: center;'>냉방기간에너지소비효율(CSPF)(W/W)</td>
+				<td style='background-color: Gray; text-align: center;'>냉방기간월간소비전력량(kWh/월)</td>
+				<td style='background-color: Gray; text-align: center;'>1시간사용시 CO2 배출량(g/시간)</td>
+
+				<td style='background-color: Gray; text-align: center;'>월간에너지비용(원)</td>
+                <td style='background-color: Gray; text-align: center;'>효율등급</td>
+                <td style='background-color: Gray; text-align: center;'>조합조건</td>
+                <td style='background-color: Gray; text-align: center;'>스마트 기능</td>
+            </tr>
+
+            
+
+                    <tr id="list_RT_ctl00_charge_1">
+	<td>1</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-09</td>
+	<td>AM050FXMRHC1</td>
+	<td>한국냉동공조시험연구원(안산)  </td>
+	<td>국산</td>
+	<td>14,500</td>
+	<td>5.713</td>
+	<td>513.9</td>
+	<td>928</td>
+	<td>114,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl01_charge_1">
+	<td>2</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>RPUQ0257A2R</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>7,200</td>
+	<td>6.283</td>
+	<td>232.1</td>
+	<td>419</td>
+	<td>51,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl02_charge_1">
+	<td>3</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>RPUQ0305A2R</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>9,200</td>
+	<td>6.155</td>
+	<td>302.7</td>
+	<td>547</td>
+	<td>67,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl03_charge_1">
+	<td>4</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>RPUQ0307A2A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>9,200</td>
+	<td>6.155</td>
+	<td>302.7</td>
+	<td>547</td>
+	<td>67,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl04_charge_1">
+	<td>5</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>RPUQ0307A2R</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>9,200</td>
+	<td>6.155</td>
+	<td>302.7</td>
+	<td>547</td>
+	<td>67,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl05_charge_1">
+	<td>6</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>RPUQ0405B2R</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>11,000</td>
+	<td>5.939</td>
+	<td>375</td>
+	<td>677</td>
+	<td>83,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl06_charge_1">
+	<td>7</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>RPUQ0407B2A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>11,000</td>
+	<td>5.939</td>
+	<td>375</td>
+	<td>677</td>
+	<td>83,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl07_charge_1">
+	<td>8</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>RPUQ0407B2R</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>11,000</td>
+	<td>5.939</td>
+	<td>375</td>
+	<td>677</td>
+	<td>83,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl08_charge_1">
+	<td>9</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>RPUQ0506S2R</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>14,500</td>
+	<td>5.746</td>
+	<td>511</td>
+	<td>923</td>
+	<td>113,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl09_charge_1">
+	<td>10</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>RPUQ0507S2A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>14,500</td>
+	<td>5.746</td>
+	<td>511</td>
+	<td>923</td>
+	<td>113,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl10_charge_1">
+	<td>11</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>RPUQ0507S2R</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>14,500</td>
+	<td>5.746</td>
+	<td>511</td>
+	<td>923</td>
+	<td>113,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl11_charge_1">
+	<td>12</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>RPUQ0606S2R</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>17,000</td>
+	<td>5.512</td>
+	<td>624.5</td>
+	<td>1,128</td>
+	<td>138,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl12_charge_1">
+	<td>13</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>RPUQ0607S2A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>17,000</td>
+	<td>5.512</td>
+	<td>624.5</td>
+	<td>1,128</td>
+	<td>138,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl13_charge_1">
+	<td>14</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>RPUQ0607S2R</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>17,000</td>
+	<td>5.512</td>
+	<td>624.5</td>
+	<td>1,128</td>
+	<td>138,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl14_charge_1">
+	<td>15</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>MUV0721A23V</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>7,200</td>
+	<td>6.253</td>
+	<td>233.1</td>
+	<td>421</td>
+	<td>52,000</td>
+	<td>1</td>
+	<td>1:3</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl15_charge_1">
+	<td>16</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>MUV0722A23A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>7,200</td>
+	<td>6.253</td>
+	<td>233.1</td>
+	<td>421</td>
+	<td>52,000</td>
+	<td>1</td>
+	<td>1:3</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl16_charge_1">
+	<td>17</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>MUV0722A23V</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>7,200</td>
+	<td>6.253</td>
+	<td>233.1</td>
+	<td>421</td>
+	<td>52,000</td>
+	<td>1</td>
+	<td>1:3</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl17_charge_1">
+	<td>18</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>MUV0901A24V</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>9,000</td>
+	<td>6.525</td>
+	<td>279.3</td>
+	<td>504</td>
+	<td>62,000</td>
+	<td>1</td>
+	<td>1:4</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl18_charge_1">
+	<td>19</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>MUV0902A24A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>9,000</td>
+	<td>6.525</td>
+	<td>279.3</td>
+	<td>504</td>
+	<td>62,000</td>
+	<td>1</td>
+	<td>1:4</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl19_charge_1">
+	<td>20</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>MUV0902A24V</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>9,000</td>
+	<td>6.525</td>
+	<td>279.3</td>
+	<td>504</td>
+	<td>62,000</td>
+	<td>1</td>
+	<td>1:4</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl20_charge_1">
+	<td>21</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>MUV1451S25V</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>14,500</td>
+	<td>5.941</td>
+	<td>494.2</td>
+	<td>893</td>
+	<td>109,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl21_charge_1">
+	<td>22</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>MUV1452S25A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>14,500</td>
+	<td>5.941</td>
+	<td>494.2</td>
+	<td>893</td>
+	<td>109,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl22_charge_1">
+	<td>23</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>MUV1452S25V</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>14,500</td>
+	<td>5.941</td>
+	<td>494.2</td>
+	<td>893</td>
+	<td>109,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl23_charge_1">
+	<td>24</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>MUV1101B25V</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>11,000</td>
+	<td>6.893</td>
+	<td>323.2</td>
+	<td>584</td>
+	<td>71,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl24_charge_1">
+	<td>25</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>MUV1102B25A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>14,500</td>
+	<td>5.941</td>
+	<td>494.2</td>
+	<td>893</td>
+	<td>109,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl25_charge_1">
+	<td>26</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>MUV1102B25V</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>11,000</td>
+	<td>6.893</td>
+	<td>323.2</td>
+	<td>584</td>
+	<td>71,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl26_charge_1">
+	<td>27</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AJ050RXH5BC1</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>14,500</td>
+	<td>5.678</td>
+	<td>517.1</td>
+	<td>934</td>
+	<td>114,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl27_charge_1">
+	<td>28</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AJ025HCH4BC1</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>7,200</td>
+	<td>6.631</td>
+	<td>219.9</td>
+	<td>397</td>
+	<td>49,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl28_charge_1">
+	<td>29</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AJ030HCH4BC1</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>9,200</td>
+	<td>6.589</td>
+	<td>282.8</td>
+	<td>511</td>
+	<td>62,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl29_charge_1">
+	<td>30</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-02</td>
+	<td>AJ050HCH5BC1</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>14,500</td>
+	<td>6.414</td>
+	<td>457.8</td>
+	<td>827</td>
+	<td>101,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl30_charge_1">
+	<td>31</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>RPUQ0255A2R</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>7,200</td>
+	<td>6.283</td>
+	<td>232.1</td>
+	<td>419</td>
+	<td>51,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl31_charge_1">
+	<td>32</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-02</td>
+	<td>RPUQ0257A2A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>7,200</td>
+	<td>6.283</td>
+	<td>232.1</td>
+	<td>419</td>
+	<td>51,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl32_charge_1">
+	<td>33</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AJ025HCHNBC1</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>7,200</td>
+	<td>6.631</td>
+	<td>219.9</td>
+	<td>397</td>
+	<td>49,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl33_charge_1">
+	<td>34</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AJ030HCHNBC1</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>9,200</td>
+	<td>6.589</td>
+	<td>282.8</td>
+	<td>511</td>
+	<td>62,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl34_charge_1">
+	<td>35</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AJ040HCHNBC1</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>11,000</td>
+	<td>6.294</td>
+	<td>354</td>
+	<td>640</td>
+	<td>78,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl35_charge_1">
+	<td>36</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AJ040HCH4BC1</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>11,000</td>
+	<td>6.257</td>
+	<td>356</td>
+	<td>643</td>
+	<td>79,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl36_charge_1">
+	<td>37</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AJ050HCHNBC1</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>14,500</td>
+	<td>6.414</td>
+	<td>457.8</td>
+	<td>827</td>
+	<td>101,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl37_charge_1">
+	<td>38</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AJ060HCHNBC1</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>17,000</td>
+	<td>6.204</td>
+	<td>554.9</td>
+	<td>1,003</td>
+	<td>123,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl38_charge_1">
+	<td>39</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-01</td>
+	<td>RPUQ0255A2A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>7,200</td>
+	<td>6.283</td>
+	<td>232.1</td>
+	<td>419</td>
+	<td>51,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl39_charge_1">
+	<td>40</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-01</td>
+	<td>RPUQ0305A2A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>9,200</td>
+	<td>6.155</td>
+	<td>302.7</td>
+	<td>547</td>
+	<td>67,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl40_charge_1">
+	<td>41</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-01</td>
+	<td>RPUQ0405B2A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>11,000</td>
+	<td>5.939</td>
+	<td>375</td>
+	<td>677</td>
+	<td>83,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl41_charge_1">
+	<td>42</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-01</td>
+	<td>RPUQ0506S2A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>14,500</td>
+	<td>5.746</td>
+	<td>511</td>
+	<td>923</td>
+	<td>113,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl42_charge_1">
+	<td>43</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-01</td>
+	<td>RPUQ0606S2A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>17,000</td>
+	<td>5.512</td>
+	<td>624.5</td>
+	<td>1,128</td>
+	<td>138,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl43_charge_1">
+	<td>44</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-01</td>
+	<td>RPUJ0300S2A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>9,200</td>
+	<td>6.179</td>
+	<td>301.5</td>
+	<td>544</td>
+	<td>67,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl44_charge_1">
+	<td>45</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-01</td>
+	<td>RPUJ0400S2A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>11,000</td>
+	<td>5.945</td>
+	<td>374.6</td>
+	<td>677</td>
+	<td>83,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl45_charge_1">
+	<td>46</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-01</td>
+	<td>RPUJ0500S2A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>14,500</td>
+	<td>5.758</td>
+	<td>510</td>
+	<td>921</td>
+	<td>113,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl46_charge_1">
+	<td>47</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-01</td>
+	<td>RPUJ0600S2A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>17,000</td>
+	<td>5.516</td>
+	<td>624.1</td>
+	<td>1,128</td>
+	<td>138,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl47_charge_1">
+	<td>48</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-01</td>
+	<td>MUV1451S25A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>14,500</td>
+	<td>5.941</td>
+	<td>494.2</td>
+	<td>893</td>
+	<td>109,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl48_charge_1">
+	<td>49</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-01</td>
+	<td>MUV0721A23A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>7,200</td>
+	<td>6.253</td>
+	<td>233.1</td>
+	<td>421</td>
+	<td>52,000</td>
+	<td>1</td>
+	<td>1:3</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl49_charge_1">
+	<td>50</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-01</td>
+	<td>MUV0901A24A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>9,000</td>
+	<td>6.525</td>
+	<td>279.3</td>
+	<td>504</td>
+	<td>62,000</td>
+	<td>1</td>
+	<td>1:4</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl50_charge_1">
+	<td>51</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-01</td>
+	<td>MUV1101B25A</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>11,000</td>
+	<td>6.893</td>
+	<td>323.2</td>
+	<td>584</td>
+	<td>71,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl51_charge_1">
+	<td>52</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-01</td>
+	<td>RPUQ041S2S</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>11,000</td>
+	<td>5.981</td>
+	<td>372.5</td>
+	<td>673</td>
+	<td>82,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl52_charge_1">
+	<td>53</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-01</td>
+	<td>RPUQ051S2S</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>14,500</td>
+	<td>5.748</td>
+	<td>510.8</td>
+	<td>923</td>
+	<td>113,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl53_charge_1">
+	<td>54</td>
+	<td>LG전자(주)</td>
+	<td>2026-11-01</td>
+	<td>RPUQ061S2S</td>
+	<td>티유브이라인란드코리아(창원)  </td>
+	<td>수입</td>
+	<td>17,000</td>
+	<td>5.546</td>
+	<td>620.6</td>
+	<td>1,121</td>
+	<td>137,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl54_charge_1">
+	<td>55</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AJ025MXHNBC1</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>7,200</td>
+	<td>6.258</td>
+	<td>233</td>
+	<td>421</td>
+	<td>51,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl55_charge_1">
+	<td>56</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AJ025RXH3BC1</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>수입</td>
+	<td>7,200</td>
+	<td>6.201</td>
+	<td>235.1</td>
+	<td>425</td>
+	<td>52,000</td>
+	<td>1</td>
+	<td>1:4</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl56_charge_1">
+	<td>57</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AJ030MXHNBC1</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>9,200</td>
+	<td>6.253</td>
+	<td>298</td>
+	<td>538</td>
+	<td>66,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl57_charge_1">
+	<td>58</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AJ030RXH4BC1</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>수입</td>
+	<td>9,200</td>
+	<td>6.256</td>
+	<td>297.8</td>
+	<td>538</td>
+	<td>66,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl58_charge_1">
+	<td>59</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AJ040MXHNBC1</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>11,000</td>
+	<td>5.882</td>
+	<td>378.6</td>
+	<td>684</td>
+	<td>84,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl59_charge_1">
+	<td>60</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AJ050MXHNBC1</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>14,500</td>
+	<td>5.678</td>
+	<td>517.1</td>
+	<td>934</td>
+	<td>114,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl60_charge_1">
+	<td>61</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AJ060MXHNBC1</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>17,000</td>
+	<td>5.157</td>
+	<td>667.5</td>
+	<td>1,206</td>
+	<td>148,000</td>
+	<td>2</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl61_charge_1">
+	<td>62</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td> AJ040RXH4BC1</td>
+	<td>한국냉동공조시험연구원(화성) </td>
+	<td>국산</td>
+	<td>11,000</td>
+	<td>5.692</td>
+	<td>391.3</td>
+	<td>707</td>
+	<td>86,000</td>
+	<td>1</td>
+	<td>1:5</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl62_charge_1">
+	<td>63</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AM040FXMDBC1</td>
+	<td>한국냉동공조시험연구원(안산)  </td>
+	<td>국산</td>
+	<td>11,000</td>
+	<td>6.034</td>
+	<td>369.1</td>
+	<td>667</td>
+	<td>82,000</td>
+	<td>1</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl63_charge_1">
+	<td>64</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AM050FXMDBC1</td>
+	<td>한국냉동공조시험연구원(안산)  </td>
+	<td>국산</td>
+	<td>14,500</td>
+	<td>5.443</td>
+	<td>539.3</td>
+	<td>975</td>
+	<td>119,000</td>
+	<td>2</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl64_charge_1">
+	<td>65</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AM050TXMRBC1</td>
+	<td>한국냉동공조시험연구원(안산)  </td>
+	<td>국산</td>
+	<td>14,500</td>
+	<td>5.416</td>
+	<td>542.1</td>
+	<td>979</td>
+	<td>120,000</td>
+	<td>2</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+                    <tr id="list_RT_ctl65_charge_1">
+	<td>66</td>
+	<td>삼성전자(주)</td>
+	<td>2026-11-01</td>
+	<td>AM060TXMDBC1</td>
+	<td>한국냉동공조시험연구원(안산)  </td>
+	<td>국산</td>
+	<td>16,000</td>
+	<td>5.418</td>
+	<td>598</td>
+	<td>1,080</td>
+	<td>132,000</td>
+	<td>2</td>
+	<td>1:6</td>
+	<td>구현</td>
+</tr>
+
+
+                
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>
