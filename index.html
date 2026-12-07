@@ -260,6 +260,18 @@ window.addEventListener('load',()=>dash._load());
   .dc-ad .n { font-size: 12.5px; font-weight: 600; line-height: 1.35; margin-top: 2px; }
   .dc-ad .m { font-size: 11.5px; color: var(--color-fg-muted); }
   .dc-adx { margin-top: 8px; font-size: 13px; line-height: 1.6; background: var(--color-panel); border-radius: 8px; padding: 8px 10px; }
+  .dc-alt { margin-top: 8px; text-align: right; }
+  .dc-alts { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; margin-top: 6px; text-align: left; }
+  .dc-am { display: flex; gap: 8px; align-items: center; border: 1px solid var(--color-border-line); border-radius: 10px; background: #fff; padding: 6px 8px; font: inherit; font-size: 12.5px; cursor: pointer; text-align: left; color: var(--color-fg); }
+  .dc-am.on { border: 2px solid var(--dc-red); }
+  .dc-am img { width: 44px; height: 44px; object-fit: contain; flex: none; }
+  .dc-am i { font-style: normal; font-size: 11px; color: var(--dc-red); font-weight: 600; }
+  .dc-am i.g { color: var(--color-fg-muted); }
+  .dc-svc { list-style: none; margin: 0 0 8px; padding: 0; }
+  .dc-svc li { border-top: 1px solid #f0f0f0; padding: 6px 0; font-size: 13.5px; line-height: 1.5; }
+  .dc-svc li:first-child { border-top: 0; }
+  .dc-svc li div { font-size: 12.5px; color: var(--color-fg-muted); }
+  .dc-ty { display: inline-block; font-size: 11px; margin-left: 6px; padding: 0 6px; border-radius: 4px; background: var(--color-panel); color: var(--color-fg-muted); vertical-align: 1px; }
   .dc-foot { font-size: 12px; color: var(--color-fg-muted); margin-top: 12px; line-height: 1.6; }
   @media (min-width: 900px) {
     .dc-dv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
@@ -1853,7 +1865,7 @@ window.IGXL = (() => {
   const E = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const IMG = (u, alt) => u ? '<img src="' + E(u) + '" alt="' + E(alt || '') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">' : '<img alt="" style="visibility:hidden">';
   const ss = { get: (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} } };
-  let G = null; const S = { c: 0, mode: 'buy', g: '', view: 'list', x: null, diff: true, add: '' };
+  let G = null; const S = { c: 0, mode: 'buy', g: '', view: 'list', x: null, diff: true, add: '', alt: '', pick: false };
   try { const o = JSON.parse(ss.get('dcState') || '{}'); if (o.c != null) S.c = o.c; if (o.mode) S.mode = o.mode; if (o.g) S.g = o.g; } catch (e) {}
   const save = () => ss.set('dcState', JSON.stringify({ c: S.c, mode: S.mode, g: S.g }));
   const cat = () => G.cats[S.c] || G.cats[0];
@@ -1900,17 +1912,23 @@ window.IGXL = (() => {
     if (!show.length) h += '<tr><td colspan="3" class="k" style="text-align:center">다른 점이 없어요</td></tr>';
     return h + '</tbody></table>';
   }
+  const LG = (u) => !u ? '' : /^https?:/.test(u) ? u : 'https://www.lge.co.kr' + (u[0] === '/' ? '' : '/') + u;
   function careBox(m) {
-    const c = G.care[m]; if (!c || (!c.it && !c.items.length && !c.vid && !c.url)) return '';
-    let h = '<div class="dc-box"><p class="dc-bt">구독하면 받는 케어</p>';
-    const tags = [...new Set([c.it, ...c.items].filter((t) => t && t !== '케어서비스'))];
-    if (tags.length) h += '<div class="dc-tags">' + tags.map((t) => '<span>' + E(t) + '</span>').join('') + '</div>';
-    if (c.vid) h += '<video class="dc-vid" controls playsinline preload="none"' + (c.vid.poster ? ' poster="' + E(c.vid.poster) + '"' : '') + ' src="' + E(c.vid.src) + '"></video>';
+    const c = G.care[m]; if (!c || (!c.it && !(c.items || []).length && !(c.svc || []).length && !c.vid && !c.url)) return '';
+    let h = '<div class="dc-box"><p class="dc-bt">구독하면 받는 케어 <span class="ig-note" style="font-weight:400">' + E(m) + '</span></p>';
+    if ((c.svc || []).length) {
+      h += '<ul class="dc-svc">' + c.svc.map(([ty, nm, ds]) => '<li><b>' + E(String(nm).replace(/\s*·$/, '')) + '</b>' + (ty ? '<span class="dc-ty">' + E(ty) + '</span>' : '') + (ds ? '<div>' + E(ds) + '</div>' : '') + '</li>').join('') + '</ul>';
+    } else {
+      const tags = [...new Set([c.it, ...(c.items || [])].filter((t) => t && t !== '케어서비스'))];
+      if (tags.length) h += '<div class="dc-tags">' + tags.map((t) => '<span>' + E(t) + '</span>').join('') + '</div>';
+      if (c.gen && (tags.length || c.vid)) h += '<p class="ig-note" style="margin:0 0 6px">제품군 공통 케어 안내예요. 모델·요금제에 따라 다를 수 있어요.</p>';
+    }
+    if (c.vid) h += '<video class="dc-vid" controls playsinline preload="none"' + (c.vid.poster ? ' poster="' + E(LG(c.vid.poster)) + '"' : '') + ' src="' + E(LG(c.vid.src)) + '"></video>';
     if (c.url) h += '<a class="dc-link" href="' + E(c.url) + '" target="_blank" rel="noopener noreferrer">케어 서비스 자세히 보기 ›</a>';
     return h + '</div>';
   }
   function addsBox() {
-    const cn = cat().name, A = (G.adds || []).filter((a) => a.ms.length && cn.indexOf(a.g) < 0 && !(a.g === '스타일러' && cn === '의류관리기') && !(a.g === '로봇청소기' && cn === '청소기'));
+    const cn = cat().name, A = (G.adds || []).filter((a) => a.ms.length && cn.indexOf(a.g) < 0 && !(a.g === '얼음정수기' && cn === '정수기') && !(a.g === '스타일러' && cn === '의류관리기') && !(a.g === '로봇청소기' && cn === '청소기'));
     if (!A.length) return '';
     let h = '<div class="dc-box"><p class="dc-bt">같이 쓰면 좋은 제품</p><div class="dc-adds">';
     A.forEach((a) => { const m = a.ms[0]; h += '<div class="dc-ad' + (S.add === m ? ' on' : '') + '" role="button" tabindex="0" data-add="' + E(m) + '">' + IMG(imgOf(m), m) + '<div class="g">' + E(a.g) + '</div><div class="n">' + E(nameOf(m) || m) + '</div><div class="m">' + E(short(m)) + '</div></div>'; });
@@ -1922,13 +1940,20 @@ window.IGXL = (() => {
     }
     return h + '</div>';
   }
+  function altPick(x, st) {
+    const A = (x.alts || []).filter((a) => a[0]); if (A.length < 2) return '';
+    let h = '<div class="dc-alt"><button type="button" class="dc-chip' + (S.pick ? ' on' : '') + '" data-pick="1">추천 모델 바꾸기 ' + (S.pick ? '▴' : '▾') + '</button>';
+    if (S.pick) h += '<div class="dc-alts">' + A.map(([m, rec]) => '<button type="button" class="dc-am' + (m === st ? ' on' : '') + '" data-alt="' + E(m) + '">' + IMG(imgOf(m), m) + '<span><b>' + E(m) + '</b>' + (rec ? ' <i>★ 이번 주 추천</i>' : '') + (m === x.st ? ' <i class="g">기본 추천</i>' : '') + '<br>' + E(nameOf(m)) + '</span></button>').join('') + '</div>';
+    return h + '</div>';
+  }
   function detailView() {
-    const x = S.x, st = x.st;
+    const x0 = S.x, st = S.alt || x0.st, dk = (G.df || {})[x0.m + '|' + st];
+    const x = st === x0.st ? x0 : Object.assign({}, x0, { st, same: st === x0.m, pos: dk ? dk[0] : [], neg: dk ? dk[1] : [] });
     let h = '<button type="button" class="dc-back" data-back="1">‹ 순위로 돌아가기</button><div class="dc-dv"><div>';
     h += '<div class="dc-vs"><div class="dc-cd"><span class="dc-lab">닷컴 모델</span>' + IMG(x.img, x.n) + '<div class="m">' + E(x.m) + '</div><div class="u">' + E(x.n) + '<br>' + E(sub(x)) + '</div></div><div class="dc-vsm">VS</div>';
     if (st) h += '<div class="dc-cd st"><span class="dc-lab">' + (x.same ? '매장 같은 모델' : '추천 모델') + '</span>' + IMG(imgOf(st), st) + '<div class="m">' + E(st) + '</div><div class="u">' + E(nameOf(st)) + '</div></div>';
     else h += '<div class="dc-cd"><span class="dc-lab">추천 모델</span><div class="u" style="margin-top:40px">매장에서 비슷한 모델로<br>상담해 드려요</div></div>';
-    h += '</div>';
+    h += '</div>' + altPick(x0, st);
     if (x.same) h += '<div class="dc-same">✓ 보신 모델을 매장에서도 똑같이 만나 보실 수 있어요</div>';
     if (st && !x.same && x.pos.length) h += '<div class="dc-box"><p class="dc-bt">추천 모델은 이런 점이 달라요</p><ul class="dc-pos">' + x.pos.map(posLi).join('') + '</ul></div>';
     if (st && !x.same && x.neg.length) h += '<div class="dc-box"><p class="dc-bt" style="font-size:13.5px;color:var(--color-fg-muted)">참고로 알아 두세요</p><ul class="dc-pos neg">' + x.neg.map(posLi).join('') + '</ul></div>';
@@ -1946,7 +1971,9 @@ window.IGXL = (() => {
     if (t.dataset.c != null) { S.c = +t.dataset.c; S.g = ''; save(); render(); return; }
     if (t.dataset.mode) { S.mode = t.dataset.mode; S.g = ''; save(); render(); return; }
     if (t.dataset.g != null) { S.g = t.dataset.g; save(); render(); return; }
-    if (t.dataset.i != null) { S.x = list()[+t.dataset.i]; S.view = 'detail'; S.add = ''; try { history.pushState({ dc: 1 }, ''); } catch (er) {} render(); top(); return; }
+    if (t.dataset.pick) { S.pick = !S.pick; render(); return; }
+    if (t.dataset.alt != null) { S.alt = t.dataset.alt === S.x.st ? '' : t.dataset.alt; S.pick = false; render(); return; }
+    if (t.dataset.i != null) { S.x = list()[+t.dataset.i]; S.view = 'detail'; S.add = ''; S.alt = ''; S.pick = false; try { history.pushState({ dc: 1 }, ''); } catch (er) {} render(); top(); return; }
     if (t.dataset.back) { if (history.state && history.state.dc) history.back(); else { S.view = 'list'; render(); } return; }
     if (t.dataset.diff != null) { S.diff = t.dataset.diff === '1'; render(); return; }
     if (t.dataset.add != null) { S.add = S.add === t.dataset.add ? '' : t.dataset.add; render(); }

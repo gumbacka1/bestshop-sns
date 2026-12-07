@@ -58,6 +58,11 @@ if CF.exists():
 sp = {m: {k: v for k, v in (src['sp'].get(m) or {}).items() if not DROP.search(k)} for m in used}
 mi = {m: {'n': src['mi'][m]['n'], 'img': src['mi'][m]['img'], 'c': src['mi'][m]['c']} for m in used if m in src['mi']}
 df = {k: v for k, v in (src.get('df') or {}).items() if k.split('|')[0] in used}
+for m, c in care.items():
+    if '/m/category/' in (c.get('url') or ''):
+        c['url'] = ''   # 분류 목록 페이지는 모델과 안 맞아서 빼기
+    if not c.get('svc'):
+        c['gen'] = 1    # 제품군 공통 케어(모델별로 다를 수 있음)
 out = {'updated': src['updated'], 'basis': basis, 'cats': cats, 'mi': mi, 'sp': sp, 'care': care, 'adds': adds, 'df': df}
 txt = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
 bad = re.findall(r'.{20}(?:\d[\d,]{2,}원|\d+만\s?원|"(?:price|orig|max|결제가|구독월)").{10}', txt)
