@@ -59,7 +59,8 @@ if CF.exists():
             care[m] = {'it': '', 'items': [], 'url': 'https://www.lge.co.kr' + r['url'], 'tit': r.get('tit', ''),
                        'svc': r.get('items') or [], 'vid': ({'src': r['vid'], 'poster': r.get('poster', '')} if r.get('vid') else None)}
 sp = {m: {k: v for k, v in (src['sp'].get(m) or {}).items() if not DROP.search(k)} for m in used}
-mi = {m: {'n': src['mi'][m]['n'], 'img': src['mi'][m]['img'], 'c': src['mi'][m]['c']} for m in used if m in src['mi']}
+REFURB = re.compile(r'^\s*\[[^\]]*등급제품\]\s*')   # 리퍼비시(-r1) 페이지 이름 앞말 빼기
+mi = {m: {'n': REFURB.sub('', src['mi'][m]['n'] or ''), 'img': src['mi'][m]['img'], 'c': src['mi'][m]['c']} for m in used if m in src['mi']}
 df = {k: v for k, v in (src.get('df') or {}).items() if k.split('|')[0] in used}
 for m, c in care.items():
     if '/m/category/' in (c.get('url') or ''):
