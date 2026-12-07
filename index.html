@@ -1905,13 +1905,19 @@ window.IGXL = (() => {
   const foot = () => '<p class="dc-foot">· 엘지닷컴 순위는 ' + E(G.updated) + ' 기준이에요. 추천 모델은 ' + E(G.basis || '매장 운영 모델') + '이에요.<br>· 사양은 엘지닷컴 표기 기준이고, 매장 상황에 따라 모델이 달라질 수 있어요.</p>';
   function posLi(t) { const k = t.indexOf(' (닷컴 모델'); return '<li>' + (k > 0 ? E(t.slice(0, k)) + ' <small>' + E(t.slice(k + 1).replace(/^\(|\)$/g, '')) + '</small>' : E(t)) + '</li>'; }
   const norm = (v) => String(v || '').replace(/\s+/g, '').toLowerCase();
-  function cmpTable(a, b) {
+  function cmpTable(a, b, same) {
     const A = G.sp[a] || {}, B = b ? (G.sp[b] || {}) : {}, keys = [...new Set([...Object.keys(A), ...Object.keys(B)])];
     const rows = keys.map((k) => ({ k, a: A[k] || '-', b: B[k] || '-', df: !!b && norm(A[k]) !== norm(B[k]) }));
     const show = S.diff && b ? rows.filter((r) => r.df) : rows;
     if (!keys.length) return '<p class="ig-note">엘지닷컴에 사양표가 없어요</p>';
-    let h = '<table class="dc-cmp"><colgroup><col style="width:30%"><col style="width:35%"><col style="width:35%"></colgroup><thead><tr><th>항목</th><th>닷컴 모델</th><th>' + (b ? '추천 모델' : '-') + '</th></tr></thead><tbody>';
-    show.forEach((r) => { h += '<tr' + (r.df && !S.diff ? ' class="df"' : '') + '><td class="k">' + E(r.k) + '</td><td>' + E(r.a) + '</td><td>' + E(b ? r.b : '-') + '</td></tr>'; });
+    if (!b) {
+      // 같은 모델이거나 추천 모델이 없을 때: 한 칸으로
+      let h1 = '<table class="dc-cmp"><colgroup><col style="width:38%"><col style="width:62%"></colgroup><thead><tr><th>항목</th><th>' + (same ? '닷컴 모델 = 매장 모델' : '닷컴 모델') + '</th></tr></thead><tbody>';
+      rows.forEach((r) => { h1 += '<tr><td class="k">' + E(r.k) + '</td><td>' + E(r.a) + '</td></tr>'; });
+      return h1 + '</tbody></table>';
+    }
+    let h = '<table class="dc-cmp"><colgroup><col style="width:30%"><col style="width:35%"><col style="width:35%"></colgroup><thead><tr><th>항목</th><th>닷컴 모델</th><th>추천 모델</th></tr></thead><tbody>';
+    show.forEach((r) => { h += '<tr' + (r.df && !S.diff ? ' class="df"' : '') + '><td class="k">' + E(r.k) + '</td><td>' + E(r.a) + '</td><td>' + E(r.b) + '</td></tr>'; });
     if (!show.length) h += '<tr><td colspan="3" class="k" style="text-align:center">다른 점이 없어요</td></tr>';
     return h + '</tbody></table>';
   }
@@ -1971,7 +1977,7 @@ window.IGXL = (() => {
     if (st && !x.same && x.neg.length) h += '<div class="dc-box"><p class="dc-bt" style="font-size:13.5px;color:var(--color-fg-muted)">참고로 알아 두세요</p><ul class="dc-pos neg">' + x.neg.map(posLi).join('') + '</ul></div>';
     h += careBox(st || x.m);
     h += '</div><div>';
-    h += '<div class="dc-box" style="margin-top:0"><p class="dc-bt" style="display:flex;align-items:center;justify-content:space-between;gap:6px">한눈에 비교' + (st && !x.same ? '<span class="dc-seg"><button type="button" data-diff="0" class="' + (S.diff ? '' : 'on') + '">전체</button><button type="button" data-diff="1" class="' + (S.diff ? 'on' : '') + '">다른 점만</button></span>' : '') + '</p>' + cmpTable(x.m, x.same ? null : st) + '</div>';
+    h += '<div class="dc-box" style="margin-top:0"><p class="dc-bt" style="display:flex;align-items:center;justify-content:space-between;gap:6px">한눈에 비교' + (st && !x.same ? '<span class="dc-seg"><button type="button" data-diff="0" class="' + (S.diff ? '' : 'on') + '">전체</button><button type="button" data-diff="1" class="' + (S.diff ? 'on' : '') + '">다른 점만</button></span>' : '') + '</p>' + cmpTable(x.m, x.same ? null : st, !!x.same) + '</div>';
     h += addsBox();
     h += '</div></div>' + foot();
     app.innerHTML = h;
