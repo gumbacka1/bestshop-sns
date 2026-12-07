@@ -33,13 +33,28 @@ for dc in D['cats']:
             for y in L:
                 base = {k: y.get(k, '') for k in ('m', 'n', 'sz', 'gr', 'rel', 'img', 'url', 'r')} | {'only': bool(y.get('only'))}
                 o = old.get(y['m'])
+                if o and o.get('auto'): o = None   # 자동 추천은 매일 다시 고름
                 if o:
                     base |= {k: o[k] for k in ('st', 'same', 'alts', 'pos', 'neg')}
                 elif y['m'] in store:
                     base |= {'st': y['m'], 'same': True, 'alts': [[y['m'], 0]], 'pos': [], 'neg': []}
                 else:
-                    near = sorted((p for p in pool if p.get('st') and not p.get('same')), key=lambda p: (p.get('gr') != y.get('gr'), abs(num(p['sz']) - num(y.get('sz')))))
-                    base |= {'st': near[0]['st'], 'alts': near[0]['alts'], 'same': False, 'pos': [], 'neg': []} if near else {'st': '', 'same': False, 'alts': [], 'pos': [], 'neg': []}
+                    # 1) 매장 모델 중 모델명 앞부분이 가장 길게 같은 것(색상·연식 끝 글자만 다른 같은 계열, 예: OLED42C6ENA → OLED42C6KNA)
+                    def pre(a, b):
+                        n = 0
+                        while n < min(len(a), len(b)) and a[n] == b[n]: n += 1
+                        return n
+                    best = max(store, key=lambda m: pre(m, y['m']), default='')
+                    if best and pre(best, y['m']) >= max(6, len(y['m']) - 4):
+                        alts = [[best, 0]] + [a for p in pool for a in (p.get('alts') or []) if a[0] != best and pre(a[0], best) >= 6][:9]
+                        base |= {'st': best, 'same': False, 'alts': alts, 'pos': [], 'neg': [], 'auto': 1}
+                    else:
+                        # 2) 같은 분류(g)·같은 등급·가까운 용량의 기존 닷컴 모델 추천을 빌려 씀
+                        same_g = [old[x['m']] for x in L if x['m'] in old and not old[x['m']].get('auto')]
+                        cand = [p for p in (same_g or pool) if p.get('st') and not p.get('same')]
+                        near = sorted(cand, key=lambda p: (p.get('gr') != y.get('gr'), abs(num(p['sz']) - num(y.get('sz')))))
+                        base |= ({'st': near[0]['st'], 'alts': near[0]['alts'], 'same': False, 'pos': [], 'neg': [], 'auto': 1} if near
+                                 else {'st': '', 'same': False, 'alts': [], 'pos': [], 'neg': [], 'auto': 1})
                     new_models.append((y['m'], y.get('url', '')))
                 rows.append(base)
             c[md][g] = rows
