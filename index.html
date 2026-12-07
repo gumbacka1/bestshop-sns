@@ -1919,6 +1919,7 @@ window.IGXL = (() => {
   function careBox(m) {
     const c = G.care[m]; if (!c || (!c.it && !(c.items || []).length && !(c.svc || []).length && !c.vid && !c.url)) return '';
     let h = '<div class="dc-box"><p class="dc-bt">구독하면 받는 케어 <span class="ig-note" style="font-weight:400">' + E(m) + '</span></p>';
+    if (c.vid) h += '<video class="dc-vid" controls playsinline preload="none"' + (c.vid.poster ? ' poster="' + E(LG(c.vid.poster)) + '"' : '') + ' src="' + E(LG(c.vid.src)) + '"></video><div style="height:8px"></div>';
     if ((c.svc || []).length) {
       h += '<ul class="dc-svc">' + c.svc.map(([ty, nm, ds]) => '<li><b>' + E(String(nm).replace(/\s*·$/, '')) + '</b>' + (ty ? '<span class="dc-ty">' + E(ty) + '</span>' : '') + (ds ? '<div>' + E(ds) + '</div>' : '') + '</li>').join('') + '</ul>';
     } else {
@@ -1926,7 +1927,6 @@ window.IGXL = (() => {
       if (tags.length) h += '<div class="dc-tags">' + tags.map((t) => '<span>' + E(t) + '</span>').join('') + '</div>';
       if (c.gen && (tags.length || c.vid)) h += '<p class="ig-note" style="margin:0 0 6px">제품군 공통 케어 안내예요. 모델·요금제에 따라 다를 수 있어요.</p>';
     }
-    if (c.vid) h += '<video class="dc-vid" controls playsinline preload="none"' + (c.vid.poster ? ' poster="' + E(LG(c.vid.poster)) + '"' : '') + ' src="' + E(LG(c.vid.src)) + '"></video>';
     if (c.url) h += '<a class="dc-link" href="' + E(c.url) + '" target="_blank" rel="noopener noreferrer">케어 서비스 자세히 보기 ›</a>';
     return h + '</div>';
   }
