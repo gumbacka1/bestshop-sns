@@ -308,9 +308,18 @@ window.addEventListener('load',()=>dash._load());
   .ec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .ec-b { border: 1px solid var(--color-border-line); background: #fff; border-radius: 10px; font: inherit; font-size: 14px; padding: 9px 4px; cursor: pointer; color: var(--color-fg); word-break: keep-all; }
   .ec-b.on { border: 2px solid var(--ec-red); color: var(--ec-red); font-weight: 700; padding: 8px 3px; }
+  .ec-seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--color-border-line); border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+  .ec-seg button { border: 0; border-left: 1px solid var(--color-border-line); background: var(--color-panel); font: inherit; font-size: 13px; padding: 8px 2px; cursor: pointer; color: var(--color-fg); word-break: keep-all; }
+  .ec-seg button:first-child { border-left: 0; }
+  .ec-seg button.on { background: var(--color-fg); color: #fff; font-weight: 600; }
   .ec-sel, .ec-in { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; padding: 9px 10px; border: 1px solid var(--color-border-line); border-radius: 10px; background: #fff; color: var(--color-fg); }
   .ec-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; font-size: 13px; color: var(--color-fg-muted); }
   .ec-row .ec-in { width: 96px; flex: none; text-align: right; }
+  .ec-row .ec-sel { width: auto; flex: none; }
+  .ec-sugs { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+  .ec-sug { text-align: left; border: 1px solid var(--color-border-line); background: #fff; border-radius: 8px; font: inherit; font-size: 13px; padding: 7px 10px; cursor: pointer; color: var(--color-fg); }
+  .ec-sug b { font-weight: 600; }
+  .ec-pick { background: var(--color-panel); border-radius: 8px; padding: 8px 10px; font-size: 13px; margin-top: 6px; line-height: 1.5; }
   .ec-res { border-top: 1px solid var(--color-border-line); margin-top: 16px; padding-top: 14px; }
   .ec-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
   .ec-c { background: var(--color-panel); border-radius: 10px; padding: 10px 12px; }
@@ -329,7 +338,7 @@ window.addEventListener('load',()=>dash._load());
   </style>
   <p class="ec-lock">🔓 관리자 모드에서만 보이는 시험판이에요</p>
   <h2 class="ig-h" style="margin-bottom:2px">전기요금 비교 계산기</h2>
-  <p class="dc-sub">지금 쓰는 제품을 새 제품으로 바꾸면 전기요금이 얼마나 줄어드는지 계산해요</p>
+  <p class="dc-sub">지금 쓰는 제품과 새 제품의 전기요금을 한국에너지공단에 신고된 라벨 값으로 비교해요</p>
   <div id="ec-app"><p class="ig-note">계산기를 불러오는 중…</p></div>
   </section>
 
@@ -2059,126 +2068,206 @@ window.IGXL = (() => {
 })();
 </script>
 <script>
-/* ⚡ 전기요금 비교 계산기 — 관리자 모드 전용 시험판 (261207) */
+/* ⚡ 전기요금 비교 계산기 — 관리자 모드 전용 시험판 (261207)
+   지금 제품 값: data/energy_ref.json · energy_models.json (한국에너지공단 효율등급 신고제품 목록, scripts/energy_build.py) */
 (() => {
   const app = document.getElementById('ec-app'), tab = document.getElementById('ec-tab');
   if (!app || !tab) return;
-  /* 한전 주택용 저압 요금표 (2023-11-09 적용, 2026년 12월 현재 유지) + 기후환경요금 9원 + 연료비조정 +5원 (26년 4분기) */
-  const R = { base: [910, 1600, 7300], unit: [120.0, 214.6, 307.3], other: [200, 400], summer: [300, 450], clim: 9, fuel: 5 };
-  const bill = (k, summer) => {
-    k = Math.max(0, k); const [t1, t2] = summer ? R.summer : R.other;
+  /* 한전 주택용 저압 요금표 (2023-11-09 적용, 2026년 12월 현재 유지) + 기후환경요금 9원 + 연료비조정 +5원 (26년 4분기) + 부가세 10% + 전력기금 2.7%
+     검산: 여름 450kWh 85,740원 · 451kWh 92,530원 (26년 7월 한전 요금표 기준 보도 값과 일치) */
+  const R = { base: [910, 1600, 7300], unit: [120.0, 214.6, 307.3], tier: [200, 400], clim: 9, fuel: 5, fund: 0.027 };
+  const bill = (k) => {
+    k = Math.max(0, k); const [t1, t2] = R.tier;
     const base = k <= t1 ? R.base[0] : k <= t2 ? R.base[1] : R.base[2];
     const e = Math.min(k, t1) * R.unit[0] + Math.max(0, Math.min(k, t2) - t1) * R.unit[1] + Math.max(0, k - t2) * R.unit[2];
     const sub = base + e + k * (R.clim + R.fuel);
-    return sub + Math.round(sub * 0.1) + Math.floor(sub * 0.037 / 10) * 10;
+    return sub + Math.round(sub * 0.1) + Math.floor(sub * R.fund / 10) * 10;
   };
-  /* 오래된 제품 소비전력 = 새 제품 × 배수 (추정값) */
-  const AGE = [['5~10년', 0], ['10~15년', 1], ['15년 이상', 2]];
   const CAT = {
-    fr: { name: '냉장고', c: '냉장고', f: [1.2, 1.4, 1.7] },
-    kc: { name: '김치냉장고', c: '김치냉장고', f: [1.2, 1.4, 1.7] },
-    ac: { name: '에어컨', c: '에어컨', f: [1.3, 1.6, 2.0] }
+    fr: { name: '냉장고', src: ['냉장고'], band: 4, conv: 1.6, until: '2018년 3월' },
+    kc: { name: '김치냉장고', src: ['김치냉장고'], band: 2, conv: 1.3, until: '2017년 6월' },
+    dw: { name: '드럼세탁기', src: ['세탁기', '세탁 건조기'], band: 2, wk: 4, act: '세탁' },
+    tw: { name: '통돌이', src: ['세탁기'], band: 2, wk: 4, act: '세탁' },
+    dr: { name: '건조기', src: ['의류건조기', '세탁 건조기'], band: 2, wk: 3, act: '건조' },
+    ac: { name: '에어컨', hold: true }
   };
-  const S = { cat: 'fr', age: 1, m: '', home: 300, own: '', hrs: 8, mon: 3, sub: '' };
-  let M = null, DP = {};
-  const num = (s) => { const v = parseFloat(String(s || '').replace(/,/g, '')); return isFinite(v) ? v : null; };
+  const MODES = [['year', '구입 연도'], ['model', '모델명'], ['own', '직접 입력'], ['none', '없음']];
+  const S = { cat: 'fr', mode: 'year', year: {}, band: {}, q: '', old: null, own: '', ownOld: false, m: '', home: 300, wk: {}, sub: '' };
+  let G = null, REF = null, MODELS = null, MLOAD = false, NEW = {};
+  const num = (s) => { const v = parseFloat(String(s == null ? '' : s).replace(/,/g, '')); return isFinite(v) ? v : null; };
   const won = (v) => Math.round(v).toLocaleString('ko-KR') + '원';
   const man = (v) => v >= 10000 ? (Math.round(v / 1000) / 10).toLocaleString('ko-KR') + '만 원' : won(v);
+  const f1 = (v) => (Math.round(v * 10) / 10).toLocaleString('ko-KR');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const rc = () => REF.cats[S.cat];
+  const cyc = () => !!(rc() && rc().cyc);
+  const wk = () => { const v = num(S.wk[S.cat]); return v && v > 0 ? v : CAT[S.cat].wk; };
+  const perMonth = (v) => cyc() ? v / 1000 * wk() * 52 / 12 : v;
+  const unitTxt = (v) => cyc() ? '1회 ' + Math.round(v).toLocaleString('ko-KR') + 'Wh' : '월 ' + f1(v) + 'kWh';
 
-  function prep(g) {
-    M = { fr: [], kc: [], ac: [] }; DP = g.dp || {};
-    Object.entries(g.mi || {}).forEach(([m, v]) => {
-      const sp = (g.sp || {})[m] || {};
-      const key = Object.keys(CAT).find((k) => CAT[k].c === v.c); if (!key) return;
-      const gr = sp['에너지 소비효율등급'] || sp['에너지 소비효율 등급'] || '';
-      if (key === 'ac') {
-        const w = num(String(sp['냉방소비전력(정격/최소)(W)'] || '').split('/')[0]); if (!w) return;
-        M.ac.push({ m, n: v.n, gr, w });
-      } else {
-        const k = num(sp['소비전력 (kWh/월)']); if (!k) return;
-        M[key].push({ m, n: v.n, gr, k });
-      }
+  function prep() {
+    NEW = {};
+    Object.keys(CAT).forEach((c) => {
+      if (CAT[c].hold) return;
+      const out = [], lg = (REF.cats[c] || {}).lg || {};
+      Object.entries(G.mi || {}).forEach(([m, v]) => {
+        if (CAT[c].src.indexOf(v.c) < 0) return;
+        const sp = (G.sp || {})[m] || {};
+        if (c === 'fr' || c === 'kc') {
+          const k = num(sp['소비전력 (kWh/월)']); if (!k) return;
+          out.push({ m, n: v.n, v: k, gr: sp['에너지 소비효율등급'] || sp['에너지 소비효율 등급'] || '', cap: num(sp['전체 용량 (L)']), from: 'label' });
+        } else {
+          const r = lg[m.toUpperCase()]; if (!r) return;
+          out.push({ m, n: v.n, v: r[1], gr: r[2] ? r[2] + '등급' : '', cap: r[0], from: 'eep' });
+        }
+      });
+      out.sort((a, b) => a.n.localeCompare(b.n, 'ko') || a.m.localeCompare(b.m));
+      NEW[c] = out;
     });
-    Object.values(M).forEach((a) => a.sort((x, y) => x.n.localeCompare(y.n, 'ko') || x.m.localeCompare(y.m)));
   }
+  const years = () => Object.keys(rc().years);
+  const curYear = () => { const ys = years(); if (!S.year[S.cat]) { const want = String(new Date().getFullYear() - 13); S.year[S.cat] = ys.indexOf(want) >= 0 ? want : ys[0]; } return S.year[S.cat]; };
+  const curBand = () => { if (S.band[S.cat] == null) S.band[S.cat] = Math.min(CAT[S.cat].band, rc().bands.length - 1); return S.band[S.cat]; };
 
-  function calc() {
-    const it = (M[S.cat] || []).find((x) => x.m === S.m); if (!it) return null;
-    const ac = S.cat === 'ac', summer = ac;
-    const nk = ac ? it.w / 1000 * S.hrs * 30 * 0.5 : it.k;
-    const own = num(S.own);
-    const ok = own && own > 0 ? own : nk * CAT[S.cat].f[S.age];
-    const H = Math.max(num(S.home) || 300, ok);
-    const rest = H - ok;
-    const oldWon = bill(H, summer) - bill(rest, summer);
-    const newWon = bill(rest + nk, summer) - bill(rest, summer);
-    const save = Math.max(0, oldWon - newWon);
-    const months = ac ? Math.min(12, Math.max(1, S.mon)) : 12;
-    const year = save * months;
-    const dp = DP[it.m]; const subAuto = dp && dp[2] > 0 ? dp[2] : null;
-    const sub = num(S.sub) || subAuto;
-    return { it, ac, nk, ok, own: !!(own && own > 0), oldWon, newWon, save, year, months, sub, subAuto };
+  function oldVal() {
+    const c = CAT[S.cat];
+    if (S.mode === 'none') return { none: true };
+    if (S.mode === 'year') {
+      const y = curYear(), b = curBand(), x = (rc().years[y] || [])[b];
+      if (!x) return { miss: '그 해·용량대는 신고된 모델이 3개가 안 돼 값이 없어요. 가까운 연도나 용량을 골라 주세요.' };
+      return { v: x[1], note: '지금 제품: 에너지공단 신고 자료에서 ' + (+y - 1) + '~' + y + '년에 신고된 ' + rc().bands[b] + ' ' + c.name + ' ' + x[0] + '개 모델의 라벨 중앙값이에요 (가운데 절반은 ' + f1(x[2]) + '~' + f1(x[3]) + (cyc() ? 'Wh' : 'kWh') + ').', tag: y + '년 무렵 평균' };
+    }
+    if (S.mode === 'model') {
+      if (!S.old) return { miss: '모델명을 3글자 이상 넣고 목록에서 골라 주세요. 제품 옆면이나 문 안쪽 스티커에 적혀 있어요.' };
+      return { v: S.old[3], note: '지금 제품: 에너지공단에 ' + S.old[1] + '년 신고된 ' + S.old[0] + '의 라벨 값이에요.', tag: S.old[0], conv: !!S.old[5] };
+    }
+    const o = num(S.own);
+    if (!o || o <= 0) return { miss: '라벨에 적힌 값을 넣어 주세요.' };
+    const k = S.ownOld && c.conv ? c.conv : 1;
+    return { v: o * k, note: '지금 제품: 직접 넣은 라벨 값이에요.', tag: '입력값', conv: k !== 1 };
   }
 
   function render() {
-    if (!M) return;
-    const c = CAT[S.cat], list = M[S.cat];
-    if (S.m && !list.some((x) => x.m === S.m)) S.m = '';
+    if (!G || !REF) return;
+    const c = CAT[S.cat];
     let h = '<p class="ec-q">1. 품목</p><div class="ec-grid">' +
       Object.entries(CAT).map(([k, v]) => '<button type="button" class="ec-b' + (S.cat === k ? ' on' : '') + '" data-cat="' + k + '">' + v.name + '</button>').join('') + '</div>';
-    h += '<p class="ec-q">2. 지금 쓰는 ' + c.name + ' 사용 연수</p><div class="ec-grid">' +
-      AGE.map(([l, i]) => '<button type="button" class="ec-b' + (S.age === i ? ' on' : '') + '" data-age="' + i + '">' + l + '</button>').join('') + '</div>' +
-      '<div class="ec-row"><span>라벨에 적힌 월 소비전력을 알면 입력</span><input class="ec-in" inputmode="decimal" data-f="own" placeholder="kWh" value="' + esc(S.own) + '"></div>';
-    h += '<p class="ec-q">3. 바꿀 매장 모델</p><select class="ec-sel" data-f="m"><option value="">모델을 골라 주세요 (' + list.length + '개)</option>' +
-      list.map((x) => '<option value="' + esc(x.m) + '"' + (S.m === x.m ? ' selected' : '') + '>' + esc(x.m) + ' · ' + esc(x.gr || '등급 정보 없음') + ' · ' + (S.cat === 'ac' ? x.w.toLocaleString('ko-KR') + 'W' : x.k + 'kWh/월') + '</option>').join('') + '</select>';
+    if (c.hold) {
+      app.innerHTML = h + '<div class="ec-res"><p style="font-size:14px;font-weight:600;margin:0 0 6px">에어컨은 보류 중이에요</p><p class="ec-note" style="font-size:13px;margin-top:0">에너지공단 라벨의 계산 방식이 2018년에 바뀌어서, 그 전 에어컨과 지금 에어컨의 숫자를 그대로 비교할 수 없어요. 2013년 이전 제품은 신고 자료도 남아 있지 않아요. 어떻게 넣을지 정한 뒤에 추가할게요.</p></div>';
+      return;
+    }
+    const list = NEW[S.cat] || [], u = rc().unit;
+    if (S.m && !list.some((x) => x.m === S.m)) S.m = '';
+    h += '<p class="ec-q">2. 지금 쓰는 ' + c.name + '</p><div class="ec-seg">' + MODES.map(([k, l]) => '<button type="button" class="' + (S.mode === k ? 'on' : '') + '" data-mode="' + k + '">' + l + '</button>').join('') + '</div>';
+    if (S.mode === 'year') {
+      const y = curYear(), b = curBand();
+      h += '<div class="ec-row" style="margin-top:0"><span>산 해</span><select class="ec-sel" data-f="year">' + years().map((x) => '<option' + (x === y ? ' selected' : '') + '>' + x + '</option>').join('') + '</select><span>년쯤</span></div>' +
+        '<div class="ec-grid" style="margin-top:8px">' + rc().bands.map((l, i) => '<button type="button" class="ec-b' + (i === b ? ' on' : '') + '" data-band="' + i + '">' + l + '</button>').join('') + '</div>';
+    } else if (S.mode === 'model') {
+      h += '<input class="ec-in" data-f="q" placeholder="예: R-T756 (3글자 이상)" autocomplete="off" autocapitalize="characters" value="' + esc(S.q) + '"><div id="ec-sug"></div>';
+    } else if (S.mode === 'own') {
+      h += '<div class="ec-row" style="margin-top:0"><span style="flex:1">라벨의 ' + (cyc() ? '1회 소비전력량' : '월간 소비전력량') + '</span><input class="ec-in" inputmode="decimal" data-f="own" value="' + esc(S.own) + '"><span>' + (cyc() ? 'Wh' : 'kWh') + '</span></div>' +
+        (c.conv ? '<label class="ec-row"><input type="checkbox" data-f="ownOld"' + (S.ownOld ? ' checked' : '') + '><span>' + c.until + ' 이전에 나온 제품이에요 (옛 라벨 → 지금 기준으로 맞춤)</span></label>' : '');
+    } else {
+      h += '<p class="ec-note" style="margin-top:0">지금 제품 없이 새 제품의 전기요금만 볼게요.</p>';
+    }
+    h += '<p class="ec-q">3. 바꿀 매장 모델</p>' + (list.length ? '<select class="ec-sel" data-f="m"><option value="">모델을 골라 주세요 (' + list.length + '개)</option>' +
+      list.map((x) => '<option value="' + esc(x.m) + '"' + (S.m === x.m ? ' selected' : '') + '>' + esc(x.m) + (x.cap ? ' · ' + f1(x.cap) + rc().capu : '') + ' · ' + esc(x.gr || '등급 정보 없음') + ' · ' + (cyc() ? Math.round(x.v) + 'Wh/회' : x.v + 'kWh/월') + '</option>').join('') + '</select>'
+      : '<p class="ec-note" style="margin-top:0">매장 운영 모델 중에 값이 확인된 모델이 없어요.</p>');
     h += '<p class="ec-q">4. 우리 집 사용 조건</p><div class="ec-row"><span style="flex:1">한 달 전기 사용량 (모르면 300 그대로)</span><input class="ec-in" inputmode="numeric" data-f="home" value="' + esc(S.home) + '"><span>kWh</span></div>';
-    if (S.cat === 'ac') h += '<div class="ec-row"><span style="flex:1">하루 에어컨 켜는 시간</span><input class="ec-in" inputmode="numeric" data-f="hrs" value="' + esc(S.hrs) + '"><span>시간</span></div>' +
-      '<div class="ec-row"><span style="flex:1">1년 중 에어컨 쓰는 달</span><input class="ec-in" inputmode="numeric" data-f="mon" value="' + esc(S.mon) + '"><span>개월</span></div>';
+    if (cyc()) h += '<div class="ec-row"><span style="flex:1">일주일에 ' + c.act + '하는 횟수</span><input class="ec-in" inputmode="decimal" data-f="wk" value="' + esc(S.wk[S.cat] == null ? c.wk : S.wk[S.cat]) + '"><span>번</span></div>';
     h += '<div id="ec-out"></div>';
-    app.innerHTML = h; out();
+    app.innerHTML = h; sug(); out();
   }
 
-  const subText = (r) => { const mAvg = r.year / 12; return r.sub ? '<br>아낀 전기요금(월 평균 ' + won(mAvg) + ')을 빼면<br>실제 부담은 월 <b>' + won(Math.max(0, r.sub - mAvg)) + '</b>이에요' : '<br><span style="font-size:12.5px;color:var(--color-fg-muted)">구독료를 넣으면 실제 부담이 계산돼요</span>'; };
+  function sug() {
+    const el = document.getElementById('ec-sug'); if (!el) return;
+    if (S.old) { el.innerHTML = '<div class="ec-pick"><b>' + esc(S.old[0]) + '</b> · ' + S.old[1] + '년 신고 · ' + f1(S.old[2]) + rc().capu + ' · ' + unitTxt(S.old[3]) + (S.old[5] ? ' (지금 기준으로 맞춘 값)' : '') + ' <button type="button" class="ec-sug" style="display:inline;padding:2px 8px;margin-left:4px" data-clear="1">다시 찾기</button></div>'; return; }
+    const q = S.q.toUpperCase().replace(/\s/g, '');
+    if (q.length < 3) { el.innerHTML = ''; return; }
+    if (!MODELS) {
+      el.innerHTML = '<p class="ec-note">신고 모델 목록을 불러오는 중…</p>';
+      if (!MLOAD) { MLOAD = true; fetch('data/energy_models.json?v=' + (REF.updated || '')).then((r) => r.json()).then((d) => { MODELS = d.m; sug(); }).catch(() => { MLOAD = false; el.innerHTML = '<p class="ec-note">목록을 불러오지 못했어요. 잠시 뒤 다시 해 주세요.</p>'; }); }
+      return;
+    }
+    const all = MODELS[S.cat] || [], a = [], b = [];
+    for (let i = 0; i < all.length && a.length < 8; i++) { const m = all[i][0]; if (m.indexOf(q) === 0) a.push(all[i]); else if (b.length < 8 && m.indexOf(q) > 0) b.push(all[i]); }
+    const hit = a.concat(b).slice(0, 8);
+    el.innerHTML = hit.length ? '<div class="ec-sugs">' + hit.map((x) => '<button type="button" class="ec-sug" data-pick="' + esc(x[0]) + '"><b>' + esc(x[0]) + '</b> · ' + x[1] + '년 · ' + f1(x[2]) + rc().capu + ' · ' + unitTxt(x[3]) + '</button>').join('') + '</div>'
+      : '<p class="ec-note">신고 목록에 없는 모델이에요. 글자를 줄여 보거나 "구입 연도"로 골라 주세요.</p>';
+  }
+
+  function calc() {
+    const it = (NEW[S.cat] || []).find((x) => x.m === S.m); if (!it) return null;
+    const o = oldVal(); if (o.miss) return { miss: o.miss };
+    const nk = perMonth(it.v), home = num(S.home) || 300;
+    const dp = G.dp && G.dp[it.m], subAuto = dp && dp[2] > 0 ? dp[2] : null, sub = num(S.sub) || subAuto;
+    if (o.none) return { it, none: true, nk, newWon: bill(home + nk) - bill(home), sub, subAuto };
+    const ok = perMonth(o.v), H = Math.max(home, ok), rest = H - ok;
+    const oldWon = bill(H) - bill(rest), newWon = bill(rest + nk) - bill(rest), save = oldWon - newWon;
+    return { it, o, nk, ok, oldWon, newWon, save, year: save * 12, sub, subAuto };
+  }
+  const subText = (r) => { const mAvg = r.year / 12; return r.sub ? '<br>아낀 전기요금(월 ' + won(mAvg) + ')을 빼면<br>실제 부담은 월 <b>' + won(Math.max(0, r.sub - mAvg)) + '</b>이에요' : '<br><span style="font-size:12.5px;color:var(--color-fg-muted)">구독료를 넣으면 실제 부담이 계산돼요</span>'; };
+
   function out() {
     const el = document.getElementById('ec-out'); if (!el) return;
-    const r = calc();
-    if (!r) { el.innerHTML = '<p class="ec-note">모델을 고르면 결과가 나와요.</p>'; return; }
-    const it = r.it, per = r.ac ? '여름 한 달' : '한 달';
-    let h = '<div class="ec-res"><p style="margin:0 0 8px;font-size:14px;font-weight:600">' + esc(it.n) + ' <span style="color:var(--color-fg-muted);font-weight:400">' + esc(it.m) + '</span></p>' +
-      '<div class="ec-two"><div class="ec-c"><p class="ec-l">지금 제품 ' + per + '</p><p class="ec-n">' + won(r.oldWon) + '</p><p class="ec-s">약 ' + Math.round(r.ok) + 'kWh' + (r.own ? ' (입력값)' : ' (추정)') + '</p></div>' +
-      '<div class="ec-c new"><p class="ec-l">새 제품 ' + per + '</p><p class="ec-n">' + won(r.newWon) + '</p><p class="ec-s" style="color:#3B6D11">약 ' + Math.round(r.nk) + 'kWh</p></div></div>';
-    if (r.save <= 0) { el.innerHTML = h + '<p class="ec-note">이 조건에서는 전기요금 차이가 거의 없어요. 사용 연수나 모델을 바꿔 보세요.</p></div>'; return; }
-    h += '<div class="ec-sum">' + per + ' <b>' + won(r.save) + '</b> 줄어요<br>' + (r.ac ? '1년(' + r.months + '개월 사용)' : '1년') + '이면 <b>' + man(r.year) + '</b>, 6년이면 <b>' + man(r.year * 6) + '</b> 아껴요</div>';
-    h += '<div class="ec-sub">구독료 6년 기준 월 <input class="ec-in" style="width:96px;display:inline-block;padding:4px 8px;text-align:right" inputmode="numeric" data-f="sub" placeholder="입력" value="' + esc(S.sub || (r.subAuto ? r.subAuto.toLocaleString('ko-KR') : '')) + '">원' +
-      '<span id="ec-subres">' + subText(r) + '</span></div>';
-    h += '<p class="ec-note">· 한전 주택용 요금표(누진제, 기후환경요금·연료비조정·부가세·전력기금 포함) 기준 예상 금액이에요.<br>· 지금 제품 소비전력은 라벨 입력이 없으면 새 제품 기준으로 사용 연수에 따라 추정해요.' +
-      (r.ac ? '<br>· 에어컨은 정격 냉방소비전력의 절반 정도로 돌아간다고 보고, 여름 요금 구간으로 계산해요.' : '') + '<br>· 실제 요금은 사용 습관과 설치 환경에 따라 달라요.</p></div>';
-    el.innerHTML = h;
+    const c = CAT[S.cat], r = calc();
+    if (!r) { el.innerHTML = '<p class="ec-note">바꿀 모델을 고르면 결과가 나와요.</p>'; return; }
+    if (r.miss) { el.innerHTML = '<p class="ec-note">' + r.miss + '</p>'; return; }
+    const it = r.it, uses = cyc() ? ' · 주 ' + f1(wk()) + '번' : '';
+    let h = '<div class="ec-res"><p style="margin:0 0 8px;font-size:14px;font-weight:600">' + esc(it.n) + ' <span style="color:var(--color-fg-muted);font-weight:400">' + esc(it.m) + '</span></p>';
+    const newCard = '<div class="ec-c new"><p class="ec-l">새 제품 한 달</p><p class="ec-n">' + won(r.newWon) + '</p><p class="ec-s" style="color:#3B6D11">' + unitTxt(it.v) + uses + '</p></div>';
+    const notes = [];
+    if (r.none) {
+      h += '<div class="ec-two">' + newCard + '<div class="ec-c"><p class="ec-l">1년이면</p><p class="ec-n">' + man(r.newWon * 12) + '</p><p class="ec-s">한 달 약 ' + f1(r.nk) + 'kWh</p></div></div>';
+      h += '<div class="ec-sum">새로 들이면 전기요금이 한 달 <b>' + won(r.newWon) + '</b>쯤 더 나와요</div>';
+    } else {
+      h += '<div class="ec-two"><div class="ec-c"><p class="ec-l">지금 제품 한 달</p><p class="ec-n">' + won(r.oldWon) + '</p><p class="ec-s">' + unitTxt(r.o.v) + uses + '</p></div>' + newCard + '</div>';
+      if (r.save >= 100) {
+        h += '<div class="ec-sum">한 달 <b>' + won(r.save) + '</b> 줄어요<br>1년이면 <b>' + man(r.year) + '</b>, 6년이면 <b>' + man(r.year * 6) + '</b> 아껴요</div>';
+        h += '<div class="ec-sub">구독료 6년 기준 월 <input class="ec-in" style="width:96px;display:inline-block;padding:4px 8px;text-align:right" inputmode="numeric" data-f="sub" placeholder="입력" value="' + esc(S.sub || (r.subAuto ? r.subAuto.toLocaleString('ko-KR') : '')) + '">원<span id="ec-subres">' + subText(r) + '</span></div>';
+      } else if (r.save > -100) h += '<div class="ec-sum">이 조건에서는 전기요금 차이가 거의 없어요</div>';
+      else h += '<div class="ec-sum">이 조건에서는 새 제품이 한 달 <b>' + won(-r.save) + '</b> 더 나와요 (용량이 더 크면 그럴 수 있어요)</div>';
+      notes.push(r.o.note);
+      if (r.o.conv || (S.mode === 'year' && c.conv)) notes.push(c.until + '까지 신고된 ' + c.name + ' 라벨은 지금보다 숫자가 작게 나오는 방식이라, 같은 모델의 옛 값과 지금 값을 비교해 확인한 배수(×' + c.conv + ')로 지금 기준에 맞췄어요.');
+    }
+    if (S.cat === 'dw' || S.cat === 'tw') notes.push('세탁기 라벨은 2017년 7월에 기준이 바뀌어서, 그 전 제품과는 대략적인 비교예요. 라벨은 1년 210번 세탁 기준이에요.');
+    if (S.cat === 'dr') notes.push('건조기 라벨은 2020년 3월에 생겨서 그 전 제품은 신고 자료가 없어요. 라벨은 1년 160번 건조 기준이에요.');
+    notes.push('새 제품: ' + (it.from === 'label' ? '제품 라벨에 적힌 값(엘지닷컴 스펙)' : '에너지공단에 신고된 라벨 값') + '이에요.');
+    notes.push('전기요금: 한전 주택용 누진 요금표(기후환경요금·연료비조정·부가세·전력기금 포함)로, 우리 집 사용량에서 이 제품만큼 달라지는 금액을 계산했어요.');
+    notes.push('라벨 값은 정해진 시험 조건의 값이라 실제 요금은 사용 습관에 따라 달라요.');
+    el.innerHTML = h + '<p class="ec-note">· ' + notes.join('<br>· ') + '</p></div>';
   }
 
   app.addEventListener('click', (e) => {
     const t = e.target.closest('button'); if (!t) return;
-    if (t.dataset.cat) { S.cat = t.dataset.cat; S.m = ''; S.own = ''; S.sub = ''; render(); }
-    else if (t.dataset.age != null) { S.age = +t.dataset.age; render(); }
+    if (t.dataset.cat) { S.cat = t.dataset.cat; S.m = ''; S.own = ''; S.ownOld = false; S.sub = ''; S.q = ''; S.old = null; render(); }
+    else if (t.dataset.mode) { S.mode = t.dataset.mode; render(); }
+    else if (t.dataset.band != null) { S.band[S.cat] = +t.dataset.band; render(); }
+    else if (t.dataset.pick) { const x = (MODELS[S.cat] || []).find((v) => v[0] === t.dataset.pick); if (x) { S.old = x; sug(); out(); } }
+    else if (t.dataset.clear) { S.old = null; S.q = ''; render(); const q = app.querySelector('[data-f="q"]'); if (q) q.focus(); }
   });
   app.addEventListener('input', (e) => {
-    const f = e.target.dataset.f; if (!f) return;
-    S[f] = e.target.value;
-    if (f === 'm') { S.sub = ''; out(); return; }
-    if (f === 'sub') { const r = calc(), x = document.getElementById('ec-subres'); if (r && x) x.innerHTML = subText(r); return; }
-    if (f === 'hrs' || f === 'mon') S[f] = Math.max(0, num(e.target.value) || 0);
+    const f = e.target.dataset.f; if (!f || e.target.tagName === 'SELECT' || e.target.type === 'checkbox') return;
+    if (f === 'q') { S.q = e.target.value; S.old = null; sug(); out(); return; }
+    if (f === 'wk') S.wk[S.cat] = e.target.value; else S[f] = e.target.value;
+    if (f === 'sub') { const r = calc(), x = document.getElementById('ec-subres'); if (r && !r.miss && !r.none && x) x.innerHTML = subText(r); return; }
     out();
   });
-  app.addEventListener('change', (e) => { if (e.target.dataset.f === 'm') { S.m = e.target.value; S.sub = ''; out(); } });
+  app.addEventListener('change', (e) => {
+    const f = e.target.dataset.f;
+    if (f === 'm') { S.m = e.target.value; S.sub = ''; out(); }
+    else if (f === 'year') { S.year[S.cat] = e.target.value; out(); }
+    else if (f === 'ownOld') { S.ownOld = e.target.checked; out(); }
+  });
 
   let loaded = false;
   const load = () => {
     if (loaded) return; loaded = true;
-    const use = (g) => { prep(g); render(); };
-    if (window.__dcGuide) use(window.__dcGuide);
-    else fetch('data/guide.json?v=' + Date.now()).then((r) => r.json()).then(use)
-      .catch(() => { loaded = false; app.innerHTML = '<p class="ig-note">모델 자료를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'; });
+    const g = window.__dcGuide ? Promise.resolve(window.__dcGuide) : fetch('data/guide.json?v=' + Date.now()).then((r) => r.json());
+    Promise.all([g, fetch('data/energy_ref.json?v=' + Date.now()).then((r) => r.json())])
+      .then(([a, b]) => { G = a; REF = b; prep(); render(); })
+      .catch(() => { loaded = false; app.innerHTML = '<p class="ig-note">계산기 자료를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'; });
   };
   window.ecMark = (on) => {
     tab.hidden = !on;
