@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>경북 베스트샵 상담·현황판</title>
+<title>경북 실행팀 대시보드</title>
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="icon" type="image/png" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff">
-<meta name="application-name" content="경북 베스트샵 상담·현황판">
-<meta name="apple-mobile-web-app-title" content="경북 베스트샵 상담·현황판">
+<meta name="application-name" content="경북 실행팀 대시보드">
+<meta name="apple-mobile-web-app-title" content="경북 실행팀 대시보드">
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <style>
 :root{--font-anthropic-sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--font-anthropic-serif:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -186,7 +186,7 @@ window.addEventListener('load',()=>dash._load());
 
 <div class="ig" style="position:relative">
   <button type="button" id="admBtn" class="adm-btn">🔒 관리자</button>
-  <div class="ig-kicker" id="kicker">경북 베스트샵 상담·현황판</div>
+  <div class="ig-kicker" id="kicker">경북 실행팀 대시보드</div>
 
   <div class="ig-secs" id="sec-tabs" role="tablist" aria-label="화면 선택">
     <button class="ig-sec is-on" role="tab" data-sec="sec-dc" type="button">📊 닷컴 비교가이드</button>
@@ -1639,7 +1639,7 @@ dash.calc('rvkpi', {
       let store = '';
       if (h.id === 'h-rv-daily') { const nt = h.querySelector('[data-draw="rv-bar-title"]'); const w = nt ? nt.textContent.split(' · ')[0].trim() : ''; if (w && w !== '—' && w !== team && w !== '전체') store = w; }
       const sel = h.id === 'h-rv-daily' ? team + (store ? ' / ' + store : ' 전체') : team;
-      box.innerHTML = '<p class="snap-h">경북 베스트샵 상담·현황판 · ' + (store ? store + ' ' : '') + title + '</p><p class="snap-s">' + (per && per.textContent !== '—' ? '주간 기준 ' + per.textContent + ' · ' : '') + (upd && upd.textContent !== '—' ? upd.textContent.replace('🕒 ', '') : stamp + ' 기준') + ' · 선택: ' + sel + '</p>';
+      box.innerHTML = '<p class="snap-h">경북 실행팀 대시보드 · ' + (store ? store + ' ' : '') + title + '</p><p class="snap-s">' + (per && per.textContent !== '—' ? '주간 기준 ' + per.textContent + ' · ' : '') + (upd && upd.textContent !== '—' ? upd.textContent.replace('🕒 ', '') : stamp + ' 기준') + ' · 선택: ' + sel + '</p>';
       const c = wrap.cloneNode(true); c.querySelectorAll('.rv-qr').forEach((q) => q.remove()); box.appendChild(c); document.body.appendChild(box);
       const t = c.querySelector('table'); if (t) box.style.width = (t.scrollWidth + 36) + 'px';
       const sc = Math.max(0.5, Math.min(2, Math.sqrt(1.6e7 / Math.max(1, box.offsetWidth * box.offsetHeight))));
