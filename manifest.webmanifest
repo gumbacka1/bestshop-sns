@@ -1,6 +1,6 @@
 {
-  "name": "경북 SNS 현황",
-  "short_name": "경북 SNS 현황",
+  "name": "경북 베스트샵 상담·현황판",
+  "short_name": "경북 베스트샵 상담·현황판",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
