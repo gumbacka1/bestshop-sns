@@ -1982,7 +1982,6 @@ window.IGXL = (() => {
     h += '</div>' + altPick(x0, st);
     if (x.same) h += '<div class="dc-same">✓ 보신 모델을 매장에서도 똑같이 만나 보실 수 있어요</div>';
     if (st && !x.same && x.pos.length) h += '<div class="dc-box"><p class="dc-bt">추천 모델은 이런 점이 달라요</p><ul class="dc-pos">' + x.pos.map(posLi).join('') + '</ul></div>';
-    if (st && !x.same && x.neg.length) h += '<div class="dc-box"><p class="dc-bt" style="font-size:13.5px;color:var(--color-fg-muted)">참고로 알아 두세요</p><ul class="dc-pos neg">' + x.neg.map(posLi).join('') + '</ul></div>';
     h += careBox(st || x.m);
     h += '</div><div>';
     h += '<div class="dc-box" style="margin-top:0"><p class="dc-bt" style="display:flex;align-items:center;justify-content:space-between;gap:6px">한눈에 비교' + (st && !x.same ? '<span class="dc-seg"><button type="button" data-diff="0" class="' + (S.diff ? '' : 'on') + '">전체</button><button type="button" data-diff="1" class="' + (S.diff ? 'on' : '') + '">다른 점만</button></span>' : '') + '</p>' + cmpTable(x.m, x.same ? null : st, !!x.same) + '</div>';
