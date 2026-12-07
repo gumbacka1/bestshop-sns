@@ -271,6 +271,14 @@ window.addEventListener('load',()=>dash._load());
   .dc-alt { margin-top: 10px; }
   .dc-altl { font-size: 12px; color: var(--color-fg-muted); margin-bottom: 4px; }
   .dc-sel { width: 100%; padding: 9px 8px; border: 1px solid var(--color-border-line); border-radius: 8px; font: inherit; font-size: 13.5px; background: #fff; color: var(--color-fg); }
+  .dc-svcg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; margin: 0 0 8px; }
+  @media (min-width: 900px) { .dc-svcg { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .dc-sc { font-size: 13px; line-height: 1.45; }
+  .dc-sc b { display: block; font-size: 13.5px; margin-top: 5px; }
+  .dc-sc div:not(.dc-scim) { font-size: 12px; color: var(--color-fg-muted); }
+  .dc-scim { position: relative; border-radius: 10px; overflow: hidden; background: var(--color-panel); aspect-ratio: 16 / 9; }
+  .dc-scim img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dc-scb { position: absolute; left: 6px; top: 6px; font-size: 10.5px; font-weight: 600; background: rgba(255,255,255,.92); color: #A32D2D; border-radius: 6px; padding: 1px 6px; }
   .dc-svc { list-style: none; margin: 0 0 8px; padding: 0; }
   .dc-svc li { border-top: 1px solid #f0f0f0; padding: 6px 0; font-size: 13.5px; line-height: 1.5; }
   .dc-svc li:first-child { border-top: 0; }
@@ -1927,7 +1935,7 @@ window.IGXL = (() => {
     let h = '<div class="dc-box"><p class="dc-bt">구독하면 받는 케어 <span class="ig-note" style="font-weight:400">' + E(m) + '</span></p>';
     if (c.vid) h += '<video class="dc-vid" controls playsinline preload="none"' + (c.vid.poster ? ' poster="' + E(LG(c.vid.poster)) + '"' : '') + ' src="' + E(LG(c.vid.src)) + '"></video><div style="height:8px"></div>';
     if ((c.svc || []).length) {
-      h += '<ul class="dc-svc">' + c.svc.map(([ty, nm, ds]) => '<li><b>' + E(String(nm).replace(/\s*·$/, '')) + '</b>' + (ty ? '<span class="dc-ty">' + E(ty) + '</span>' : '') + (ds ? '<div>' + E(ds) + '</div>' : '') + '</li>').join('') + '</ul>';
+      h += '<div class="dc-svcg">' + c.svc.map(([ty, nm, ds, im]) => '<div class="dc-sc">' + (im ? '<div class="dc-scim"><img src="' + E(LG(im)) + '" alt="' + E(nm) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display=\'none\'">' + (ty ? '<span class="dc-scb">' + E(ty) + '</span>' : '') + '</div>' : (ty ? '<span class="dc-ty" style="margin:0 0 4px">' + E(ty) + '</span>' : '')) + '<b>' + E(String(nm).replace(/\s*·$/, '')) + '</b>' + (ds ? '<div>' + E(ds) + '</div>' : '') + '</div>').join('') + '</div>';
     } else {
       const tags = [...new Set([c.it, ...(c.items || [])].filter((t) => t && t !== '케어서비스'))];
       if (tags.length) h += '<div class="dc-tags">' + tags.map((t) => '<span>' + E(t) + '</span>').join('') + '</div>';
