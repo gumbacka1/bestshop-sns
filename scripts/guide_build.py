@@ -28,9 +28,10 @@ for c in src['cats']:
         for g, L in c[md].items():
             rows = []
             for x in L:
-                rows.append({k: x[k] for k in ('m', 'n', 'sz', 'gr', 'rel', 'img', 'url', 'r', 'only', 'st', 'same')} |
+                alts = [[a['m'], 1 if a.get('rec') else 0] for a in (x.get('alts') or [])]
+                rows.append({k: x[k] for k in ('m', 'n', 'sz', 'gr', 'rel', 'img', 'url', 'r', 'only', 'st', 'same')} | {'alts': alts} |
                             {'pos': [p if isinstance(p, str) else p['t'] for p in x['pos']], 'neg': [p if isinstance(p, str) else p['t'] for p in x['neg']]})
-                used.add(x['m']); used.add(x['st'])
+                used.add(x['m']); used.add(x['st']); used.update(a[0] for a in alts)
             cc[md][g] = rows
     cats.append(cc)
 adds = []
@@ -46,9 +47,18 @@ for m in used:
         t = t.strip()
         if t and t not in items and len(t) <= 20: items.append(t)
     care[m] = {'it': c.get('it', ''), 'items': items[:6], 'url': c.get('url', ''), 'vid': care_vid(m)}
+# 모델 페이지에서 읽은 실제 케어서비스(있으면 우선): data/guide_care.json {모델: {url, tit, vid, poster, items:[[구분, 이름, 설명]]}}
+CF = ROOT / 'data' / 'guide_care.json'
+if CF.exists():
+    real = json.load(open(CF, encoding='utf-8'))
+    for m, r in real.items():
+        if m in care and r.get('url'):
+            care[m] = {'it': '', 'items': [], 'url': 'https://www.lge.co.kr' + r['url'], 'tit': r.get('tit', ''),
+                       'svc': r.get('items') or [], 'vid': ({'src': r['vid'], 'poster': r.get('poster', '')} if r.get('vid') else None)}
 sp = {m: {k: v for k, v in (src['sp'].get(m) or {}).items() if not DROP.search(k)} for m in used}
-mi = {m: {'n': src['mi'][m]['n'], 'img': src['mi'][m]['img']} for m in used if m in src['mi']}
-out = {'updated': src['updated'], 'basis': basis, 'cats': cats, 'mi': mi, 'sp': sp, 'care': care, 'adds': adds}
+mi = {m: {'n': src['mi'][m]['n'], 'img': src['mi'][m]['img'], 'c': src['mi'][m]['c']} for m in used if m in src['mi']}
+df = {k: v for k, v in (src.get('df') or {}).items() if k.split('|')[0] in used}
+out = {'updated': src['updated'], 'basis': basis, 'cats': cats, 'mi': mi, 'sp': sp, 'care': care, 'adds': adds, 'df': df}
 txt = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
 bad = re.findall(r'.{20}(?:\d[\d,]{2,}원|\d+만\s?원|"(?:price|orig|max|결제가|구독월)").{10}', txt)
 if bad:
