@@ -41,6 +41,8 @@ window.addEventListener('load',()=>dash._load());
 .ig-teamrow { cursor: pointer; }
 .ig-star { color: #C8102E; }
 .ig-teamrow:hover td { background: #F5F5F5; }
+body:not(.adm-mode) .adm-only { display: none !important; }
+.team-pick { max-width: 170px; }
 .ig-table tr.ig-picked td { font-weight: 700; }
 .ig-table tr.ig-picked td:first-child { border-left: 4px solid #C8102E; }
 .ig-tab.is-on { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
@@ -351,8 +353,8 @@ window.addEventListener('load',()=>dash._load());
   </div>
   <p class="ig-note" id="period-note">주간 기준(최근 7일, 매일 아침 수집값): <span data-draw="period">—</span><br>원본 갱신 <span data-draw="lastrun">—</span></p>
 
-  <h2 class="ig-h" id="h-team">담당별 현황 <span class="ig-note">담당을 누르면 아래 지점이 바뀌어요</span><button class="ig-reset" id="team-reset" type="button">↺ 정렬 초기화</button><button class="ig-reset" data-snap="h-team" type="button">📷 이미지 생성</button><button class="ig-reset xl-btn" type="button" style="display:none" title="경북담당 인스타 기록을 엑셀로 받아요(관리자 전용)">📥 엑셀(경북)</button><span class="snap-upd" data-draw="ig-upd-at">—</span></h2>
-  <div class="ig-wrap">
+  <h2 class="ig-h adm-only" id="h-team">담당별 현황 <span class="ig-note">담당을 누르면 아래 지점이 바뀌어요</span><button class="ig-reset" id="team-reset" type="button">↺ 정렬 초기화</button><button class="ig-reset" data-snap="h-team" type="button">📷 이미지 생성</button><button class="ig-reset xl-btn" type="button" style="display:none" title="경북담당 인스타 기록을 엑셀로 받아요(관리자 전용)">📥 엑셀(경북)</button><span class="snap-upd" data-draw="ig-upd-at">—</span></h2>
+  <div class="ig-wrap adm-only">
     <table class="ig-table" id="team-table" data-source="teams" data-row-key="team">
       <thead><tr>
         <th class="ig-sort" data-field="team" data-k="team">담당</th>
@@ -372,6 +374,7 @@ window.addEventListener('load',()=>dash._load());
 
   <h2 class="ig-h" id="h-store">지점별 현황 <span class="ig-note" data-draw="store-count">—</span></h2>
   <div class="ig-tools">
+    <select class="ig-search team-pick" aria-label="담당 고르기"><option value="">전체 담당</option></select>
     <input class="ig-search" id="store-search" type="search" placeholder="지점명 검색" aria-label="지점 검색">
     <button class="ig-reset" id="store-reset" type="button">↺ 정렬 초기화</button><button class="ig-reset" data-snap="h-store" type="button">📷 이미지 생성</button><button class="ig-reset xl-btn" type="button" style="display:none" title="경북담당 인스타 기록을 엑셀로 받아요(관리자 전용)">📥 엑셀(경북)</button><span class="snap-upd" data-draw="ig-upd-at">—</span>
     <span class="ig-note">표 머리를 누르면 정렬되고, 지점명을 누르면 인스타로 가요</span>
@@ -428,8 +431,8 @@ window.addEventListener('load',()=>dash._load());
   <p class="ig-mini-note" data-draw="rv-avg-note">—</p>
   <p class="ig-note" id="rv-period-note">리뷰 수집 <span data-draw="rv-upd">—</span><br>네이버 전일비 비교일 <span data-draw="rv-prev">—</span><br>카톡 주간 기준 <span data-draw="period">—</span></p>
 
-  <h2 class="ig-h" id="h-rv-team">담당별 온라인 리뷰 <span class="ig-note">담당을 누르면 아래 지점이 바뀌어요</span><button class="ig-reset" id="rv-team-reset" type="button">↺ 정렬 초기화</button><button class="ig-reset" data-snap="h-rv-team" type="button">📷 이미지 생성</button><span class="snap-upd" data-draw="rv-upd-at">—</span></h2>
-  <div class="ig-wrap">
+  <h2 class="ig-h adm-only" id="h-rv-team">담당별 온라인 리뷰 <span class="ig-note">담당을 누르면 아래 지점이 바뀌어요</span><button class="ig-reset" id="rv-team-reset" type="button">↺ 정렬 초기화</button><button class="ig-reset" data-snap="h-rv-team" type="button">📷 이미지 생성</button><span class="snap-upd" data-draw="rv-upd-at">—</span></h2>
+  <div class="ig-wrap adm-only">
     <table class="ig-table" id="rv-team-table" data-source="rvteams" data-row-key="team">
       <thead>
         <tr>
@@ -458,6 +461,7 @@ window.addEventListener('load',()=>dash._load());
 
   <h2 class="ig-h" id="h-rv-store">지점별 온라인 리뷰 <span class="ig-note" data-draw="rv-store-count">—</span><button class="ig-reset" id="rv-store-reset" type="button">↺ 정렬 초기화</button><button class="ig-reset" data-snap="h-rv-store" type="button">📷 이미지 생성</button><span class="snap-upd" data-draw="rv-upd-at">—</span></h2>
   <div class="ig-tools">
+    <select class="ig-search team-pick" aria-label="담당 고르기"><option value="">전체 담당</option></select>
     <input class="ig-search" id="rv-search" type="search" placeholder="지점명 검색" aria-label="지점 검색">
     <span class="ig-note">표 머리를 누르면 정렬돼요</span>
   </div>
@@ -558,8 +562,8 @@ window.addEventListener('load',()=>dash._load());
   <p class="ig-mini-note" id="kw-note">—</p>
   <p class="ig-note" id="kw-status">교원 수집 —</p>
 
-  <h2 class="ig-h" id="h-kw-team">담당별 교원 <span class="ig-note">담당을 누르면 아래 지점이 바뀌어요</span><button class="ig-reset" id="kw-team-reset" type="button">↺ 정렬 초기화</button><button class="ig-reset" data-snap="h-kw-team" type="button">📷 이미지 생성</button><span class="snap-upd kw-upd">—</span></h2>
-  <div class="ig-wrap">
+  <h2 class="ig-h adm-only" id="h-kw-team">담당별 교원 <span class="ig-note">담당을 누르면 아래 지점이 바뀌어요</span><button class="ig-reset" id="kw-team-reset" type="button">↺ 정렬 초기화</button><button class="ig-reset" data-snap="h-kw-team" type="button">📷 이미지 생성</button><span class="snap-upd kw-upd">—</span></h2>
+  <div class="ig-wrap adm-only">
     <table class="ig-table kw-table" id="kw-team-table">
       <thead>
         <tr>
@@ -586,8 +590,9 @@ window.addEventListener('load',()=>dash._load());
 
   <h2 class="ig-h" id="h-kw-store">지점별 교원 <span class="ig-note" id="kw-store-count">—</span><button class="ig-reset" id="kw-store-reset" type="button">↺ 정렬 초기화</button><button class="ig-reset" data-snap="h-kw-store" type="button">📷 이미지 생성</button><span class="snap-upd kw-upd">—</span></h2>
   <div class="ig-tools">
+    <select class="ig-search team-pick" aria-label="담당 고르기"><option value="">전체 담당</option></select>
     <input class="ig-search" id="kw-search" type="search" placeholder="지점명 검색" aria-label="지점 검색">
-    <span class="ig-note">표 머리를 누르면 정렬되고, 지점 줄을 누르면 아래에 상품별이 나와요(관리자 모드는 매니저별도)</span>
+    <span class="ig-note">담당을 고르면 그 담당 지점만 보여요 · 표 머리를 누르면 정렬되고, 지점 줄을 누르면 아래에 상품별이 나와요(관리자 모드는 매니저별도)</span>
   </div>
   <div class="ig-wrap">
     <table class="ig-table kw-table" id="kw-store-table">
@@ -650,7 +655,7 @@ window.addEventListener('load',()=>dash._load());
     <p>· 완료 = 고객상태 '신청완료', 예약 = '예약' + '콜대기중'. 취소 등 다른 상태는 넣지 않아요. 오늘 완료는 신청완료일자, 오늘 예약은 접수일자 기준이에요.</p>
     <p>· 우리 297개 지점 이름과 맞는 매장만 세요(다른 운영사 매장은 빠져요). 매니저 이름은 가운데를 가리고, 고객 정보는 저장하지 않아요.</p>
     <p>· 매일 7:30·13:30·16:30·18:30에 수집을 시작해서 9시·15시·18시·20시에 볼 수 있게 맞췄어요(깃허브 사정으로 조금 늦을 수 있어요).</p>
-    <p>· 담당별·지점별 숫자는 누구나 볼 수 있고, 매니저별 실적은 관리자 로그인 때만 보여요(매니저 자료는 관리자 비밀번호로 잠겨 있어요).</p>
+    <p>· 지점별 숫자는 누구나 볼 수 있고, 담당별 표와 매니저별 실적은 관리자 로그인 때만 보여요(매니저 자료는 관리자 비밀번호로 잠겨 있어요).</p>
   </details>
   </div>
   </section>
@@ -726,6 +731,7 @@ window.addEventListener('load',()=>dash._load());
   }
   document.querySelectorAll('#kw-mtg button').forEach((b) => b.addEventListener('click', () => setMonth(b.getAttribute('data-m'))));
   window.kwUnlock = async (pw) => { try { ss.set('kwKey', await derive(pw)); await load(); } catch (e) { say('교원 자료를 열지 못했어요'); } };
+  window.kwPickClear = () => { pick = null; };
   window.kwMark = (on) => {
     if (!on) { ss.del('kwKey'); KD = null; FULL = null; KW_ADMIN = false; admMark(); load().catch(() => say('교원 자료를 열지 못했어요')); }
     else if (!KD || !KW_ADMIN) load().catch(() => say('교원 자료를 열지 못했어요'));
@@ -1769,7 +1775,7 @@ const say=(t,bad)=>{const m=$('admMsg');m.textContent=t;m.style.color=bad?'#d930
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const logged=()=>ss.get('admOK')==='1';
-function mark(){btn.textContent=logged()?'🔓 관리자':'🔒 관리자';try{window.kwMark&&window.kwMark(logged())}catch(e){}try{window.ecMark&&window.ecMark(logged())}catch(e){}btn.classList.toggle('on',logged());const d=$('rv-mgr-def');if(d)d.style.display=logged()?'':'none';document.querySelectorAll('.xl-btn').forEach(x=>{x.style.display=logged()?'':'none'});try{dash.draw('rv-mgr')}catch(e){}}
+function mark(){btn.textContent=logged()?'🔓 관리자':'🔒 관리자';try{window.kwMark&&window.kwMark(logged())}catch(e){}try{window.ecMark&&window.ecMark(logged())}catch(e){}btn.classList.toggle('on',logged());document.body.classList.toggle('adm-mode',logged());const d=$('rv-mgr-def');if(d)d.style.display=logged()?'':'none';document.querySelectorAll('.xl-btn').forEach(x=>{x.style.display=logged()?'':'none'});try{dash.draw('rv-mgr')}catch(e){}}
 function open(){dim.classList.add('show');$('admLogin').style.display=logged()?'none':'block';$('admPanel').style.display=logged()?'block':'none';if(!logged())setTimeout(()=>$('admPw').focus(),50)}
 function close(){dim.classList.remove('show')}
 btn.onclick=open;$('admClose1').onclick=close;$('admClose2').onclick=close;
@@ -2292,6 +2298,30 @@ window.IGXL = (() => {
   };
   let adm = false; try { adm = sessionStorage.getItem('admOK') === '1'; } catch (e) {}
   window.ecMark(adm);
+})();
+</script>
+<script>
+(() => {
+  const picks = () => document.querySelectorAll('.team-pick');
+  const fill = () => {
+    const d = dash.data('teams');
+    const names = (d && d.data || []).map((r) => r.team).filter((t) => t && t !== '전체');
+    const t = dash.params().team || '';
+    picks().forEach((el) => {
+      if (names.length && el.options.length !== names.length + 1) {
+        el.innerHTML = '<option value="">전체 담당</option>';
+        names.slice().sort((a, b) => (b === '경북담당') - (a === '경북담당') || a.localeCompare(b, 'ko')).forEach((n) => {
+          const o = document.createElement('option'); o.value = n; o.textContent = (n === '경북담당' ? '★ ' : '') + n; el.appendChild(o);
+        });
+      }
+      el.value = t;
+    });
+  };
+  picks().forEach((el) => el.addEventListener('change', () => {
+    IG.igpick = null; IG.rvpick = null; try { window.kwPickClear && window.kwPickClear(); } catch (e) {}
+    dash.setParams({ team: el.value });
+  }));
+  dash.onData(fill); fill();
 })();
 </script>
 </body></html>
