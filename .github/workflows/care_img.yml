@@ -1,0 +1,14 @@
+name: 케어·설치 출력용 사진
+on: { workflow_dispatch: {} }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow && python3 scripts/care_img.py
+      - run: |
+          git config user.name "lge-bot"; git config user.email "lge-bot@users.noreply.github.com"
+          rm -rf /tmp/ci && cp -r data/care_img /tmp/ci
+          for i in 1 2 3 4 5; do git fetch -q origin main && git reset -q --hard origin/main; rm -rf data/care_img && cp -r /tmp/ci data/care_img; git add -A data/care_img; git diff --cached --quiet && exit 0; git commit -q -m "케어·설치 사진 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"; git push -q origin HEAD:main && exit 0; sleep 7; done; exit 1
