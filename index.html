@@ -2240,7 +2240,7 @@ window.IGXL = (() => {
   function careSheet(m) {
     const c = G.care[m] || {}, mi = G.mi[m] || {}, t = cTy();
     let h = '<div class="ci-sheet" id="ci-sheet">' + head('LG 구독 케어서비스 안내');
-    h += '<div class="ci-mdl">' + (mi.img ? '<img src="' + E(img(mi.img)) + '" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">' : '') + '<div><div class="n">' + E(t.name) + ' 케어서비스</div><div class="m">' + E(m) + (mi.n ? ' · ' + E(mi.n) : '') + '</div>' + (t.ms.length > 1 ? '<p class="ci-also">같은 케어 모델: ' + t.ms.filter((x) => x !== m).map(E).join(', ') + '</p>' : '') + '</div></div>';
+    h += '<div class="ci-mdl">' + (mi.img ? '<img src="' + E(img(mi.img)) + '" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">' : '') + '<div><div class="n">' + E(t.name) + ' 케어서비스</div><div class="m">' + E(m) + (mi.n ? ' · ' + E(mi.n) : '') + '</div>' + (t.ms.length > 1 ? (() => { const o = t.ms.filter((x) => x !== m); return '<p class="ci-also">같은 케어 모델: ' + o.slice(0, 8).map(E).join(', ') + (o.length > 8 ? ' 외 ' + (o.length - 8) + '개' : '') + '</p>'; })() : '') + '</div></div>';
     h += '<div class="ci-h"><i>1</i>구독하면 받는 케어</div>';
     const grp = []; (c.svc || []).forEach((s) => { let g = grp.find((x) => x[0] === s[0]); if (!g) grp.push(g = [s[0], []]); g[1].push(s); });
     grp.forEach(([g, L]) => {
@@ -2407,7 +2407,7 @@ window.IGXL = (() => {
     window.__dcGuide ? Promise.resolve(window.__dcGuide) : fetch('data/guide.json?v=' + Date.now()).then((r) => r.json()),
     fetch('data/care_cycle.json?v=' + Date.now()).then((r) => r.json()).catch(() => ({})),
     fetch('data/care_img/map.json?v=' + Date.now()).then((r) => r.json()).catch(() => ({}))
-  ]).then(([g, cy, im]) => { G = g; CY = cy; IM = im; prepCare(); if (!S.cm) { const c = CATS[0]; if (c) { S.cc = c.name; S.ct = c.ts[0].k; S.cm = c.ts[0].ms[0]; } } render(); })
+  ]).then(([g, cy, im]) => { G = g; CY = cy; IM = im; prepCare(); if (!S.cm) { const c = CATS.find((x) => ((CY[x.ts[0].ms[0]] || {}).p || []).length) || CATS[0]; if (c) { S.cc = c.name; S.ct = c.ts[0].k; S.cm = c.ts[0].ms[0]; } } render(); })
     .catch(() => { loaded = null; app.innerHTML = '<p class="ig-note">케어·설치 자료를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'; }));
   if (tab) tab.addEventListener('click', load);
   /* 닷컴 비교가이드 등에서 바로 열기: CI.go('care' | 'ins', 모델) */
