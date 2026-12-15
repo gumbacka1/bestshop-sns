@@ -192,6 +192,7 @@ body:not(.adm-mode) .adm-only { display: none !important; }
 
   <div class="ig-secs" id="sec-tabs" role="tablist" aria-label="화면 선택">
     <button class="ig-sec is-on" role="tab" data-sec="sec-dc" type="button">📊 닷컴 비교가이드</button>
+    <button class="ig-sec" role="tab" data-sec="sec-ci" type="button" id="ci-tab">🧰 케어·설치</button>
     <button class="ig-sec" role="tab" data-sec="sec-ec" type="button" id="ec-tab" hidden>⚡ 전기요금</button>
     <button class="ig-sec" role="tab" data-sec="sec-kw" type="button" id="kw-tab">🤝 교원</button>
     <button class="ig-sec" role="tab" data-sec="sec-ig" type="button">📸 인스타</button>
@@ -257,6 +258,8 @@ body:not(.adm-mode) .adm-only { display: none !important; }
   .dc-tags span { font-size: 12.5px; border-radius: 999px; padding: 3px 10px; background: var(--color-panel); border: 1px solid var(--color-border-line); }
   .dc-vid { width: 100%; max-height: 260px; border-radius: 8px; background: #000; display: block; }
   .dc-link { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--dc-red); text-decoration: none; }
+  .dc-cib { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .dc-cib button { flex: 1 1 180px; min-height: 42px; border: 1px solid var(--dc-red); background: #fff; color: var(--dc-red); border-radius: 10px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   .dc-cmp { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12.5px; }
   .dc-cmp th, .dc-cmp td { border-top: 1px solid var(--color-border-line); padding: 7px 5px; text-align: center; word-break: keep-all; overflow-wrap: anywhere; vertical-align: middle; }
   .dc-cmp th { background: #EDEDED; font-weight: 600; }
@@ -302,6 +305,94 @@ body:not(.adm-mode) .adm-only { display: none !important; }
   }
   </style>
   <div id="dc-app"><p class="ig-note">닷컴 비교가이드를 불러오는 중…</p></div>
+  </section>
+  <section id="sec-ci" hidden>
+  <style>
+  #sec-ci { --ci-red: #C8102E; --ci-redbg: #FBEAEC; }
+  .ci-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; justify-content: space-between; margin: 4px 0 10px; }
+  .ci-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: 10px; overflow: hidden; }
+  .ci-seg button { border: 0; background: #fff; font: inherit; font-size: 15px; padding: 9px 18px; cursor: pointer; color: var(--color-fg); }
+  .ci-seg button.on { background: var(--ci-red); color: #fff; font-weight: 700; }
+  .ci-store { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--color-fg-muted); }
+  .ci-store input { height: 38px; width: 150px; font: inherit; font-size: 15px; border: 1px solid var(--color-border-line); border-radius: 8px; padding: 0 10px; }
+  .ci-q { font-size: 13px; color: var(--color-fg-muted); margin: 12px 0 6px; font-weight: 600; }
+  .ci-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ci-chip { border: 1px solid var(--color-border-line); background: #fff; border-radius: 18px; font: inherit; font-size: 14px; padding: 7px 13px; cursor: pointer; color: var(--color-fg); }
+  .ci-chip.on { background: #1f1f1f; border-color: #1f1f1f; color: #fff; font-weight: 600; }
+  .ci-chip.ty.on { background: var(--ci-redbg); border-color: var(--ci-red); color: var(--ci-red); }
+  .ci-chip small { font-size: 12px; opacity: .8; }
+  .ci-sel { width: 100%; height: 42px; font: inherit; font-size: 15px; border: 1px solid var(--color-border-line); border-radius: 8px; padding: 0 8px; background: #fff; }
+  .ci-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+  .ci-acts button { min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--ci-red); background: #fff; color: var(--ci-red); font: inherit; font-weight: 700; cursor: pointer; }
+  .ci-acts button.p { background: var(--ci-red); color: #fff; }
+  .ci-msg { font-size: 13px; color: var(--color-fg-muted); min-height: 1em; }
+  .ci-prev img { max-width: 100%; border: 1px solid var(--color-border-line); border-radius: 8px; margin-top: 8px; }
+  /* 출력지 */
+  .ci-sheet { background: #fff; border: 1px solid var(--color-border-line); border-radius: 12px; padding: 18px 18px 14px; max-width: 820px; color: #1f1f1f; }
+  .ci-sh { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; border-bottom: 2px solid var(--ci-red); padding-bottom: 7px; margin-bottom: 12px; }
+  .ci-sh b { font-size: 18px; }
+  .ci-sh span { font-size: 12.5px; color: var(--color-fg-muted); }
+  .ci-mdl { display: flex; gap: 12px; align-items: center; margin-bottom: 4px; }
+  .ci-mdl img { width: 76px; height: 76px; object-fit: contain; flex: none; }
+  .ci-mdl .n { font-size: 16px; font-weight: 700; line-height: 1.35; }
+  .ci-mdl .m { font-size: 13px; color: var(--color-fg-muted); }
+  .ci-also { font-size: 12px; color: var(--color-fg-muted); margin: 2px 0 0; }
+  .ci-h { font-size: 15px; font-weight: 700; margin: 16px 0 8px; display: flex; gap: 8px; align-items: center; }
+  .ci-h i { font-style: normal; border: 1.5px solid var(--ci-red); color: var(--ci-red); font-weight: 700; border-radius: 50%; width: 21px; height: 21px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex: none; }
+  .ci-g { font-size: 12.5px; font-weight: 700; color: var(--ci-red); margin: 10px 0 6px; }
+  .ci-svc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+  .ci-sv { display: flex; gap: 8px; align-items: center; font-size: 13px; line-height: 1.4; }
+  .ci-sv img { width: 64px; height: 44px; object-fit: cover; border-radius: 6px; background: var(--color-panel); flex: none; }
+  .ci-sv b { display: block; font-size: 13.5px; }
+  .ci-sv span { color: var(--color-fg-muted); font-size: 12px; }
+  .ci-pt { font-size: 13.5px; font-weight: 700; margin: 12px 0 4px; }
+  .ci-pt small { font-weight: 400; color: var(--color-fg-muted); font-size: 12px; }
+  .ci-cyc { font-size: 13px; margin: 2px 0 6px; }
+  .ci-cyc b { color: var(--ci-red); }
+  table.ci-yt { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12.5px; }
+  .ci-yt th, .ci-yt td { border-bottom: 1px solid var(--color-border-line); padding: 5px 3px; text-align: center; vertical-align: middle; }
+  .ci-yt th { background: var(--color-panel); font-weight: 600; }
+  .ci-yt th:first-child, .ci-yt td:first-child { text-align: left; padding-left: 6px; }
+  .ci-yt td:first-child small { display: block; color: var(--color-fg-muted); font-size: 11.5px; line-height: 1.35; }
+  .ci-yt .dot { color: var(--ci-red); font-size: 14px; }
+  .ci-yt .reg { color: #1f1f1f; }
+  .ci-once { font-size: 12.5px; margin: 6px 0 0; }
+  .ci-ft { font-size: 11.5px; color: var(--color-fg-muted); line-height: 1.55; margin: 8px 0 0; padding-left: 14px; }
+  .ci-foot { border-top: 1px solid var(--color-border-line); margin-top: 14px; padding-top: 7px; font-size: 11.5px; color: var(--color-fg-muted); line-height: 1.55; }
+  /* 설치가이드 */
+  .ci-sizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
+  .ci-sz { background: var(--color-panel); border-radius: 8px; padding: 7px 10px; }
+  .ci-sz small { display: block; color: var(--color-fg-muted); font-size: 12px; }
+  .ci-sz b { font-weight: 600; font-size: 14.5px; }
+  .ci-gap { margin-top: 10px; font-size: 13.5px; border-left: 3px solid var(--ci-red); padding: 6px 10px; background: var(--ci-redbg); }
+  .ci-chk { list-style: none; margin: 0; padding: 0; }
+  .ci-chk li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 2px; border-bottom: 1px solid var(--color-border-line); cursor: pointer; font-size: 14.5px; }
+  .ci-chk li:last-child { border-bottom: 0; }
+  .ci-box { flex: none; width: 21px; height: 21px; border: 2px solid #8a8a8a; border-radius: 5px; margin-top: 1px; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 1; color: #fff; }
+  .ci-chk li[aria-checked=true] .ci-box { background: var(--ci-red); border-color: var(--ci-red); }
+  .ci-chk small { display: block; color: var(--color-fg-muted); font-size: 12.5px; }
+  table.ci-cost { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .ci-cost th { background: var(--color-panel); font-weight: 600; text-align: left; padding: 6px 8px; }
+  .ci-cost td { padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .ci-cost td.n, .ci-cost th.n { text-align: right; white-space: nowrap; }
+  .ci-cost td:first-child { width: 58%; }
+  @media (max-width: 520px) { .ci-svc { grid-template-columns: minmax(0, 1fr); } .ci-sheet { padding: 14px 12px 12px; } .ci-yt { font-size: 11.5px; } }
+  @media print {
+    @page { size: A4; margin: 10mm; }
+    body.ci-printing > *:not(#ci-print) { display: none !important; }
+    #ci-print { display: block !important; }
+    #ci-print .ci-sheet { border: 0; padding: 0; max-width: none; border-radius: 0; }
+    #ci-print .ci-sv, #ci-print .ci-yt, #ci-print .ci-chk li, #ci-print .ci-cost tr { break-inside: avoid; }
+    #ci-print * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #ci-print .ci-svc { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; }
+    #ci-print .ci-sv img { width: 52px; height: 36px; }
+    #ci-print .ci-sv { font-size: 11.5px; } #ci-print .ci-sv b { font-size: 12px; } #ci-print .ci-sv span { font-size: 10.5px; }
+    #ci-print .ci-h { margin: 10px 0 6px; } #ci-print .ci-yt { font-size: 11px; } #ci-print .ci-yt th, #ci-print .ci-yt td { padding: 3px; }
+    #ci-print .ci-ft, #ci-print .ci-foot { font-size: 10px; line-height: 1.45; }
+    #ci-print .ci-chk li { padding: 5px 2px; font-size: 12.5px; } #ci-print .ci-cost { font-size: 12px; } #ci-print .ci-cost td { padding: 4px 8px; }
+  }
+  </style>
+  <div id="ci-app"><p class="ig-note">케어·설치 안내를 불러오는 중…</p></div>
   </section>
   <section id="sec-ec" hidden>
   <style>
@@ -1457,7 +1548,7 @@ dash.calc('rvkpi', {
       const on = b.getAttribute('data-sec') === id;
       b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    ['sec-dc', 'sec-ec', 'sec-ig', 'sec-rv', 'sec-kw'].forEach((s) => document.querySelectorAll('#' + s).forEach((el) => { el.hidden = s !== id; }));
+    ['sec-dc', 'sec-ci', 'sec-ec', 'sec-ig', 'sec-rv', 'sec-kw'].forEach((s) => document.querySelectorAll('#' + s).forEach((el) => { el.hidden = s !== id; }));
     dash.setLink(id);
   };
   document.querySelectorAll('.ig-sec').forEach((b) => b.addEventListener('click', () => show(b.getAttribute('data-sec'))));
@@ -2000,6 +2091,7 @@ window.IGXL = (() => {
     if (c.url) h += '<a class="dc-link" href="' + E(c.url) + '" target="_blank" rel="noopener noreferrer">케어 서비스 자세히 보기 ›</a>';
     return h + '</div>';
   }
+  const ciBtns = (m) => { if (!m || !window.CI) return ''; const a = CI.has(m, 'care'), b = CI.has(m, 'ins'); if (!a && !b) return ''; return '<div class="dc-cib">' + (a ? '<button type="button" data-ci="care" data-cim="' + E(m) + '">🖨 케어·방문주기 출력</button>' : '') + (b ? '<button type="button" data-ci="ins" data-cim="' + E(m) + '">📐 설치가이드 보기</button>' : '') + '</div>'; };
   function addsBox() {
     const cn = cat().name, A = (G.adds || []).filter((a) => a.ms.length && cn.indexOf(a.g) < 0 && !(a.g === '얼음정수기' && cn === '정수기') && !(a.g === '스타일러' && cn === '의류관리기') && !(a.g === '로봇청소기' && cn === '청소기'));
     if (!A.length) return '';
@@ -2047,7 +2139,7 @@ window.IGXL = (() => {
     h += '</div>' + priceBox(x0.m) + altPick(x0, st);
     if (x.same) h += '<div class="dc-same">✓ 보신 모델을 매장에서도 똑같이 만나 보실 수 있어요</div>';
     if (st && !x.same && x.pos.length) h += '<div class="dc-box"><p class="dc-bt">추천 모델은 이런 점이 달라요</p><ul class="dc-pos">' + x.pos.map(posLi).join('') + '</ul></div>';
-    h += careBox(st || x.m);
+    h += careBox(st || x.m) + ciBtns(st);
     h += '</div><div>';
     h += '<div class="dc-box" style="margin-top:0"><p class="dc-bt" style="display:flex;align-items:center;justify-content:space-between;gap:6px">한눈에 비교' + (st && !x.same ? '<span class="dc-seg"><button type="button" data-diff="0" class="' + (S.diff ? '' : 'on') + '">전체</button><button type="button" data-diff="1" class="' + (S.diff ? 'on' : '') + '">다른 점만</button></span>' : '') + '</p>' + cmpTable(x.m, x.same ? null : st, !!x.same) + '</div>';
     h += addsBox();
@@ -2058,6 +2150,7 @@ window.IGXL = (() => {
   const top = () => { const r = app.getBoundingClientRect(); if (r.top < 0) window.scrollBy(0, r.top - 70); };
   app.addEventListener('click', (e) => {
     const t = e.target.closest('button,[data-i],[data-add]'); if (!t) return;
+    if (t.dataset.ci) { if (window.CI) CI.go(t.dataset.ci, t.dataset.cim); return; }
     if (t.dataset.c != null) { S.c = +t.dataset.c; S.g = ''; save(); render(); return; }
     if (t.dataset.mode) { S.mode = t.dataset.mode; S.g = ''; save(); render(); return; }
     if (t.dataset.g != null) { S.g = t.dataset.g; save(); render(); return; }
@@ -2072,6 +2165,265 @@ window.IGXL = (() => {
   window.addEventListener('popstate', () => { if (S.view === 'detail') { S.view = 'list'; render(); top(); } });
   fetch('data/guide.json?v=' + Date.now()).then((r) => r.json()).then((d) => { G = d; window.__dcGuide = d; if (S.c >= G.cats.length) S.c = 0; render(); })
     .catch(() => { app.innerHTML = '<p class="ig-note">닷컴 비교가이드 자료를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'; });
+})();
+</script>
+<script>
+/* 🧰 케어·설치 (261216): 케어서비스(항목·방문 주기) / 설치가이드 — 출력·이미지 저장 */
+(() => {
+  const app = document.getElementById('ci-app'), tab = document.getElementById('ci-tab'); if (!app) return;
+  const E = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ls = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const LG = (u) => !u ? '' : /^https?:/.test(u) ? u : 'https://www.lge.co.kr' + (u[0] === '/' ? '' : '/') + u;
+  let G = null, CY = {}, IM = {}, loaded = null;
+  const S = { v: 'care', cc: '', ct: '', cm: '', ic: 'ac', im: '', chk: new Set() };
+  const img = (u) => IM[u] ? 'data/care_img/' + IM[u] : LG(u);
+  const today = () => { const d = new Date(); return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0'); };
+  const ymd = () => { const d = new Date(); return String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); };
+  const store = () => (ls.get('ci_store') || '').trim();
+  const head = (t) => '<div class="ci-sh"><b>' + E(t) + '</b><span>LG전자 베스트샵' + (store() ? ' ' + E(store()) : '') + ' · ' + today() + '</span></div>';
+
+  /* ── 케어서비스 ── */
+  const SEG = { tvs: 'TV', 'air-conditioners': '에어컨', refrigerators: '냉장고', 'kimchi-refrigerators': '김치냉장고', 'convertible-refrigerators': '컨버터블 패키지', 'all-in-one-laundry': '세탁 건조기', washing_machines: '세탁기', dryers: '의류건조기', 'water-purifiers': '정수기', 'stan-by-me': '스탠바이미', dishwashers: '식기세척기', 'lg-styler': '의류관리기', 'air-purifiers': '공기청정기', dehumidifiers: '제습기', humidifiers: '가습기', 'humidifying-air-purifier': '가습기', 'electric-stoves': '전기레인지', 'microwaves-and-ovens': '광파오븐/전자레인지', 'vacuum-cleaners': '청소기', 'wine-cellars': '와인셀러' };
+  const catOf = (m) => { const c = (G.mi[m] || {}).c; if (c && c !== '가습 공기청정기') return c; if (c) return '가습기'; const u = /care-solutions\/([^/]+)\//.exec((G.care[m] || {}).url || ''); return (u && SEG[u[1]]) || (/^(FQ|FW|SQ|SW|PW)/.test(m) ? '에어컨' : /^(OLED|\d{2,3}(QNED|MRGB|LX|LB|UT|NU))/.test(m) ? 'TV' : '기타'); };
+  const tyName = (c) => String((c && c.tit) || '').replace(/\s*케어서비스를 확인해보세요\s*$/, '').trim();
+  let CATS = [];
+  function prepCare() {
+    const order = G.cats.map((c) => c.name), by = {};
+    Object.keys(G.mi).forEach((m) => {
+      const c = G.care[m]; if (!c || !(c.svc || []).length) return;
+      const cn = catOf(m), key = tyName(c) + '|' + c.svc.map((x) => x[1]).join(',');
+      ((by[cn] = by[cn] || {})[key] = by[cn][key] || { name: tyName(c) || cn, n: c.svc.length, ms: [] }).ms.push(m);
+    });
+    CATS = Object.keys(by).sort((a, b) => (order.indexOf(a) < 0 ? 99 : order.indexOf(a)) - (order.indexOf(b) < 0 ? 99 : order.indexOf(b))).map((cn) => {
+      const ts = Object.entries(by[cn]).map(([k, t]) => Object.assign({ k }, t)).sort((a, b) => b.ms.length - a.ms.length);
+      ts.forEach((t) => { if (ts.filter((u) => u.name === t.name).length > 1) t.lab = t.name + ' (' + t.n + '가지)'; else t.lab = t.name; t.ms.sort(); });
+      return { name: cn, ts };
+    });
+  }
+  const cCat = () => CATS.find((c) => c.name === S.cc) || CATS[0];
+  const cTy = () => { const c = cCat(); return (c.ts.find((t) => t.k === S.ct) || c.ts[0]); };
+  function setModel(m) {
+    for (const c of CATS) for (const t of c.ts) if (t.ms.includes(m)) { S.cc = c.name; S.ct = t.k; S.cm = m; return true; }
+    return false;
+  }
+  function yearGrid(r, n, every) {
+    const Y = r.y || [], N = Math.max(n || 0, Y.length) || 6, names = [];
+    Y.forEach((a) => (a || []).forEach((x) => { if (!names.includes(x)) names.push(x); }));
+    let h = '<table class="ci-yt"><colgroup><col style="width:' + (N > 6 ? 30 : 34) + '%">' + '<col>'.repeat(N) + '</colgroup><thead><tr><th>항목</th>';
+    for (let i = 1; i <= N; i++) h += '<th>' + i + '년</th>';
+    h += '</tr></thead><tbody><tr><td><b>' + E(r.h || '정기 케어') + '</b>' + (r.i.length ? '<small>' + E(r.i.join(' · ')) + '</small>' : '') + '</td>';
+    h += '<td colspan="' + N + '" class="reg" style="text-align:center;color:var(--ci-red);font-weight:600">' + E(every || cycLab(r)) + '</td>';
+    h += '</tr>';
+    names.forEach((x) => { h += '<tr><td>' + E(x) + '</td>'; for (let i = 0; i < N; i++) h += '<td class="dot">' + ((Y[i] || []).includes(x) ? '●' : '') + '</td>'; h += '</tr>'; });
+    return h + '</tbody></table>';
+  }
+  const same = (a, b) => JSON.stringify([a.i, a.y]) === JSON.stringify([b.i, b.y]);
+  const cycLab = (r) => { const c = String(r.c || '').replace(/(\d+)개월/, '$1개월마다'); const k = /(\d+)년 주기 (\d+)회/.exec(r.h || ''); return c + (k ? (k[1] === '1' ? ' (연 ' + k[2] + '회)' : ' (' + k[1] + '년에 ' + k[2] + '회)') : ''); };
+  function visitHtml(m) {
+    const v = CY[m];
+    if (!v) return '<p class="ig-note">방문 주기 자료를 불러오지 못했어요.</p>';
+    if (!(v.p || []).length) return '<p class="ci-cyc">' + ((v.cy || []).length && v.cy.every((x) => /^방문없음/.test(x)) ? '방문 없이 <b>' + E(v.cy.join(' / ')) + '</b>로 이용하는 제품이에요. ' : '방문 케어 일정표가 없는 제품이에요. ') + '위 항목(무상 A/S 등)이 구독 기간 동안 제공돼요.</p>';
+    let h = '', ft = [];
+    v.p.forEach((p) => {
+      if (p.t && v.p.length > 1) h += '<p class="ci-pt">' + E(p.t) + (/^(프리미엄|라이트|베이직|스탠다드|라이트 ?플러스|방문|자가)/.test(p.t) ? ' <small>케어 유형</small>' : ' <small>케어</small>') + '</p>';
+      const R = p.r, allSame = R.length > 1 && R.every((r) => same(r, R[0]));
+      if (R.length === 1 || allSame) {
+        h += '<p class="ci-cyc">방문 주기 <b>' + R.map(cycLab).map(E).join(' / ') + '</b>' + (R.length > 1 ? ' 중 선택' : '') + '</p>' + yearGrid(R.length > 1 ? Object.assign({}, R[0], { h: '정기 케어' }) : R[0], p.n, R.length > 1 ? '고른 주기마다 방문' : '');
+      } else R.forEach((r) => { h += '<p class="ci-cyc">방문 주기 <b>' + E(cycLab(r)) + '</b> 선택 시</p>' + yearGrid(r, p.n); });
+      const once = [...new Set(R.map((r) => r.o).filter(Boolean))];
+      if (once.length) h += '<p class="ci-once">1회 제공: ' + once.map(E).join(', ') + '</p>';
+      (p.f || []).forEach((x) => { if (!ft.includes(x) && !/^무상 A\/S는 가전 구독 고객의 계약기간/.test(x)) ft.push(x); });
+    });
+    if (ft.length) h += '<ul class="ci-ft">' + ft.map((x) => '<li>' + E(x) + '</li>').join('') + '</ul>';
+    return h;
+  }
+  function careSheet(m) {
+    const c = G.care[m] || {}, mi = G.mi[m] || {}, t = cTy();
+    let h = '<div class="ci-sheet" id="ci-sheet">' + head('LG 구독 케어서비스 안내');
+    h += '<div class="ci-mdl">' + (mi.img ? '<img src="' + E(img(mi.img)) + '" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">' : '') + '<div><div class="n">' + E(t.name) + ' 케어서비스</div><div class="m">' + E(m) + (mi.n ? ' · ' + E(mi.n) : '') + '</div>' + (t.ms.length > 1 ? '<p class="ci-also">같은 케어 모델: ' + t.ms.filter((x) => x !== m).map(E).join(', ') + '</p>' : '') + '</div></div>';
+    h += '<div class="ci-h"><i>1</i>구독하면 받는 케어</div>';
+    const grp = []; (c.svc || []).forEach((s) => { let g = grp.find((x) => x[0] === s[0]); if (!g) grp.push(g = [s[0], []]); g[1].push(s); });
+    grp.forEach(([g, L]) => {
+      h += '<div class="ci-g">' + E(g || '케어') + ' · ' + L.length + '</div><div class="ci-svc">' + L.map((s) => '<div class="ci-sv">' + (s[3] ? '<img src="' + E(img(s[3])) + '" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">' : '') + '<div><b>' + E(String(s[1]).replace(/\s*·\s*$/, '')) + '</b><span>' + E(s[2]) + '</span></div></div>').join('') + '</div>';
+    });
+    h += '<div class="ci-h"><i>2</i>방문 주기 · 연차별 케어</div>' + visitHtml(m);
+    const nt = ((CY[m] || {}).nt || []).filter((x) => !/^\[무상 A\/S\]/.test(x)).slice(0, 10);
+    if (nt.length) h += '<div class="ci-h"><i>3</i>꼭 확인하세요</div><ul class="ci-ft" style="margin-top:0">' + nt.map((x) => '<li>' + E(x) + '</li>').join('') + '</ul>';
+    h += '<div class="ci-foot">· 계약 기간(3~6년 등) 안에서 제공되고, 선택한 기간·요금제(케어 유형)·가입 시점에 따라 횟수와 내용이 달라질 수 있어요.<br>· LG전자 홈페이지 구독 상품 페이지 기준 (' + E(CY._at || '') + ' 확인) · 문의 LG전자 고객센터 1544-7777</div></div>';
+    return h;
+  }
+  function careView() {
+    if (!CATS.length) return '<p class="ig-note">케어서비스 자료가 없어요.</p>';
+    const c = cCat(), t = cTy(); if (!t.ms.includes(S.cm)) S.cm = t.ms[0];
+    let h = '<div class="ci-q">제품군</div><div class="ci-chips">' + CATS.map((x) => '<button type="button" class="ci-chip' + (x === c ? ' on' : '') + '" data-cc="' + E(x.name) + '">' + E(x.name) + '</button>').join('') + '</div>';
+    h += '<div class="ci-q">케어 타입</div><div class="ci-chips">' + c.ts.map((x) => '<button type="button" class="ci-chip ty' + (x === t ? ' on' : '') + '" data-ct="' + E(x.k) + '">' + E(x.lab) + ' <small>' + x.ms.length + '모델</small></button>').join('') + '</div>';
+    h += '<div class="ci-q">모델</div><select class="ci-sel" data-cm="1" aria-label="모델 고르기">' + t.ms.map((m) => '<option value="' + E(m) + '"' + (m === S.cm ? ' selected' : '') + '>' + E(m) + ((G.mi[m] || {}).n ? ' · ' + E(G.mi[m].n) : '') + '</option>').join('') + '</select>';
+    return h + acts() + careSheet(S.cm);
+  }
+
+  /* ── 설치가이드 (LG전자 공식 안내, 26.12.16 다시 확인 — 냉장고 사전 점검 25,000원·사다리차 무상은 26.12.08 고객지원 확인) ── */
+  const IGC = {
+    ac: { n: '에어컨', cs: ['에어컨'], src: 'LG전자 에어컨 설치 가이드 (VAT 포함)', at: '26.12.16',
+      chk: [['실외기 놓을 곳', '베란다 안인지, 외벽 앵글이 필요한지'], ['실내기~실외기 거리', '기본 배관 길이를 넘으면 1m마다 추가 비용'], ['벽 뚫을 곳 개수', '단품 2회·2in1 3회까지 무상, 내력벽은 타공 불가'], ['매립 배관 집인지', '신축 아파트는 세척·누설 테스트가 필요할 수 있음'], ['자연 배수가 되는 위치인지', '안 되면 배수 펌프 필요'], ['전원', '스탠드 실외기는 에어컨 전용 콘센트 (멀티탭은 4kW·20A·2.5sq 이상)'], ['쓰던 에어컨 철거', '철거할 제품이 있는지']],
+      cost: [['동배관 추가 (10평 이하)', '19,000원 / 1m'], ['동배관 추가 (27평 이하)', '22,000원 / 1m'], ['알루미늄 배관 추가 (10평 이하 / 27평 이하)', '13,000 / 15,000원 / 1m'], ['실외기 앵글 (알루미늄 80cm 미만 / 이상 / 함마톤 80cm 이상)', '120,000 / 140,000 / 180,000원'], ['실외기 받침대 (1단 / 2단)', '60,000 / 160,000원'], ['배수 펌프 (4~6m / 8m / 10~12m)', '70,000 / 100,000 / 130,000원'], ['무소음 배수 펌프 (6~10m)', '150,000원'], ['매립 배관 세척 (1대 / 2대)', '50,000 / 90,000원'], ['매립 배관 누설 테스트 (1대 / 2대)', '50,000 / 90,000원'], ['드레인 호스', '4,000원 / 1m'], ['추가 타공', '10,000원 / 1회'], ['난간대·외벽 작업', '30,000원'], ['쓰던 제품 철거 (벽걸이 / 스탠드)', '20,000 / 40,000원'], ['가스 추가 주입 (R32 / R410)', '18,000 / 10,000원'], ['스카이차 18m 이내 (1시간 / 1시간 30분 / 2시간)', '140,000 / 200,000 / 260,000원']],
+      gap: '벽걸이 실내기는 천장과 120mm, 좌우 100mm 이상 비워 두세요. 공기청정 기능 제품은 천장 200mm, 왼쪽 100mm, 오른쪽 300mm 이상이에요.',
+      note: '기본 배관: 벽걸이 5m, 스탠드 8m, 2in1 벽걸이 7.5m, 매립형 3m. 사다리차는 신규 구매 고객 1회 무상(엘리베이터 사용료 고객 부담). 같은 자리에 같은 유형을 설치하고 기사가 수거하면 철거 무상.' },
+    tv: { n: 'TV', cs: ['TV', '스탠바이미'], src: 'LG전자 TV 구독 상품 페이지 설치 안내', at: '26.12.16',
+      chk: [['벽걸이 / 스탠드', '어느 방식으로 설치할지'], ['벽 종류', '콘크리트(내력벽)인지 석고보드(가벽)인지. 가벽이고 보강이 안 되면 벽걸이 설치가 안 될 수 있음'], ['콘센트 높이 (선 안 보이게 설치할 때)', '바닥에서 70cm 이상이면 기본형, 35~70cm면 하단 콘센트형'], ['셋톱박스·공유기', '숨겨서 설치할지, 몇 개인지'], ['사운드바', '같이 설치하는지'], ['놓을 자리', '스탠드형이면 가구 폭이 스탠드보다 넓은지']],
+      cost: [['TV 링크(무타공) 기본형 설치비', '270,000원'], ['TV 링크(무타공) 하단 콘센트형 설치비', '300,000원'], ['TV 링크 사전 답사·콘센트 교체 전기시공 (내력벽 / 가벽)', '50,000 / 140,000원'], ['사전 답사 후 설치 불가 시 출장료', '20,000원'], ['TV 링크 셋톱·공유기 숨김 (2개 넘으면 1개당)', '10,000원'], ['사운드바 설치', '60,000원'], ['셋톱·공유기 숨김 설치 (TV 일반 설치와 함께)', '30,000원'], ['셋톱·공유기 숨김 설치 (무타공, TV와 함께)', '45,000원'], ['셋톱·공유기 숨김 단독 설치 (TV 설치된 뒤)', '40,000원'], ['숨김 기기 추가 (2개 넘으면 1개당)', '15,000원'], ['벽걸이 TV 틈새커버 (176cm 미만 / 176 / 203 / 229cm 이상)', '40,000 / 45,000 / 50,000 / 53,000원']],
+      gap: 'TV 링크(무타공)는 대각선 125~217cm 제품만 돼요. 스탠드형을 벽걸이로 바꾸면 설치 자재비는 고객 부담이에요.',
+      note: 'TV 링크 신청은 고객센터 또는 베스트샵. 금액은 TV 신규 구매 고객 기준(쓰던 TV를 무타공으로 바꾸면 자재비·설치비 별도).' },
+    ref: { n: '냉장고', cs: ['냉장고', '김치냉장고', '컨버터블 패키지', '와인셀러'], src: 'LG전자 냉장고 설치 가이드·고객지원', at: '26.12.16',
+      chk: [['놓을 자리 크기', '폭·높이·깊이를 줄자로 (아래 여유 공간 포함)'], ['들어오는 길', '현관문·엘리베이터·복도가 제품보다 넓은지. 안 되면 사다리차(창문이 제품보다 커야 함)'], ['가구장 안에 넣는지', 'Fit & Max 단독은 전용 키트, 두 대를 붙이면 페어 설치 키트 필요'], ['얼음정수(STEM) 모델이면 수도', '수도관 연결 필수. 상수도만 가능(지하수 불가), 석회질·도서 지역 불가, 수압이 낮으면 가압 펌프'], ['가구장 깊이 700mm', 'STEM·컨버터블 모델은 후면 핸들을 떼야 함'], ['쓰던 냉장고 수거', '빌트인이나 싱크대에 막혀 있으면 미리 철거 필요']],
+      cost: [['기본 설치', '무료'], ['사다리차', '무상'], ['사전 점검 (고객센터 신청)', '25,000원'], ['가압 펌프 설치', '별도 (금액 미공개)'], ['가구장 타공·리폼·전기·배수 공사', '별도 (금액 미공개)']],
+      gap: '', note: '금액이 공개되지 않은 항목은 현장에서 안내받아야 해요.' },
+    wash: { n: '세탁기·건조기', cs: ['세탁기', '세탁 건조기', '의류건조기'], src: 'LG전자 세탁기·건조기 설치 가이드', at: '26.12.16',
+      chk: [['놓을 자리 여유 공간', '세탁기 좌우 2cm·뒤 10cm(수도가 옆이면 5cm)·위 0.5cm, 건조기 좌우 5cm·뒤 10cm·위 20cm'], ['수도꼭지·배수구 위치', '아파트는 관리실에 배수구 위치 확인'], ['콘센트', '뒤쪽 콘센트는 바닥에서 40cm 이상'], ['위아래로 쌓는지 (직렬)', '너비 83·깊이 83·높이 199cm 이상, 쓰던 세탁기 연식 조건 확인'], ['벽 고정 (워시타워 등)', '40mm 이상 시멘트벽에 브라켓 2개. 석고보드와 시멘트벽 사이가 120mm 이상이면 불가'], ['바닥', '강화마루처럼 속이 빈 바닥은 불가. 통돌이는 세탁실 밖 실내 설치 불가'], ['보일러·가스계량기', '설치 뒤 앞을 막아 수리가 안 되는지'], ['들어오는 길·문 열 공간', '문 폭과 문 열었을 때 깊이']],
+      cost: [['직렬 키트 (앵글형 / 서랍형)', '143,000 / 120,000원'], ['직렬 전용 키트 블루투스 / 블루투스 아님 (리모컨 포함)', '40,000 / 50,000원'], ['직렬 이전 설치 (매장·서비스센터 접수)', '40,000원'], ['건조기 쓰던 중 세탁기 새로 살 때 설치비', '74,000원 (현장에 따라 더 나올 수 있음)'], ['세탁기 쓰던 중 건조기 새로 살 때 설치비', '무료'], ['사전 답사 (유상)', '25,000원']],
+      gap: '', note: '여유 공간은 권장치이고, 설치 기사가 안전하다고 판단하면 조금 좁아도 설치할 수 있어요. 워시콤보는 위 20cm(미니워시·받침장 위는 25cm). 워시콤보·시그니처·미니워시 결합 제품은 직렬 설치 불가. 블루투스 전용 키트는 그 건조기와 세탁기를 같이 사면 무료.' },
+    dish: { n: '식기세척기', cs: ['식기세척기'], src: 'LG전자 식기세척기 설치 가이드 (규격장 600mm 철거 무상)', at: '26.12.16',
+      chk: [['싱크대 하부장 폭', '598mm 미만 불가, 598~600mm 가능(주의), 600~605mm 설치 가능, 605mm 넘으면 불가'], ['하부장 깊이', '600mm 이상 표준, 567~600mm 가능(배관 눌림 주의), 532~567mm는 앞으로 튀어나옴(고객 동의)'], ['걸레받이 높이', '15cm(DU 모델) / 10cm(DE 모델) / 프리스탠딩 겸용(DF 모델)'], ['걸레받이 재질', '목재만 절단 가능, 알루미늄 등은 가구업체 작업'], ['상판 재질', '인조대리석·아크릴·목재는 타공 무료, 천연대리석·엔지니어드 스톤·세라믹은 타공비'], ['싱크대 높이', '815mm 미만 불가, 815~820mm 가능, 820~880mm는 다리 조정(최대 880mm)'], ['좌우 고정', '빌트인은 좌우 스크류 고정이 되는 자리여야 함'], ['급수·배수·콘센트', '싱크대 아래 위치 확인']],
+      cost: [['단순 설치 (급수·배수 호스 연결, 싱크장 타공)', '무료'], ['빌트인 걸레받이 절단 (목재)', '무료'], ['싱크대 타공 (인조대리석·아크릴·목재)', '무료'], ['싱크대 타공 (천연대리석·엔지니어드 스톤, 9~10mm 원수선만)', '50,000원'], ['싱크대 타공 (천연대리석, 30mm 이상·급배수 함께)', '100,000원'], ['싱크대 타공 (세라믹)', '110,000원'], ['3T 이상 싱크볼 작업', '70,000원'], ['콘센트 연장', '40,000원'], ['특수시공업체 방문 후 시공 안 할 때 출장비', '20,000원'], ['비규격 하부장 작업', '100,000원부터'], ['배수 호스 연장 (최대 5m)', '별도 (금액 미공개)']],
+      gap: '폭·깊이 기준은 일반 걸레받이용(150mm) 빌트인 기준이에요.', note: '가정용만 설치 가능.' }
+  };
+  const IGK = ['ac', 'tv', 'ref', 'wash', 'dish'];
+  const KEYS = {
+    ac: [['스탠드 실내기 크기 WxHxD(mm)', '스탠드 실내기'], ['벽걸이 실내기 크기 WxHxD(mm)', '벽걸이 실내기'], ['실내기 크기_WxHxD(mm)', '실내기'], ['실외기 크기_WxHxD(mm)', '실외기'], ['실외기 크기_WxHxD(mm) *배관커버/레그 적용 시', '실외기(배관커버·레그 포함)']],
+    tv: [['화면 사이즈 (베젤 미포함)', '화면 크기'], ['스탠드 제외크기 (WxHxD, mm)', '본체(스탠드 빼고)'], ['스탠드 포함크기 (WxHxD, mm)', '스탠드 포함'], ['스탠드 크기 (WxD, mm)', '스탠드 (폭×깊이)'], ['VESA 규격 (WxH, mm)', '벽걸이 규격(VESA)'], ['스탠드 제외무게 (kg)', '무게(스탠드 빼고)'], ['제품 크기 (WxHxD, mm)', '제품 크기'], ['무게 (kg)', '무게']],
+    ref: [['설치타입', '설치 방식'], ['제품 크기 (WxHxD, mm)', '제품 크기'], ['제품 크기 - 후면핸들 미포함 (WxHxD, mm)', '후면 핸들 빼고'], ['무게 (kg)', '무게']],
+    wash: [['크기 (WxHxD, mm)', '제품 크기'], ['제품 크기 (WxHxD, mm)', '제품 크기'], ['도어 열림 시 크기 (WxHxD, mm)', '문 열었을 때'], ['무게 (kg)', '무게']],
+    dish: [['설치타입', '설치 방식'], ['제품 크기 (WxHxD, mm)', '제품 크기'], ['크기(WxHxD) (mm)', '제품 크기'], ['걸레받이 높이(mm)', '걸레받이 높이'], ['싱크대 타공치수 (W X H X D)(mm)', '싱크대 타공 치수'], ['무게(Kg)', '무게'], ['무게 (kg)', '무게']]
+  };
+  const igOf = (m) => { const c = catOf(m); return IGK.find((k) => IGC[k].cs.includes(c)) || ''; };
+  function rowsOf(k, m) {
+    const s = G.sp[m] || {}, out = [], seen = new Set();
+    KEYS[k].forEach(([key, lab]) => {
+      let v = s[key]; if (!v || /^(X|-|)$/.test(String(v).trim()) || seen.has(lab)) return;
+      seen.add(lab); v = String(v); if (/mm/.test(key)) v = v.replace(/\s*[xX×]\s*/g, '×');
+      const u = /무게/.test(key) ? 'kg' : /mm/.test(key) ? 'mm' : ''; if (u && v.indexOf(u) < 0) v += ' ' + u;
+      out.push([lab, v]);
+    });
+    if (k === 'ac') {
+      const n = (G.mi[m] || {}).n || '', emb = /매립/.test(n);
+      out.push(['기본 배관', /2in1/i.test(n) ? (emb ? '스탠드 3m · 벽걸이 3m (매립)' : '스탠드 8m · 벽걸이 7.5m') : /벽걸이/.test(n) || /^S[QW]/.test(m) ? '5m' : (emb ? '3m (매립)' : '8m')]);
+    }
+    return out;
+  }
+  const igModels = (k) => Object.keys(G.mi).filter((m) => igOf(m) === k).sort((a, b) => ((catOf(a) + (G.mi[a].n || '~') + a) > (catOf(b) + (G.mi[b].n || '~') + b) ? 1 : -1));
+  function refGap(m) {
+    const t = ((rowsOf('ref', m).find((r) => r[0] === '설치 방식') || [])[1]) || '', n = (G.mi[m] || {}).n || '';
+    if (/Fit/i.test(t + n)) return 'Fit & Max: 문과 가구장 사이 좌우 4mm 이상, 위 9~20mm(모델별) 이상. 가구장 깊이는 700mm 이상(720mm 권장, 700mm면 G646·D646은 후면 핸들 제거). 두 대를 붙이면 페어 설치 키트 필요.';
+    if (/STEM/.test(n) || /프리스탠딩/.test(t)) return '프리스탠딩(STEM 등): 벽과 좌우·뒤 각 50mm, 위 20mm 이상 비워 두세요. 다른 제품과 페어 설치는 안 돼요.';
+    return '여유 공간은 모델마다 달라요. LG 냉장고 설치 가이드의 모델별 수치를 확인하세요.';
+  }
+  function insSheet() {
+    const k = S.ic, c = IGC[k], m = S.im, mi = G.mi[m] || {};
+    let h = '<div class="ci-sheet" id="ci-sheet">' + head('설치 전 확인 사항 · ' + c.n);
+    h += '<div class="ci-h"><i>1</i>제품과 크기</div>';
+    if (m) {
+      h += '<div class="ci-mdl">' + (mi.img ? '<img src="' + E(img(mi.img)) + '" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">' : '') + '<div><div class="n">' + E(mi.n || m) + '</div><div class="m">' + E(m) + '</div></div></div>';
+      const R = rowsOf(k, m);
+      h += R.length ? '<div class="ci-sizes">' + R.map((r) => '<div class="ci-sz"><small>' + E(r[0]) + '</small><b>' + E(r[1]) + '</b></div>').join('') + '</div>' : '<p class="ig-note">엘지닷컴 사양표에 크기가 없어요.</p>';
+    } else h += '<p class="ig-note">매장 모델 자료가 없어요.</p>';
+    const gp = k === 'ref' && m ? refGap(m) : c.gap; if (gp) h += '<div class="ci-gap">' + E(gp) + '</div>';
+    h += '<div class="ci-h"><i>2</i>고객에게 확인할 것</div><ul class="ci-chk">' + c.chk.map((x, i) => '<li role="checkbox" tabindex="0" data-ck="' + i + '" aria-checked="' + S.chk.has(i) + '"><span class="ci-box">' + (S.chk.has(i) ? '✓' : '') + '</span><span>' + E(x[0]) + '<small>' + E(x[1]) + '</small></span></li>').join('') + '</ul>';
+    h += '<div class="ci-h"><i>3</i>추가 비용 (LG전자 공식 안내)</div><table class="ci-cost"><thead><tr><th>항목</th><th class="n">금액</th></tr></thead><tbody>' + c.cost.map((x) => '<tr><td>' + E(x[0]) + '</td><td class="n">' + E(x[1]) + '</td></tr>').join('') + '</tbody></table>';
+    h += '<div class="ci-foot">· ' + E(c.note) + '<br>· 출처: ' + E(c.src) + ' · ' + E(c.at) + ' 확인 · 현장 환경에 따라 달라질 수 있어요. 문의 LG전자 고객센터 1544-7777</div></div>';
+    return h;
+  }
+  function insView() {
+    const L = igModels(S.ic); if (!L.includes(S.im)) S.im = L[0] || '';
+    let h = '<div class="ci-q">품목</div><div class="ci-chips">' + IGK.map((k) => '<button type="button" class="ci-chip' + (k === S.ic ? ' on' : '') + '" data-ic="' + k + '">' + E(IGC[k].n) + '</button>').join('') + '</div>';
+    let last = '', o = '';
+    L.forEach((m) => { const c = catOf(m); if (c !== last) { if (last) o += '</optgroup>'; o += '<optgroup label="' + E(c) + '">'; last = c; } o += '<option value="' + E(m) + '"' + (m === S.im ? ' selected' : '') + '>' + E(m) + (G.mi[m].n ? ' · ' + E(G.mi[m].n) : '') + '</option>'; });
+    h += '<div class="ci-q">매장 모델</div><select class="ci-sel" data-im="1" aria-label="매장 모델 고르기">' + o + (last ? '</optgroup>' : '') + '</select>';
+    return h + acts(true) + insSheet();
+  }
+
+  /* ── 공통 ── */
+  const acts = (ins) => '<div class="ci-acts"><button type="button" class="p" data-act="print">🖨 출력 (A4)</button><button type="button" data-act="img">📷 이미지 저장</button>' + (ins ? '<button type="button" data-act="reset">체크 지우기</button>' : '') + '</div><div class="ci-msg" id="ci-msg"></div><div class="ci-prev" id="ci-prev"></div>';
+  function render() {
+    if (!G) return;
+    let h = '<div class="ci-top"><span class="ci-seg" role="tablist"><button type="button" data-v="care" class="' + (S.v === 'care' ? 'on' : '') + '">케어서비스</button><button type="button" data-v="ins" class="' + (S.v === 'ins' ? 'on' : '') + '">설치가이드</button></span>' +
+      '<label class="ci-store">출력물에 넣을 매장 이름<input id="ci-store" maxlength="20" placeholder="예: 서귀포점" value="' + E(store()) + '"></label></div>';
+    h += S.v === 'care' ? careView() : insView();
+    app.innerHTML = h;
+  }
+  const msg = (t) => { const e = document.getElementById('ci-msg'); if (e) e.textContent = t; };
+  let h2c = null;
+  const loadH2C = () => h2c || (h2c = new Promise((ok, no) => { if (window.html2canvas) return ok(window.html2canvas); const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'; s.onload = () => ok(window.html2canvas); s.onerror = () => { h2c = null; no(new Error('lib')); }; document.head.appendChild(s); }));
+  const fname = () => {
+    const sn = (store() || '매장').replace(/[^\w가-힣]/g, '');
+    const what = S.v === 'care' ? '케어서비스_' + S.cm : '설치가이드_' + IGC[S.ic].n.replace(/[^\w가-힣]/g, '');
+    return what + '_' + sn + '_' + ymd() + '.png';
+  };
+  function doPrint() {
+    const sh = document.getElementById('ci-sheet'); if (!sh) return;
+    let w = document.getElementById('ci-print'); if (w) w.remove();
+    w = document.createElement('div'); w.id = 'ci-print'; w.style.display = 'none'; w.innerHTML = sh.outerHTML.replace('id="ci-sheet"', ''); document.body.appendChild(w);
+    document.body.classList.add('ci-printing');
+    const done = () => { document.body.classList.remove('ci-printing'); const x = document.getElementById('ci-print'); if (x) x.remove(); window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    const imgs = [...w.querySelectorAll('img')].filter((i) => !i.complete);
+    Promise.all(imgs.map((i) => new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 3000); }))).then(() => { window.print(); });
+  }
+  async function doImg() {
+    const sh = document.getElementById('ci-sheet'); if (!sh) return;
+    msg('이미지 만드는 중…');
+    try {
+      const h = await loadH2C();
+      const cv = await h(sh, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+      cv.toBlob((b) => {
+        if (!b) { msg('이미지를 만들지 못했어요. 다시 눌러 주세요.'); return; }
+        const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = fname(); document.body.appendChild(a); a.click(); a.remove();
+        const p = document.getElementById('ci-prev'); if (p) { p.innerHTML = ''; const im = new Image(); im.src = u; im.alt = '저장한 이미지'; p.appendChild(im); }
+        msg('저장했어요: ' + fname() + ' · 저장이 안 되면 아래 이미지를 길게 눌러 저장하세요.');
+      }, 'image/png');
+    } catch (e) { msg('이미지를 만들지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'); }
+  }
+  app.addEventListener('click', (e) => {
+    const li = e.target.closest('li[data-ck]');
+    if (li) { const i = +li.dataset.ck; S.chk.has(i) ? S.chk.delete(i) : S.chk.add(i); li.setAttribute('aria-checked', S.chk.has(i)); li.querySelector('.ci-box').textContent = S.chk.has(i) ? '✓' : ''; return; }
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.v) { S.v = b.dataset.v; render(); return; }
+    if (b.dataset.cc) { S.cc = b.dataset.cc; S.ct = ''; S.cm = ''; render(); return; }
+    if (b.dataset.ct) { S.ct = b.dataset.ct; S.cm = ''; render(); return; }
+    if (b.dataset.ic) { S.ic = b.dataset.ic; S.im = ''; S.chk = new Set(); render(); return; }
+    if (b.dataset.act === 'print') doPrint();
+    else if (b.dataset.act === 'img') doImg();
+    else if (b.dataset.act === 'reset') { S.chk = new Set(); render(); }
+  });
+  app.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && e.target.matches('li[data-ck]')) { e.preventDefault(); e.target.click(); } });
+  app.addEventListener('change', (e) => {
+    if (e.target.dataset.cm) { S.cm = e.target.value; render(); }
+    else if (e.target.dataset.im) { S.im = e.target.value; render(); }
+  });
+  app.addEventListener('input', (e) => {
+    if (e.target.id !== 'ci-store') return;
+    ls.set('ci_store', e.target.value);
+    const sp = app.querySelector('.ci-sh span'); if (sp) sp.textContent = 'LG전자 베스트샵' + (store() ? ' ' + store() : '') + ' · ' + today();
+  });
+  const load = () => loaded || (loaded = Promise.all([
+    window.__dcGuide ? Promise.resolve(window.__dcGuide) : fetch('data/guide.json?v=' + Date.now()).then((r) => r.json()),
+    fetch('data/care_cycle.json?v=' + Date.now()).then((r) => r.json()).catch(() => ({})),
+    fetch('data/care_img/map.json?v=' + Date.now()).then((r) => r.json()).catch(() => ({}))
+  ]).then(([g, cy, im]) => { G = g; CY = cy; IM = im; prepCare(); if (!S.cm) { const c = CATS[0]; if (c) { S.cc = c.name; S.ct = c.ts[0].k; S.cm = c.ts[0].ms[0]; } } render(); })
+    .catch(() => { loaded = null; app.innerHTML = '<p class="ig-note">케어·설치 자료를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'; }));
+  if (tab) tab.addEventListener('click', load);
+  /* 닷컴 비교가이드 등에서 바로 열기: CI.go('care' | 'ins', 모델) */
+  window.CI = {
+    has: (m, v) => { const g = window.__dcGuide; if (!g || !g.mi[m]) return false; if (!G) G = g; return v === 'ins' ? !!igOf(m) : !!((g.care[m] || {}).svc || []).length; },
+    go: (v, m) => {
+      if (tab) tab.click();
+      load().then(() => {
+        S.v = v;
+        if (v === 'care' && m) setModel(m);
+        if (v === 'ins' && m) { const k = igOf(m); if (k) { S.ic = k; S.im = m; S.chk = new Set(); } }
+        render(); const r = app.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight) window.scrollBy(0, r.top - 70);
+      });
+    }
+  };
+  if ((document.querySelector('.ig-sec.is-on') || {}).id === 'ci-tab') load();
 })();
 </script>
 <script>

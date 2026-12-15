@@ -47,5 +47,7 @@ with sync_playwright() as pw:
             except Exception as e:
                 res[m] = {'url': url, 'error': str(e)[:150]}; print(i, m, 'ERR', str(e)[:80], flush=True); time.sleep(3)
     b.close()
+import datetime
+res['_at'] = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime('%y.%m.%d')
 json.dump(res, open(os.path.join(B, 'data/care_cycle_raw.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('완료', len(res), '오류', sum(1 for v in res.values() if 'error' in v))
+print('완료', len(res) - 1, '오류', sum(1 for k, v in res.items() if k != '_at' and 'error' in v))

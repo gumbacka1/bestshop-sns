@@ -16,7 +16,7 @@ def nk(s): return re.sub(r'\s+', '', s or '')
 CYC = re.compile(r'^(\d+개월|방문없음|자가관리|회수관리)')
 out = {}
 for m, v in R.items():
-    if 'error' in v: continue
+    if m.startswith('_') or 'error' in v: continue
     tys = opt(v.get('opts', {}).get('케어 유형'))
     pns = []
     for p in v.get('panels', []):
@@ -55,5 +55,7 @@ for m, v in R.items():
         if not x.startswith('[') or '시험일시' in x or '시험결과' in x or 'Intertek' in x: continue
         if x not in notes: notes.append(x)
     out[m] = {'cy': opt(v.get('opts', {}).get('케어 주기')), 'ty': tys, 'p': pns, 'nt': notes}
+import datetime
+out['_at'] = R.get('_at') or (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime('%y.%m.%d')
 json.dump(out, open(os.path.join(B, 'data/care_cycle.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print('모델', len(out), '방문 주기 표 있음', sum(1 for v in out.values() if v['p']), '크기', os.path.getsize(os.path.join(B, 'data/care_cycle.json')))
+print('모델', len(out), '방문 주기 표 있음', sum(1 for k, v in out.items() if k[0] != '_' and v['p']), '크기', os.path.getsize(os.path.join(B, 'data/care_cycle.json')))
