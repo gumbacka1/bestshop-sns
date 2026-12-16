@@ -192,7 +192,7 @@ body:not(.adm-mode) .adm-only { display: none !important; }
 
   <div class="ig-secs" id="sec-tabs" role="tablist" aria-label="화면 선택">
     <button class="ig-sec is-on" role="tab" data-sec="sec-dc" type="button">📊 닷컴 비교가이드</button>
-    <button class="ig-sec" role="tab" data-sec="sec-ci" type="button" id="ci-tab">🧰 케어·설치</button>
+    <button class="ig-sec" role="tab" data-sec="sec-ci" type="button" id="ci-tab" hidden>🧰 케어·설치</button>
     <button class="ig-sec" role="tab" data-sec="sec-ec" type="button" id="ec-tab" hidden>⚡ 전기요금</button>
     <button class="ig-sec" role="tab" data-sec="sec-kw" type="button" id="kw-tab">🤝 교원</button>
     <button class="ig-sec" role="tab" data-sec="sec-ig" type="button">📸 인스타</button>
@@ -1866,7 +1866,7 @@ const say=(t,bad)=>{const m=$('admMsg');m.textContent=t;m.style.color=bad?'#d930
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const logged=()=>ss.get('admOK')==='1';
-function mark(){btn.textContent=logged()?'🔓 관리자':'🔒 관리자';try{window.kwMark&&window.kwMark(logged())}catch(e){}try{window.ecMark&&window.ecMark(logged())}catch(e){}btn.classList.toggle('on',logged());document.body.classList.toggle('adm-mode',logged());const d=$('rv-mgr-def');if(d)d.style.display=logged()?'':'none';document.querySelectorAll('.xl-btn').forEach(x=>{x.style.display=logged()?'':'none'});try{dash.draw('rv-mgr')}catch(e){}}
+function mark(){btn.textContent=logged()?'🔓 관리자':'🔒 관리자';try{window.kwMark&&window.kwMark(logged())}catch(e){}try{window.ecMark&&window.ecMark(logged())}catch(e){}try{window.ciMark&&window.ciMark(logged())}catch(e){}btn.classList.toggle('on',logged());document.body.classList.toggle('adm-mode',logged());const d=$('rv-mgr-def');if(d)d.style.display=logged()?'':'none';document.querySelectorAll('.xl-btn').forEach(x=>{x.style.display=logged()?'':'none'});try{dash.draw('rv-mgr')}catch(e){}}
 function open(){dim.classList.add('show');$('admLogin').style.display=logged()?'none':'block';$('admPanel').style.display=logged()?'block':'none';if(!logged())setTimeout(()=>$('admPw').focus(),50)}
 function close(){dim.classList.remove('show')}
 btn.onclick=open;$('admClose1').onclick=close;$('admClose2').onclick=close;
@@ -2091,7 +2091,7 @@ window.IGXL = (() => {
     if (c.url) h += '<a class="dc-link" href="' + E(c.url) + '" target="_blank" rel="noopener noreferrer">케어 서비스 자세히 보기 ›</a>';
     return h + '</div>';
   }
-  const ciBtns = (m) => { if (!m || !window.CI) return ''; const a = CI.has(m, 'care'), b = CI.has(m, 'ins'); if (!a && !b) return ''; return '<div class="dc-cib">' + (a ? '<button type="button" data-ci="care" data-cim="' + E(m) + '">🖨 케어·방문주기 출력</button>' : '') + (b ? '<button type="button" data-ci="ins" data-cim="' + E(m) + '">📐 설치가이드 보기</button>' : '') + '</div>'; };
+  const ciBtns = (m) => { if (!m || !window.CI) return ''; const a = CI.has(m, 'care'), b = CI.has(m, 'ins'); if (!a && !b) return ''; return '<div class="dc-cib adm-only">' + (a ? '<button type="button" data-ci="care" data-cim="' + E(m) + '">🖨 케어·방문주기 출력</button>' : '') + (b ? '<button type="button" data-ci="ins" data-cim="' + E(m) + '">📐 설치가이드 보기</button>' : '') + '</div>'; };
   function addsBox() {
     const cn = cat().name, A = (G.adds || []).filter((a) => a.ms.length && cn.indexOf(a.g) < 0 && !(a.g === '얼음정수기' && cn === '정수기') && !(a.g === '스타일러' && cn === '의류관리기') && !(a.g === '로봇청소기' && cn === '청소기'));
     if (!A.length) return '';
@@ -2414,6 +2414,7 @@ window.IGXL = (() => {
   window.CI = {
     has: (m, v) => { const g = window.__dcGuide; if (!g || !g.mi[m]) return false; if (!G) G = g; return v === 'ins' ? !!igOf(m) : !!((g.care[m] || {}).svc || []).length; },
     go: (v, m) => {
+      if (!document.body.classList.contains('adm-mode')) return;
       if (tab) tab.click();
       load().then(() => {
         S.v = v;
@@ -2423,7 +2424,12 @@ window.IGXL = (() => {
       });
     }
   };
-  if ((document.querySelector('.ig-sec.is-on') || {}).id === 'ci-tab') load();
+  /* 261216: 관리자만 보임 (관리자 로그인 때 탭 나타남) */
+  window.ciMark = (on) => {
+    if (tab) tab.hidden = !on;
+    if (!on && tab && tab.classList.contains('is-on')) { const d = document.querySelector('.ig-sec[data-sec="sec-dc"]'); if (d) d.click(); }
+  };
+  window.ciMark(document.body.classList.contains('adm-mode'));
 })();
 </script>
 <script>
